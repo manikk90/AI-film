@@ -203,7 +203,8 @@ def main(argv=None):
                 if not period:
                     raise ProductionError("No usable beat grid in {}".format(music["file"]))
                 hi = args.max if args.max is not None else args.min + 4 * period
-                result = dict(SD.music_offset(grid["beats"], SD.cut_times(edl), (args.min, hi, args.step)),
+                loop = M.probe(inside(args.edit, music["file"]))["duration"] or None
+                result = dict(SD.music_offset(grid["beats"], SD.cut_times(edl), (args.min, hi, args.step), loop_seconds=loop),
                               bpm=grid.get("bpm"), method=grid["method"], current_start=float(music.get("start", 0)))
             else:
                 result = SD.beat_grid(args.audio)
