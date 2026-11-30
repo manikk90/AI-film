@@ -151,10 +151,13 @@ def build_graph(root, edl, probes, textfiles, sub_shift=0.0, cache=None):
             n_inputs += 1
     for k, ov in enumerate(edl.get("overlays", [])):
         at = float(ov.get("at", 0))
-        if Path(ov["file"]).suffix.lower() in IMAGE_EXT:
+        # The window comes from E.overlay_window, the same rule craft-check uses for the face check.
+        if Path(ov["file"]).suffix.lower() in E.STILL_EXT:
             # a still is one frame: loop it for its window (default: to the end), or it shows for a single frame
-            span = float(ov.get("duration", max(total - at, 0)))
+            span = max(E.overlay_window(root, ov, total)[1] - at, 0)
             inputs += ["-loop", "1", "-t", "{:.3f}".format(span), "-i", str(inside(root, ov["file"]))]
+        elif ov.get("duration") is not None:
+            inputs += ["-t", "{:.3f}".format(float(ov["duration"])), "-i", str(inside(root, ov["file"]))]  # trimmed to its EDL duration
         else:
             inputs += ["-i", str(inside(root, ov["file"]))]
         graph.append("[{}:v]scale={}:{},setpts=PTS-STARTPTS+{:.3f}/TB[ov{}]".format(n_inputs, fmt["width"], fmt["height"], at, k))

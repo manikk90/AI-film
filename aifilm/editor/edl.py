@@ -535,6 +535,23 @@ def hashed(root, rel):
     return cache[key]
 
 
+STILL_EXT = {".png", ".jpg", ".jpeg", ".webp"}
+
+
+def overlay_window(root, ov, total):
+    """(start, end) on the timeline where the renderer draws overlay `ov`, clamped to the film.
+    A still loops from `at` for `duration` (default: to the end of the film). A video plays from
+    `at` for `duration` when set (render trims it with -t), else to its own end."""
+    at = float(ov.get("at", 0))
+    if Path(ov["file"]).suffix.lower() in STILL_EXT:
+        span = float(ov["duration"]) if ov.get("duration") is not None else max(total - at, 0)
+    elif ov.get("duration") is not None:
+        span = float(ov["duration"])
+    else:
+        span = media.probe(inside(root, ov["file"]))["duration"]
+    return at, min(at + span, total)
+
+
 def global_files(edl):
     audio = edl.get("audio", {})
     files = ([audio["music"]["file"]] if audio.get("music") else []) + [s["file"] for s in audio.get("sfx", [])]

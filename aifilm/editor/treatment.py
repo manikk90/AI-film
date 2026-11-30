@@ -180,7 +180,7 @@ def table_markdown(rows):
 def segments(edl, rows=None):
     """Timeline spans by what the viewer sees. A clip's declared `treatment` (speaker when
     absent) covers its span; its `inserts` are cover spans inside it. Adjacent spans of the same
-    kind are merged. Returns [{start, end, kind}]."""
+    kind that touch or overlap (dissolves) are merged. Returns [{start, end, kind}]."""
     if rows is None:
         rows, _ = E.timeline(edl)
     spans = []
@@ -203,8 +203,9 @@ def segments(edl, rows=None):
     for a, b, k in spans:
         if b - a <= 1e-6:
             continue
-        if merged and merged[-1]["kind"] == k and abs(merged[-1]["end"] - a) < 0.05:
-            merged[-1]["end"] = round(b, 3)
+        # Same kind touching or overlapping (a dissolve overlaps clips on the timeline): one span.
+        if merged and merged[-1]["kind"] == k and a <= merged[-1]["end"] + 0.05:
+            merged[-1]["end"] = round(max(merged[-1]["end"], b), 3)
         else:
             merged.append({"start": round(a, 3), "end": round(b, 3), "kind": k})
     return merged

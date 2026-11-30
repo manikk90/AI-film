@@ -239,17 +239,17 @@ def alpha_bbox(root, edl, ov, duration):
     return box
 
 
-def overlay_items(root, edl):
-    """Global overlays as {name, start, end, box} on the timeline. The box is the overlay's
-    `bbox` ([x0, y0, x1, y1], fractions of the frame) when given, else measured from its alpha."""
+def overlay_items(root, edl, total):
+    """Global overlays as {name, start, end, box} on the timeline, over the same window the
+    renderer draws them (`edl.overlay_window`: a still runs to the end of the film unless it has
+    a `duration`). The box is the overlay's `bbox` ([x0, y0, x1, y1], fractions of the frame)
+    when given, else measured from its alpha."""
     W, H = edl["format"]["width"], edl["format"]["height"]
     out, unmeasured = [], []
     for ov in edl.get("overlays", []):
-        at = float(ov.get("at", 0))
-        dur = ov.get("duration")
-        if dur is None:
-            from . import media
-            dur = media.probe(inside(root, ov["file"]))["duration"]
+        at, end = E.overlay_window(root, ov, total)
+        still = Path(ov["file"]).suffix.lower() in E.STILL_EXT
+        dur = 0.0 if still else end - at  # a still has one frame: sample it at 0
         if ov.get("bbox"):
             x0, y0, x1, y1 = [float(v) for v in ov["bbox"]]
             box = {"x0": x0 * W, "x1": x1 * W, "y0": y0 * H, "y1": y1 * H}
@@ -258,8 +258,21 @@ def overlay_items(root, edl):
         if box is None:
             unmeasured.append(ov["file"])
             continue
-        out.append({"name": "overlay " + ov["file"], "start": at, "end": at + float(dur), "box": box})
+        out.append({"name": "overlay " + ov["file"], "start": at, "end": end, "box": box})
     return out, unmeasured
+
+
+def subtitle_items(root, edl):
+    """Burned subtitle cues as {name, start, end, box}: each cue's time with the caption band
+    (`subtitle_bbox`, the same box the caption safe-zone check uses)."""
+    subs = edl.get("subtitles")
+    if not subs or not subs.get("burn", True):
+        return []
+    fmt = edl["format"]
+    max_chars = read_json(RULES)["rules"]["caption_max_chars_line_vertical" if aspect_of(fmt) in ("9:16", "4:5") else "caption_max_chars_line"]
+    box = subtitle_bbox(fmt, subs, max_chars)
+    cues = parse_srt(inside(root, subs["file"]).read_text(encoding="utf-8-sig"))
+    return [{"name": "subtitle '{}'".format(" ".join(c["lines"])[:16]), "start": c["start"], "end": c["end"], "box": box} for c in cues]
 
 
 def timeline_faces(root, edl, rows):
@@ -424,9 +437,10 @@ def check(root, edl, sample_contrast=True):
     for name, ok, detail in TR.rhythm_findings(edl, rows, tr_rules):
         add(name, "speaker-overlay-cover", ok, detail, "fail")
     planned = any("treatment" in c for c in edl["clips"])
-    if (drawn or edl.get("overlays")) and RF.usable() and (reframed or planned):
-        items, unmeasured = overlay_items(root, edl)
-        items += drawn
+    burned = bool(subs) and subs.get("burn", True)
+    if (drawn or edl.get("overlays") or burned) and RF.usable() and (reframed or planned):
+        items, unmeasured = overlay_items(root, edl, total)
+        items += drawn + subtitle_items(root, edl)
         hits = TR.faces_over(items, timeline_faces(root, edl, rows), W, H, tr_rules)
         add("nothing over the face", "face-clear", not hits,
             "; ".join("{} covers {:.0%} of the face at {}".format(n, s, E.tc(t)) for n, t, s in hits) if hits
