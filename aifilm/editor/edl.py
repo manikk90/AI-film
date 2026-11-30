@@ -303,6 +303,25 @@ def frame_chain(edl, W, H):
 
 
 ZOOM_MODES = ("in", "out", "inout")
+# Delivery loudness presets (integrated LUFS, true-peak ceiling dBTP). Targets after Editroom's export sheet
+# (MIT, (c) 2026 Wonder Assembly LLC): social -14, podcast -16, broadcast -23 (EBU R128). `master.preset` picks one;
+# explicit `master.lufs` / `master.true_peak` still win. Without either, editor/rules.json decides (-14 / -1).
+LOUDNESS_PRESETS = {"social": (-14.0, -1.0), "podcast": (-16.0, -1.0), "broadcast": (-23.0, -1.0)}
+
+
+def master_target(edl, rules=None):
+    """(LUFS, true-peak ceiling) for this edit: master.lufs/true_peak, else master.preset, else the rules defaults.
+    The storyboard, the render and qc all read it, so the owner approves the exact level that is rendered."""
+    if rules is None:
+        from .render import load_rules
+        rules = load_rules()["rules"]
+    target = edl.get("master", {}) or {}
+    preset = target.get("preset")
+    require(preset in (None,) + tuple(LOUDNESS_PRESETS), "master.preset must be one of {}".format(sorted(LOUDNESS_PRESETS)))
+    base = LOUDNESS_PRESETS.get(preset) or (rules.get("loudness_lufs", -14.0), rules.get("true_peak_max_db", -1.0))
+    lufs = float(target.get("lufs", base[0]))
+    require(-40 <= lufs <= -5, "master.lufs must be between -40 and -5")
+    return lufs, float(target.get("true_peak", base[1]))
 
 
 def zoom_points(mode, length, seconds=None):
@@ -898,8 +917,9 @@ def storyboard_markdown(edl, rec, total):
         lines.append("- Motion graphic `{}` at {}".format(o["file"], tc(o.get("at", 0))))
     if edl.get("subtitles"):
         lines.append("- Subtitles `{}` ({})".format(edl["subtitles"]["file"], "burned in" if edl["subtitles"].get("burn", True) else "sidecar"))
-    master = edl.get("master", {})
-    lines.append("- Master loudness {} LUFS, true peak <= {} dBTP".format(master.get("lufs", -14), master.get("true_peak", -1)))
+    lufs, peak = master_target(edl)
+    preset = (edl.get("master") or {}).get("preset")
+    lines.append("- Master loudness {:g} LUFS, true peak <= {:g} dBTP{}".format(lufs, peak, " (preset {})".format(preset) if preset else ""))
     lines += ["", "## Rules applied (Mann fills this before showing the owner)", "",
               "For each Editor rule in `studio/LEARNINGS.md` and `editor/rules.json`, one line: how this cut follows it.", ""]
     return "\n".join(lines) + "\n"

@@ -747,9 +747,11 @@ def write_captions(root, edl, words_by_source, caps):
             timeline_words.append({"start": round(row["start"] + (w["start"] - clip["in"]) / speed, 3),
                                    "end": round(row["start"] + (w["end"] - clip["in"]) / speed, 3), "word": w["word"].strip()})
         if caps.get("phrase"):
-            for a, b, text in phrase_cues(words, clip_end=clip["out"]):
-                cues.append((max(row["start"] + (a - clip["in"]) / speed, row["start"]),
-                             min(row["start"] + (b - clip["in"]) / speed, row["end"]), text))
+            # phrase on the timeline (after speed), so the 2.6 s / 0.6 s / 0.25 s limits are what the viewer sees
+            on_cut = [{"word": w["word"], "start": row["start"] + (w["start"] - clip["in"]) / speed,
+                       "end": row["start"] + (w["end"] - clip["in"]) / speed} for w in words]
+            for a, b, text in phrase_cues(on_cut, clip_end=row["end"]):
+                cues.append((max(a, row["start"]), min(b, row["end"]), text))
             continue
         for k in range(0, len(words), n):
             chunk_ = words[k:k + n]

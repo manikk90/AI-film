@@ -7,14 +7,16 @@ every non-optional Swift field written, uppercase UUIDs, times in seconds. No Ed
 runs Editroom. Opening the file on a Mac is the owner's manual check.
 
 Mapping, and what does not carry over (listed in the result's `dropped`):
-- V1 holds the shots, V2 titles; A1 each shot's own sound (linked to its picture), A2 music (ducked under A1 when
-  Mann ducks it, -12 dB), A3 sound effects.
+- V1 holds the shots (a freeze is an Editroom freeze-frame clip), titles above it; A1 each shot's own sound (linked
+  to its picture, left out where Mann mutes the clip), A2 music (ducked under A1 when Mann ducks it, -12 dB), then
+  sound effects. Titles or effects that play at once get stacked tracks.
 - Mann overlaps two shots for a dissolve; Editroom butts them and dissolves across the cut. The cut is put in the
   middle of Mann's overlap, so the frames, the timing and the total length are the same.
 - Transitions: fade/dissolve -> dissolve, fadeblack -> dipToBlack, wipe* -> wipe, others -> dissolve.
 - Zoom: {mode, scale, seconds} -> transform.zoom with Mann's eased keyframes; the old {from, to} only when one end is 1.
-- Grade presets -> the nearest Editroom look; captions are not written (Editroom transcribes and captions itself).
-- Not carried: overlays, inserts, fx, freeze, burned subtitles, LUT files and per-clip SFX roles.
+- Grade presets -> the nearest Editroom look; global exposure/contrast/saturation by an untested mapping (listed);
+  captions are not written (Editroom transcribes and captions itself).
+- Not carried (listed): overlays, inserts, fx, burned subtitles, LUT files, Kelvin temperature, grain, vignette.
 
 This writes a file for the owner's own Mac; it does not render, and a `.room` of an EDL the owner has not approved
 is a preview only (Mann's storyboard gate still decides what is delivered)."""
@@ -99,16 +101,62 @@ def asset_for(root, rel, kind, assets, mac_root):
     return assets[rel]["id"]
 
 
+def lane_tracks(items, prefix, kind):
+    """Give each (start, end, clip) its own track only when it overlaps another: first free lane wins, so titles or
+    SFX that play at once sit on stacked tracks instead of breaking Editroom's one-clip-at-a-time rule."""
+    lanes, tracks = [], []
+    for start, end, clip in sorted(items, key=lambda x: x[0]):
+        for k, free_at in enumerate(lanes):
+            if start >= free_at - 1e-3:
+                lanes[k] = end
+                break
+        else:
+            lanes.append(end)
+            k = len(lanes) - 1
+            tracks.append({"id": new_id("track:{}{}".format(prefix, k)), "kind": kind})
+        clip["trackID"] = tracks[k]["id"]
+    return tracks
+
+
+def grade_fields(edl, clip, dropped):
+    """Editroom grade for one clip: the preset as the nearest look, plus the global eq adjustments converted with the
+    spec's mapping (inferred, not measured: exposure = log2((0.45 + b) / 0.45) stops, contrast = (c - 1) / 0.6 * 50,
+    saturation = (s - 1) * 100). Kelvin temperature, grain and vignette have no known Editroom form."""
+    g, out = edl.get("grade") or {}, {}
+    preset = clip.get("grade") or g.get("preset")
+    if preset and preset != "neutral":
+        if preset in LOOKS:
+            out.update(look=LOOKS[preset], lookIntensity=1.0)
+        else:
+            dropped.append("{}: grade {} has no Editroom look; left ungraded".format(clip["id"], preset))
+    if g.get("exposure"):
+        import math
+        out["exposure"] = round(max(-2.0, min(2.0, math.log2(max(0.45 + float(g["exposure"]), 0.01) / 0.45))), 3)
+    if g.get("contrast"):
+        out["contrast"] = round(max(-50.0, min(50.0, (float(g["contrast"]) - 1) / 0.6 * 50)), 2)
+    if g.get("saturation") is not None:
+        out["saturation"] = round(max(-100.0, min(100.0, (float(g["saturation"]) - 1) * 100)), 2)
+    return out
+
+
 def build(root, edl, mac_root=None):
-    """The `.room` document for this EDL, and the list of things it could not carry over."""
+    """The `.room` document for this EDL, and the list of things it could not carry over (or carried only roughly)."""
     root = Path(root)
     fmt = edl["format"]
     fps = float(fmt.get("fps", 30))
     rows, total = E.timeline(edl)
-    dropped, assets, clips = [], {}, []
-    V1, V2, A1, A2, A3 = (new_id(t) for t in ("track:V1", "track:V2", "track:A1", "track:A2", "track:A3"))
+    dropped, assets, clips, titles, effects = [], {}, [], [], []
+    V1, A1, A2 = (new_id(t) for t in ("track:V1", "track:A1", "track:A2"))
     audio = edl.get("audio", {})
     keep = audio.get("keep_source", True)
+    g = edl.get("grade") or {}
+    for key in ("temperature", "grain", "vignette"):
+        if g.get(key):
+            dropped.append("grade.{} {} not carried over (set it in Editroom's grade panel)".format(key, g[key]))
+    if any(g.get(k) for k in ("exposure", "contrast")) or g.get("saturation") is not None:
+        dropped.append("grade exposure/contrast/saturation converted with an untested mapping: check the look on the Mac")
+    if g.get("lut"):
+        dropped.append("LUT {} not carried over (load it in Editroom's grade panel)".format(g["lut"]))
     clip_list = edl["clips"]
     # cut points: the middle of each of Mann's overlaps
     halves = [0.0] + [E.transition(c)[1] / 2.0 for c in clip_list[1:]] + [0.0]
@@ -117,11 +165,12 @@ def build(root, edl, mac_root=None):
         head, tail = halves[i], halves[i + 1]
         start = row["start"] + head
         length = (clip["out"] - clip["in"]) / speed
-        dur = length - head - tail
+        span = E.clip_duration(clip) - head - tail      # what this shot fills between its two cut points
+        moving = min(length - head, span)               # the part that plays; the rest is Mann's freeze (tpad clone)
         src_in = clip["in"] + head * speed
         aid = asset_for(root, edl["sources"][clip["source"]], "video", assets, mac_root)
         link = new_id("link:" + cid)
-        pic = base_clip("clip:" + cid, V1, "video", start, dur, src_in, speed, aid)
+        pic = base_clip("clip:" + cid, V1, "video", start, moving, src_in, speed, aid)
         pic["linkID"] = link
         kind, tdur = E.transition(clip)
         if i and kind != "cut":
@@ -131,23 +180,27 @@ def build(root, edl, mac_root=None):
         transform = zoom_transform(clip.get("zoom"), length, dropped, cid)
         if transform:
             pic["transform"] = transform
-        grade = clip.get("grade") or (edl.get("grade") or {}).get("preset")
-        if grade and grade != "neutral":
-            if grade in LOOKS:
-                pic["grade"] = {"look": LOOKS[grade], "lookIntensity": 1.0}
-            else:
-                dropped.append("{}: grade {} has no Editroom look; left ungraded".format(cid, grade))
+        grade = grade_fields(edl, clip, dropped)
+        if grade:
+            pic["grade"] = grade
         clips.append(pic)
-        if keep and assets[edl["sources"][clip["source"]]]["hasAudio"] and 0.25 <= speed <= 4:
-            snd = base_clip("sound:" + cid, A1, "audio", start, dur, src_in, speed, aid)
+        if span - moving > EPS:
+            # Editroom's freeze frame: one held frame (the shot's last) for the rest of the span
+            held = base_clip("freeze:" + cid, V1, "video", start + moving, span - moving, clip["out"] - 1.0 / fps, 1.0, aid)
+            held["freeze"] = True
+            if grade:
+                held["grade"] = dict(grade)
+            clips.append(held)
+        if keep and clip.get("audio", True) and assets[edl["sources"][clip["source"]]]["hasAudio"] and 0.25 <= speed <= 4:
+            snd = base_clip("sound:" + cid, A1, "audio", start, moving, src_in, speed, aid)
             snd.update(linkID=link, gainDB=float(audio.get("source_gain_db", 0)))
             clips.append(snd)
         for k, text in enumerate(E.as_list(clip.get("text"))):
-            t = base_clip("text:{}:{}".format(cid, k), V2, "text", row["start"], row["duration"])
+            t = base_clip("text:{}:{}".format(cid, k), None, "text", row["start"], row["duration"])
             t["text"] = text_block(text["value"], TEXT_Y.get(text.get("position", "bottom"), 0.66),
                                    110 if text.get("role") in (None, "title", "headline") else 72)
-            clips.append(t)
-        for what in ("inserts", "fx", "freeze"):
+            titles.append((t["start"], t["start"] + t["duration"], t))
+        for what in ("inserts", "fx"):
             if clip.get(what):
                 dropped.append("{}: {} not carried over".format(cid, what))
     music = audio.get("music")
@@ -156,37 +209,35 @@ def build(root, edl, mac_root=None):
         mid = asset_for(root, music["file"], "audio", assets, mac_root)
         loop = assets[music["file"]]["duration"]
         offset = float(music.get("start", 0)) % loop if loop else 0.0
-        at, n = 0.0, 0
+        at, n, music_clips = 0.0, 0, []
         while at < total - EPS and loop > EPS:
             piece = min(loop - offset, total - at)
             m = base_clip("music:{}".format(n), A2, "audio", at, piece, offset, 1.0, mid)
             m["gainDB"] = float(music.get("gain_db", -16))
-            clips.append(m)
+            music_clips.append(m)
             at, offset, n = at + piece, 0.0, n + 1
-        music_clips = [c for c in clips if c["trackID"] == A2]
         if music_clips:
             music_clips[-1]["fadeOut"] = round(min(float(music.get("fade_out", 1.5)), music_clips[-1]["duration"]), 4)
+        clips += music_clips
         track = {"id": A2, "kind": "audio"}
         if music.get("duck", True) and keep:
             track.update(duckUnder=A1, duckDB=-12.0)
         tracks_audio.append(track)
-    sfx = audio.get("sfx", [])
-    if sfx:
-        for n, s in enumerate(sfx):
-            sid = asset_for(root, s["file"], "audio", assets, mac_root)
-            length = min(assets[s["file"]]["duration"], max(total - float(s["at"]), 0))
-            if length > EPS:
-                c = base_clip("sfx:{}".format(n), A3, "audio", float(s["at"]), length, 0.0, 1.0, sid)
-                c["gainDB"] = float(s.get("gain_db", 0))
-                clips.append(c)
-        tracks_audio.append({"id": A3, "kind": "audio"})
+    for n, s in enumerate(audio.get("sfx", [])):
+        sid = asset_for(root, s["file"], "audio", assets, mac_root)
+        length = min(assets[s["file"]]["duration"], max(total - float(s["at"]), 0))
+        if length > EPS:
+            c = base_clip("sfx:{}".format(n), None, "audio", float(s["at"]), length, 0.0, 1.0, sid)
+            c["gainDB"] = float(s.get("gain_db", 0))
+            effects.append((c["start"], c["start"] + c["duration"], c))
+    tracks_audio += lane_tracks(effects, "SFX", "audio")
+    clips += [c for _, _, c in effects]
+    video_tracks = [{"id": V1, "kind": "video"}] + lane_tracks(titles, "T", "video")
+    clips += [c for _, _, c in titles]
     for what in ("overlays", "subtitles"):
         if edl.get(what):
             dropped.append("{} not carried over (Editroom captions from its own transcript: set_captions)".format(what)
                            if what == "subtitles" else "overlays not carried over")
-    if (edl.get("grade") or {}).get("lut"):
-        dropped.append("LUT {} not carried over (load it in Editroom's grade panel)".format(edl["grade"]["lut"]))
-    video_tracks = [{"id": V1, "kind": "video"}] + ([{"id": V2, "kind": "video"}] if any(c["trackID"] == V2 for c in clips) else [])
     project = {"width": int(fmt["width"]), "height": int(fmt["height"]), "fps": fps, "settingsLocked": False,
                "videoTracks": video_tracks, "audioTracks": tracks_audio, "clips": clips, "assets": list(assets.values()),
                "exportName": edl.get("title", "Mann edit")}

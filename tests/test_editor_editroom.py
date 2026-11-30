@@ -74,6 +74,20 @@ class PhraseTests(unittest.TestCase):
         cues = G.phrase_cues([{"word": "Hello", "start": 1.0, "end": 1.8}], clip_end=1.9)
         self.assertEqual(cues[0][1], 1.9)  # +0.25 s hold, cut at the clip's end
 
+    def test_phrase_limits_hold_on_the_timeline_after_speed(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        words = self.words("one two three four five six seven eight nine ten", step=0.5)  # 5 s of source
+        edl = {"clips": [{"id": "C1", "source": "S", "in": 0.0, "out": 6.0, "speed": 0.5}]}
+        G.write_captions(tmp.name, edl, {"S": words}, {"phrase": True})
+        srt = Path(tmp.name, "captions.srt").read_text(encoding="utf-8")
+        spans = []
+        for line in srt.splitlines():
+            if "-->" in line:
+                a, b = [sum(float(x) * m for x, m in zip(t.replace(",", ".").split(":"), (3600, 60, 1))) for t in line.split(" --> ")]
+                spans.append(b - a)
+        self.assertTrue(spans and all(d <= 2.6 + 0.25 + 1e-3 for d in spans), spans)  # half speed: limits still hold
+
     def test_comma_is_a_preferred_break(self):
         ws = self.words("we went to the market, and then we came home again")
         cues = G.phrase_cues(ws)
@@ -91,6 +105,7 @@ class PresetTests(unittest.TestCase):
         with self.assertRaisesRegex(ProductionError, "between"):
             R.master_target({"master": {"lufs": -2}})
         self.assertIn("attack=5:release=80", R.limiter_chain(3.0, -1.0))
+        self.assertIn("limit=0.8318", R.limiter_chain(0.0, -1.0, margin=0.6))  # a peak-only retry limits lower
 
 
 @unittest.skipUnless(HAS_FFMPEG, "FFmpeg is required for media tests")
@@ -163,6 +178,37 @@ class EditroomMediaTests(unittest.TestCase):
             self.assertTrue((Path(result["file"]).parent / a["relativePath"]).resolve().is_file(), a)
         again = ER.export(self.edit)
         self.assertEqual(json.loads(Path(again["file"]).read_text())["project"]["clips"][0]["id"], p["clips"][0]["id"])  # stable ids
+
+    def test_review_fixes_freeze_mutes_lanes_and_grade(self):
+        ff("-f", "lavfi", "-i", "sine=frequency=900:duration=1.5", self.edit / "raw" / "hit.wav")
+        edl = self.edl()
+        edl["clips"][0].update(freeze=0.6, audio=False)
+        edl["clips"][1]["text"] = [{"value": "Second"}]  # overlaps C01's title during the dissolve
+        edl["audio"]["sfx"] = [{"file": "raw/hit.wav", "at": 1.0}, {"file": "raw/hit.wav", "at": 1.5}]  # play at once
+        edl["grade"] = {"preset": "neutral", "contrast": 1.3, "saturation": 1.2, "exposure": 0.05, "temperature": 5600}
+        write_json(self.edit / "edl.json", edl)
+        doc, dropped = ER.build(self.edit, E.load(self.edit))
+        p = doc["project"]
+        v1 = p["videoTracks"][0]["id"]
+        shots = sorted((c for c in p["clips"] if c["trackID"] == v1), key=lambda c: c["start"])
+        rows, total = E.timeline(edl)
+        held = [c for c in shots if c.get("freeze")]
+        self.assertEqual(len(held), 1)
+        self.assertAlmostEqual(held[0]["start"] + held[0]["duration"], rows[1]["start"] + 0.25, places=3)  # freeze kept
+        self.assertAlmostEqual(shots[-1]["start"] + shots[-1]["duration"], total, places=3)
+        self.assertFalse(any(c.get("linkID") == shots[0]["linkID"] and c["kind"] == "audio" for c in p["clips"]))  # muted
+        self.assertEqual(len(p["videoTracks"]), 3)  # V1 + two stacked title tracks
+        self.assertEqual(len(p["audioTracks"]), 4)  # A1, music, two stacked SFX tracks
+        self.assertEqual(shots[0]["grade"], {"contrast": 25.0, "saturation": 20.0, "exposure": 0.152})
+        self.assertTrue(any("temperature" in d for d in dropped) and any("untested" in d for d in dropped))
+        self.assertTrue(ER.check(doc))
+
+    def test_storyboard_reports_the_preset_level(self):
+        edl = self.edl(master={"preset": "podcast"})
+        write_json(self.edit / "edl.json", edl)
+        E.storyboard(self.edit)
+        text = (self.edit / "storyboard" / "STORYBOARD.md").read_text(encoding="utf-8")
+        self.assertIn("Master loudness -16 LUFS", text)
 
     def test_check_rejects_broken_files(self):
         write_json(self.edit / "edl.json", self.edl())

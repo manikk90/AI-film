@@ -212,29 +212,19 @@ IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
 QUALITY = {"draft": ("veryfast", "20"), "standard": ("faster", "18"), "best": ("slow", "16")}
 
 
-# Delivery loudness presets (integrated LUFS, true-peak ceiling dBTP). Targets after Editroom's export sheet
-# (MIT, (c) 2026 Wonder Assembly LLC): social -14, podcast -16, broadcast -23 (EBU R128). `master.preset` picks one;
-# explicit `master.lufs` / `master.true_peak` still win.
-LOUDNESS_PRESETS = {"social": (-14.0, -1.0), "podcast": (-16.0, -1.0), "broadcast": (-23.0, -1.0)}
+LOUDNESS_PRESETS = E.LOUDNESS_PRESETS
 LOUDNESS_ROUNDS = 4
 LOUDNESS_TOLERANCE_LU = 0.1
 
 
 def master_target(edl, rules=None):
-    """(LUFS, true-peak ceiling) for this edit: master.lufs/true_peak, else master.preset, else the rules defaults."""
-    target = edl.get("master", {}) or {}
-    preset = target.get("preset")
-    require(preset in (None,) + tuple(LOUDNESS_PRESETS), "master.preset must be one of {}".format(sorted(LOUDNESS_PRESETS)))
-    base = LOUDNESS_PRESETS.get(preset) or ((rules or {}).get("loudness_lufs", -14.0), (rules or {}).get("true_peak_max_db", -1.0))
-    lufs = float(target.get("lufs", base[0]))
-    require(-40 <= lufs <= -5, "master.lufs must be between -40 and -5")
-    return lufs, float(target.get("true_peak", base[1]))
+    return E.master_target(edl, rules if rules is not None else load_rules()["rules"])
 
 
-def limiter_chain(gain_db, true_peak):
-    """Gain, then a look-ahead peak limiter 0.3 dB under the true-peak ceiling (alimiter reads sample peaks; the margin
-    covers inter-sample overs, which qc measures with loudnorm's true peak)."""
-    limit = 10 ** ((true_peak - 0.3) / 20.0)
+def limiter_chain(gain_db, true_peak, margin=0.3):
+    """Gain, then a look-ahead peak limiter `margin` dB under the true-peak ceiling (alimiter reads sample peaks; the
+    margin covers inter-sample and AAC overs, which qc measures with loudnorm's true peak)."""
+    limit = 10 ** ((true_peak - margin) / 20.0)
     return "volume={:.2f}dB,alimiter=limit={:.4f}:attack=5:release=80:level=disabled".format(gain_db, limit)
 
 
@@ -275,17 +265,24 @@ def render(root, preview=True, quality="standard"):
         # limiter, up to LOUDNESS_ROUNDS times until within LOUDNESS_TOLERANCE_LU (method after Editroom's Exporter
         # loudness loop, MIT, (c) 2026 Wonder Assembly LLC: gain capped at +40 dB, limiter 5 ms attack / 80 ms release).
         result = media.loudness(master) if measured["lufs"] is not None else {"lufs": None}
-        gain = 0.0
+        gain, margin = 0.0, 0.3
         for _ in range(LOUDNESS_ROUNDS):
-            if result["lufs"] is None or abs(result["lufs"] - lufs) <= LOUDNESS_TOLERANCE_LU:
+            if result["lufs"] is None:
                 break
-            gain = min(gain + lufs - result["lufs"], 40.0)
+            loud_ok = abs(result["lufs"] - lufs) <= LOUDNESS_TOLERANCE_LU
+            peak_ok = result.get("true_peak") is None or result["true_peak"] <= tp
+            if loud_ok and peak_ok:
+                break
+            if not loud_ok:
+                gain = min(gain + lufs - result["lufs"], 40.0)
+            if not peak_ok and result.get("limited"):
+                margin += 0.3  # the AAC encode overshot the last ceiling: limit lower and measure again
             fixed = out / ".fixed.mp4"
             media.run(["ffmpeg", "-hide_banner", "-y", "-i", str(stage), "-map", "0:v", "-map", "0:a", "-c:v", "copy",
-                       "-af", "{},{}".format(norm, limiter_chain(gain, tp)),
+                       "-af", "{},{}".format(norm, limiter_chain(gain, tp, margin)),
                        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(fixed)])
             fixed.replace(master)
-            result = media.loudness(master)
+            result = dict(media.loudness(master), limited=True)
         stage.unlink(missing_ok=True)
         master.replace(final)  # atomic: a failed render never leaves a half-written master.mp4
         master = final
@@ -466,9 +463,14 @@ def contact_sheet(root, count=12, times=None, src=None, out=None):
     cols = n if n <= 4 else (3 if n <= 6 else 4)
     rows = -(-n // cols)
     out = Path(out) if out else root / "renders" / "contact_sheet.jpg"
-    work = out.parent / ".sheet-frames"
-    if work.exists():
-        shutil.rmtree(work)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with project_lock(root):
+        return _sheet(src, times, cols, rows, out)
+
+
+def _sheet(src, times, cols, rows, out):
+    import tempfile
+    work = Path(tempfile.mkdtemp(prefix=".sheet-frames-", dir=str(out.parent)))  # private to this run
     font = E.font_for("0")
     try:
         for i, t in enumerate(times):
@@ -476,7 +478,7 @@ def contact_sheet(root, count=12, times=None, src=None, out=None):
                 t, ":fontfile=" + E.esc(font) if font else "")
             media.save_frame(src, t, work / "f_{:03d}.jpg".format(i + 1),
                              vf="scale='if(gt(iw,ih),360,-2)':'if(gt(iw,ih),-2,360)'," + label)
-        tmp = out.parent / (".tmp_" + out.name)
+        tmp = work / ("sheet" + out.suffix)
         media.run(["ffmpeg", "-v", "error", "-y", "-framerate", "1", "-i", str(work / "f_%03d.jpg"),
                    "-vf", "tile={}x{}:padding=4:margin=4:color=0x1a1a1a".format(cols, rows), "-frames:v", "1", "-q:v", "3", str(tmp)])
         tmp.replace(out)
