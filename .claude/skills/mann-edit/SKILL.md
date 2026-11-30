@@ -27,7 +27,7 @@ You (the main session) coordinate; the **mann** agent (`.claude/agents/mann.md`)
 | **Decision 3: storyboard** | owner | `approve --words "..."` |
 | 5. `render`, `qc` | Mann | `renders/master.mp4`, `preview_720p.mp4`, `QC.md` |
 | 6. Deliver | you | preview + QC summary to the owner |
-| Optional: `editroom <edit>` | Mann | `editroom/<slug>.room`: the cut for the owner to finish in Editroom on his Mac (preview until approved) |
+| 5b. Editroom (fixed step, automatic) | Mann | `render` also writes `renders/<slug>.room`: the approved cut for the owner to finish in Editroom on his Mac; `editroom <edit>` gives a preview any time |
 | Notes from the owner | Mann | scoped correction (below), `/studio-learn` in the same turn |
 
 ## Corrections: whole or part

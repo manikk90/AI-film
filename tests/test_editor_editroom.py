@@ -228,7 +228,10 @@ class EditroomMediaTests(unittest.TestCase):
         write_json(self.edit / "edl.json", edl)
         E.storyboard(self.edit)
         E.approve(self.edit, "synthetic fixture approval")
-        R.render(self.edit, preview=False)
+        made = R.render(self.edit, preview=False)
+        room = self.edit / "renders" / "edit.room"  # fixed step: every approved render also writes the .room
+        self.assertEqual(made["editroom"]["file"], str(room.resolve()))
+        self.assertTrue(ER.check(json.loads(room.read_text(encoding="utf-8"))))
         loud = media.loudness(self.edit / "renders" / "master.mp4")
         self.assertLessEqual(abs(loud["lufs"] + 16), 0.5, loud)
         self.assertLessEqual(loud["true_peak"], -0.8, loud)

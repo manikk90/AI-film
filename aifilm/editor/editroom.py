@@ -18,8 +18,9 @@ Mapping, and what does not carry over (listed in the result's `dropped`):
   captions are not written (Editroom transcribes and captions itself).
 - Not carried (listed): overlays, inserts, fx, burned subtitles, LUT files, Kelvin temperature, grain, vignette.
 
-This writes a file for the owner's own Mac; it does not render, and a `.room` of an EDL the owner has not approved
-is a preview only (Mann's storyboard gate still decides what is delivered)."""
+This writes a file for the owner's own Mac; it does not render. Fixed step (owner rule 2026-11-30): every approved
+`render` also writes renders/<slug>.room next to master.mp4, so the owner can finish the approved cut in Editroom.
+`editroom` on an EDL the owner has not approved writes editroom/<slug>.room, a preview only."""
 
 import os
 import uuid
@@ -273,21 +274,30 @@ def check(doc):
     return True
 
 
+def write_room(root, edl, out, mac_root=None):
+    """Build and write the `.room` for an already validated EDL; the caller holds the project lock."""
+    root = Path(root).resolve()
+    doc, dropped = build(root, edl, mac_root=mac_root)
+    out = Path(out).resolve()
+    require(out.suffix in (".room", ".cutplay"), "the Editroom file must end in .room")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # Editroom falls back to relativePath, read from the project file's folder: make it relative to the file
+    for a in doc["project"]["assets"]:
+        a["relativePath"] = os.path.relpath(str(root / a["relativePath"]), str(out.parent))
+    write_json(out, doc)
+    return {"file": str(out), "clips": len(doc["project"]["clips"]), "dropped": dropped}
+
+
 def export(root, out=None, mac_root=None):
-    """Write <project>/editroom/<slug>.room (or `out`) from edl.json. Returns {"file", "clips", "dropped", "approved"}."""
+    """Write <project>/editroom/<slug>.room (or `out`) from edl.json: a preview the owner can open at any time.
+    Returns {"file", "clips", "dropped", "approved"}. The approved one is written by `render` (renders/<slug>.room)."""
     root = Path(root).resolve()
     with project_lock(root):
         edl = E.load(root)
         E.validate(root, edl)
-        doc, dropped = build(root, edl, mac_root=mac_root)
-        out = Path(out).resolve() if out else root / "editroom" / "{}.room".format(root.name)
-        require(out.suffix in (".room", ".cutplay"), "the Editroom file must end in .room")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        # Editroom falls back to relativePath, read from the project file's folder: make it relative to the file
-        for a in doc["project"]["assets"]:
-            a["relativePath"] = os.path.relpath(str(root / a["relativePath"]), str(out.parent))
-        write_json(out, doc)
-        return {"file": str(out), "clips": len(doc["project"]["clips"]), "dropped": dropped, "approved": bool(E.approved(root, edl))}
+        result = write_room(root, edl, Path(out) if out else root / "editroom" / "{}.room".format(root.name), mac_root)
+        result["approved"] = bool(E.approved(root, edl))
+        return result
 
 
-__all__ = ["build", "check", "export"]
+__all__ = ["build", "check", "export", "write_room"]
