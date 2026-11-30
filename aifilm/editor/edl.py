@@ -145,9 +145,18 @@ def validate(root, edl):
             require(fx in FX, "{}: unknown fx {!r}; choose from {}".format(cid, fx, sorted(FX)))
         zoom = clip.get("zoom")
         if zoom:
-            require(isinstance(zoom, dict), cid + ": zoom must be an object like {\"from\": 1.0, \"to\": 1.2}")
-            num(zoom.get("from", 1.0), cid + ".zoom.from", 1.0, 3.0)
-            num(zoom.get("to", 1.0), cid + ".zoom.to", 1.0, 3.0)
+            require(isinstance(zoom, dict), cid + ": zoom must be an object like {\"from\": 1.0, \"to\": 1.2} or {\"mode\": \"in\", \"scale\": 1.2}")
+            if "mode" in zoom:
+                require(zoom["mode"] in ZOOM_MODES, "{}: zoom.mode must be one of {}".format(cid, list(ZOOM_MODES)))
+                num(zoom.get("scale", 1.15), cid + ".zoom.scale", 1.0, 3.0)
+                if zoom.get("seconds") is not None:
+                    num(zoom["seconds"], cid + ".zoom.seconds", 0.04)
+                focus = zoom.get("focus", [0.5, 0.5])
+                require(isinstance(focus, list) and len(focus) == 2 and all(isinstance(v, (int, float)) and 0 <= v <= 1 for v in focus),
+                        cid + ": zoom.focus must be [x, y] as fractions of the frame")
+            else:
+                num(zoom.get("from", 1.0), cid + ".zoom.from", 1.0, 3.0)
+                num(zoom.get("to", 1.0), cid + ".zoom.to", 1.0, 3.0)
         require(clip.get("treatment") in (None, "speaker", "overlay", "cover"), cid + ": treatment must be speaker, overlay or cover")
         require(clip.get("timing") in (None, "lead", "sync", "wait"), cid + ": timing must be lead, sync or wait")
         for text in as_list(clip.get("text")):
@@ -293,6 +302,63 @@ def frame_chain(edl, W, H):
     return ["scale={W}:{H}:force_original_aspect_ratio=increase".format(W=W, H=H), "crop={W}:{H}".format(W=W, H=H)]
 
 
+ZOOM_MODES = ("in", "out", "inout")
+# Delivery loudness presets (integrated LUFS, true-peak ceiling dBTP). Targets after Editroom's export sheet
+# (MIT, (c) 2026 Wonder Assembly LLC): social -14, podcast -16, broadcast -23 (EBU R128). `master.preset` picks one;
+# explicit `master.lufs` / `master.true_peak` still win. Without either, editor/rules.json decides (-14 / -1).
+LOUDNESS_PRESETS = {"social": (-14.0, -1.0), "podcast": (-16.0, -1.0), "broadcast": (-23.0, -1.0)}
+
+
+def master_target(edl, rules=None):
+    """(LUFS, true-peak ceiling) for this edit: master.lufs/true_peak, else master.preset, else the rules defaults.
+    The storyboard, the render and qc all read it, so the owner approves the exact level that is rendered."""
+    if rules is None:
+        from .render import load_rules
+        rules = load_rules()["rules"]
+    target = edl.get("master", {}) or {}
+    preset = target.get("preset")
+    require(preset in (None,) + tuple(LOUDNESS_PRESETS), "master.preset must be one of {}".format(sorted(LOUDNESS_PRESETS)))
+    base = LOUDNESS_PRESETS.get(preset) or (rules.get("loudness_lufs", -14.0), rules.get("true_peak_max_db", -1.0))
+    lufs = float(target.get("lufs", base[0]))
+    require(-40 <= lufs <= -5, "master.lufs must be between -40 and -5")
+    return lufs, float(target.get("true_peak", base[1]))
+
+
+def zoom_points(mode, length, seconds=None):
+    """Eased zoom keyframes (p1, p2, p3, p4) in clip seconds: the push runs p1->p2, holds, and releases p3->p4.
+
+    Method and numbers after Editroom's ZoomMove (MIT, (c) 2026 Wonder Assembly LLC): the move lasts
+    m = min(max(0.25 * length, 0.5), 2, length / 2) unless `seconds` is given (still capped at half the clip)."""
+    m = min(max(0.25 * length, 0.5), 2.0, length / 2.0) if seconds is None else min(float(seconds), length / 2.0)
+    return {"in": (0.0, m, length, length), "out": (0.0, 0.0, length - m, length), "inout": (0.0, m, length - m, length)}[mode]
+
+
+def zoom_scale(mode, scale, length, t, seconds=None):
+    """The zoom factor at clip time t (smoothstep k*k*(3-2k)); the Python twin of zoom_expr, for tests and previews."""
+    p1, p2, p3, p4 = zoom_points(mode, length, seconds)
+
+    def ss(a, b):
+        if b <= a:
+            return 1.0 if t >= b else 0.0
+        k = min(1.0, max(0.0, (t - a) / (b - a)))
+        return k * k * (3 - 2 * k)
+    k = {"in": ss(p1, p2), "out": 1 - ss(p3, p4), "inout": ss(p1, p2) * (1 - ss(p3, p4))}[mode]
+    return 1 + (scale - 1) * k
+
+
+def zoom_expr(mode, scale, length, seconds=None):
+    """FFmpeg expression (in t) for zoom_scale; the crop then keeps the frame filled, so no edge ever shows."""
+    p1, p2, p3, p4 = zoom_points(mode, length, seconds)
+
+    def ss(a, b):
+        if b - a < 1e-6:
+            return "gte(t,{:.4f})".format(b)
+        k = "clip((t-{:.4f})/{:.4f},0,1)".format(a, b - a)
+        return "({k}*{k}*(3-2*{k}))".format(k=k)
+    k = {"in": ss(p1, p2), "out": "(1-{})".format(ss(p3, p4)), "inout": "({}*(1-{}))".format(ss(p1, p2), ss(p3, p4))}[mode]
+    return "(1+{:.4f}*{})".format(scale - 1, k)
+
+
 def clip_video_chain(root, edl, clip):
     """FFmpeg filters that turn a trimmed source clip into a formatted, graded, titled shot."""
     fmt = edl["format"]
@@ -303,7 +369,12 @@ def clip_video_chain(root, edl, clip):
     from . import reframe
     chain += reframe.chain(root, edl, clip) or frame_chain(edl, W, H)
     zoom = clip.get("zoom")
-    if zoom and (zoom.get("from", 1.0) != 1.0 or zoom.get("to", 1.0) != 1.0):
+    if zoom and "mode" in zoom and float(zoom.get("scale", 1.15)) != 1.0:
+        fx, fy = zoom.get("focus", [0.5, 0.5])
+        expr = zoom_expr(zoom["mode"], float(zoom.get("scale", 1.15)), (clip["out"] - clip["in"]) / speed, zoom.get("seconds"))
+        chain += ["scale=w='2*trunc({W}*{e}/2)':h='2*trunc({H}*{e}/2)':eval=frame".format(W=W, H=H, e=expr),
+                  "crop={W}:{H}:x='(iw-{W})*{fx}':y='(ih-{H})*{fy}'".format(W=W, H=H, fx=float(fx), fy=float(fy))]
+    elif zoom and "mode" not in zoom and (zoom.get("from", 1.0) != 1.0 or zoom.get("to", 1.0) != 1.0):
         z0, z1 = float(zoom.get("from", 1.0)), float(zoom.get("to", 1.0))
         expr = "({z0}+({z1}-{z0})*min(1,t/{d}))".format(z0=z0, z1=z1, d=dur)
         chain += ["scale=w='2*trunc({W}*{e}/2)':h='2*trunc({H}*{e}/2)':eval=frame".format(W=W, H=H, e=expr),
@@ -846,8 +917,9 @@ def storyboard_markdown(edl, rec, total):
         lines.append("- Motion graphic `{}` at {}".format(o["file"], tc(o.get("at", 0))))
     if edl.get("subtitles"):
         lines.append("- Subtitles `{}` ({})".format(edl["subtitles"]["file"], "burned in" if edl["subtitles"].get("burn", True) else "sidecar"))
-    master = edl.get("master", {})
-    lines.append("- Master loudness {} LUFS, true peak <= {} dBTP".format(master.get("lufs", -14), master.get("true_peak", -1)))
+    lufs, peak = master_target(edl)
+    preset = (edl.get("master") or {}).get("preset")
+    lines.append("- Master loudness {:g} LUFS, true peak <= {:g} dBTP{}".format(lufs, peak, " (preset {})".format(preset) if preset else ""))
     lines += ["", "## Rules applied (Mann fills this before showing the owner)", "",
               "For each Editor rule in `studio/LEARNINGS.md` and `editor/rules.json`, one line: how this cut follows it.", ""]
     return "\n".join(lines) + "\n"

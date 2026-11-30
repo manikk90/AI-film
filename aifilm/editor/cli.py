@@ -150,6 +150,16 @@ def parser():
     p = c.add_parser("qc", help="Measure the master against the EDL, editor/rules.json and the style target")
     p.add_argument("edit")
     p.add_argument("--frames", type=float, default=1.5, help="Also export QC frames every N seconds (0 = none)")
+    p = c.add_parser("sheet", help="One labelled contact sheet (up to 12 frames, time stamped) of the master or any video")
+    p.add_argument("edit")
+    p.add_argument("--count", type=int, default=12)
+    p.add_argument("--times", help="Comma-separated seconds instead of even spacing")
+    p.add_argument("--src", help="A video other than renders/master.mp4")
+    p.add_argument("--out", help="Output JPEG (default renders/contact_sheet.jpg)")
+    p = c.add_parser("editroom", help="Write the cut as an Editroom project (.room) the owner opens on his Mac")
+    p.add_argument("edit")
+    p.add_argument("--out", help="Output .room (default <edit>/editroom/<slug>.room)")
+    p.add_argument("--mac-root", help="The edit folder's path on the owner's Mac, for absolute media paths")
     p = c.add_parser("fetch", help="Download a reference video with yt-dlp (for style study)")
     p.add_argument("url")
     p.add_argument("dest")
@@ -340,6 +350,12 @@ def main(argv=None):
             result = {"passed": rec["passed"], "checks": rec["checks"], "qc_frames": len(frames), "report": str(Path(args.edit) / "renders" / "QC.md")}
             print(json.dumps(result, indent=2, ensure_ascii=False))
             return 0 if rec["passed"] else 1
+        elif cmd == "sheet":
+            times = [float(x) for x in args.times.split(",")] if args.times else None
+            result = R.contact_sheet(args.edit, args.count, times, src=args.src, out=args.out)
+        elif cmd == "editroom":
+            from . import editroom as ER
+            result = ER.export(args.edit, out=args.out, mac_root=args.mac_root)
         elif cmd == "fetch":
             result = {"file": T.fetch(args.url, args.dest)}
         elif cmd == "analyze-style":
