@@ -668,6 +668,73 @@ def brief_title(root):
     return None
 
 
+PHRASE_MAX_CHARS, PHRASE_MAX_SECONDS, PHRASE_PAUSE = 26, 2.6, 0.5
+
+
+def phrase_cues(words, clip_end=None, max_chars=PHRASE_MAX_CHARS, max_seconds=PHRASE_MAX_SECONDS, pause=PHRASE_PAUSE):
+    """Readable caption lines from word timings: [(start, end, text)].
+
+    Method and numbers after Editroom's Captions (MIT, (c) 2026 Wonder Assembly LLC): a phrase ends at a pause of
+    `pause` s or more or at . ? ! |; a phrase is split into n = max(ceil(chars / 26), ceil(seconds / 2.6)) lines at
+    even character shares, preferring a break after a comma; a line holds until min(next line, clip end,
+    max(last word end + 0.25, line start + 0.6)). A line over 26 characters is split again while it has 2+ words."""
+    words = [w for w in words if w.get("word", "").strip()]
+    phrases, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(w)
+        nxt = words[i + 1] if i + 1 < len(words) else None
+        if nxt is None or nxt["start"] - w["end"] >= pause or re.search(r"[.?!।]$", w["word"].strip()):
+            phrases.append(cur)
+            cur = []
+
+    def text_of(group):
+        return " ".join(w["word"].strip() for w in group)
+
+    def split(group, n):
+        if n <= 1 or len(group) <= 1:
+            return [group]
+        lengths = [len(w["word"].strip()) + 1 for w in group]
+        total, cuts, acc, pos = sum(lengths), [], 0, []
+        for length in lengths[:-1]:
+            acc += length
+            pos.append(acc)
+        for j in range(1, n):
+            goal = total * j / n
+            best = min((k for k in range(len(pos)) if k not in cuts),
+                       key=lambda k: abs(pos[k] - goal) - (6 if group[k]["word"].strip().endswith(",") else 0), default=None)
+            if best is not None:
+                cuts.append(best)
+        cuts = sorted(set(cuts))
+        out, start = [], 0
+        for k in cuts:
+            out.append(group[start:k + 1])
+            start = k + 1
+        out.append(group[start:])
+        return [g for g in out if g]
+
+    lines = []
+    for ph in phrases:
+        chars, secs = len(text_of(ph)), ph[-1]["end"] - ph[0]["start"]
+        n = max(math.ceil(chars / float(max_chars)), math.ceil(secs / float(max_seconds)), 1)
+        pending = split(ph, min(n, len(ph)))
+        while pending:
+            g = pending.pop(0)
+            if len(g) > 1 and (len(text_of(g)) > max_chars or g[-1]["end"] - g[0]["start"] > max_seconds):
+                pending[:0] = split(g, 2)
+            else:
+                lines.append(g)
+    cues = []
+    for i, g in enumerate(lines):
+        a = g[0]["start"]
+        end = max(g[-1]["end"] + 0.25, a + 0.6)
+        if i + 1 < len(lines):
+            end = min(end, lines[i + 1][0]["start"])
+        if clip_end is not None:
+            end = min(end, clip_end)
+        cues.append((round(a, 3), round(max(end, a + 0.05), 3), text_of(g)))
+    return cues
+
+
 def write_captions(root, edl, words_by_source, caps):
     """Map source word timings onto the cut's timeline and write captions.srt."""
     from .tools import srt_time
@@ -679,6 +746,11 @@ def write_captions(root, edl, words_by_source, caps):
         for w in words:
             timeline_words.append({"start": round(row["start"] + (w["start"] - clip["in"]) / speed, 3),
                                    "end": round(row["start"] + (w["end"] - clip["in"]) / speed, 3), "word": w["word"].strip()})
+        if caps.get("phrase"):
+            for a, b, text in phrase_cues(words, clip_end=clip["out"]):
+                cues.append((max(row["start"] + (a - clip["in"]) / speed, row["start"]),
+                             min(row["start"] + (b - clip["in"]) / speed, row["end"]), text))
+            continue
         for k in range(0, len(words), n):
             chunk_ = words[k:k + n]
             a = row["start"] + (chunk_[0]["start"] - clip["in"]) / speed

@@ -212,6 +212,32 @@ IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
 QUALITY = {"draft": ("veryfast", "20"), "standard": ("faster", "18"), "best": ("slow", "16")}
 
 
+# Delivery loudness presets (integrated LUFS, true-peak ceiling dBTP). Targets after Editroom's export sheet
+# (MIT, (c) 2026 Wonder Assembly LLC): social -14, podcast -16, broadcast -23 (EBU R128). `master.preset` picks one;
+# explicit `master.lufs` / `master.true_peak` still win.
+LOUDNESS_PRESETS = {"social": (-14.0, -1.0), "podcast": (-16.0, -1.0), "broadcast": (-23.0, -1.0)}
+LOUDNESS_ROUNDS = 4
+LOUDNESS_TOLERANCE_LU = 0.1
+
+
+def master_target(edl, rules=None):
+    """(LUFS, true-peak ceiling) for this edit: master.lufs/true_peak, else master.preset, else the rules defaults."""
+    target = edl.get("master", {}) or {}
+    preset = target.get("preset")
+    require(preset in (None,) + tuple(LOUDNESS_PRESETS), "master.preset must be one of {}".format(sorted(LOUDNESS_PRESETS)))
+    base = LOUDNESS_PRESETS.get(preset) or ((rules or {}).get("loudness_lufs", -14.0), (rules or {}).get("true_peak_max_db", -1.0))
+    lufs = float(target.get("lufs", base[0]))
+    require(-40 <= lufs <= -5, "master.lufs must be between -40 and -5")
+    return lufs, float(target.get("true_peak", base[1]))
+
+
+def limiter_chain(gain_db, true_peak):
+    """Gain, then a look-ahead peak limiter 0.3 dB under the true-peak ceiling (alimiter reads sample peaks; the margin
+    covers inter-sample overs, which qc measures with loudnorm's true peak)."""
+    limit = 10 ** ((true_peak - 0.3) / 20.0)
+    return "volume={:.2f}dB,alimiter=limit={:.4f}:attack=5:release=80:level=disabled".format(gain_db, limit)
+
+
 def render(root, preview=True, quality="standard"):
     root = Path(root)
     media.need("ffmpeg")
@@ -236,8 +262,7 @@ def render(root, preview=True, quality="standard"):
         finally:
             for f in textfiles:
                 Path(f).unlink(missing_ok=True)
-        target = edl.get("master", {})
-        lufs, tp = float(target.get("lufs", -14)), float(target.get("true_peak", -1))
+        lufs, tp = master_target(edl)
         measured = media.loudness(stage)
         if measured["lufs"] is None:
             norm = "anull"
@@ -246,18 +271,20 @@ def render(root, preview=True, quality="standard"):
                     "aresample=48000").format(lufs, tp, measured["lufs"], measured["true_peak"], measured["lra"] or 7)
         media.run(["ffmpeg", "-hide_banner", "-y", "-i", str(stage), "-map", "0:v", "-map", "0:a", "-c:v", "copy", "-af", norm,
                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(master)])
-        # loudnorm misses on very short or very dynamic mixes; measure and correct with a gain + limiter pass.
+        # loudnorm misses on very short or very dynamic mixes; measure the file and correct with gain + a look-ahead
+        # limiter, up to LOUDNESS_ROUNDS times until within LOUDNESS_TOLERANCE_LU (method after Editroom's Exporter
+        # loudness loop, MIT, (c) 2026 Wonder Assembly LLC: gain capped at +40 dB, limiter 5 ms attack / 80 ms release).
         result = media.loudness(master) if measured["lufs"] is not None else {"lufs": None}
-        for _ in range(2):
-            if result["lufs"] is None or abs(result["lufs"] - lufs) <= 0.5:
+        gain = 0.0
+        for _ in range(LOUDNESS_ROUNDS):
+            if result["lufs"] is None or abs(result["lufs"] - lufs) <= LOUDNESS_TOLERANCE_LU:
                 break
+            gain = min(gain + lufs - result["lufs"], 40.0)
             fixed = out / ".fixed.mp4"
-            limit = 10 ** ((tp - 0.3) / 20.0)
             media.run(["ffmpeg", "-hide_banner", "-y", "-i", str(stage), "-map", "0:v", "-map", "0:a", "-c:v", "copy",
-                       "-af", "{},volume={:.2f}dB,alimiter=limit={:.4f}:level=disabled".format(norm, lufs - result["lufs"], limit),
+                       "-af", "{},{}".format(norm, limiter_chain(gain, tp)),
                        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(fixed)])
             fixed.replace(master)
-            norm = "{},volume={:.2f}dB".format(norm, lufs - result["lufs"])
             result = media.loudness(master)
         stage.unlink(missing_ok=True)
         master.replace(final)  # atomic: a failed render never leaves a half-written master.mp4
@@ -353,15 +380,13 @@ def _qc(root):
     check("resolution", (info.get("width"), info.get("height")) == (fmt["width"], fmt["height"]),
           "{}x{} vs {}x{}".format(info.get("width"), info.get("height"), fmt["width"], fmt["height"]))
     check("fps", abs(info.get("fps", 0) - float(fmt.get("fps", 30))) < 0.05, "{} fps".format(info.get("fps")))
-    target = edl.get("master", {})
-    lufs_target = float(target.get("lufs", rules["loudness_lufs"]))
+    lufs_target, tp_target = master_target(edl, rules)
     loud = media.loudness(master) if info["has_audio"] else {"lufs": None, "true_peak": None}
     if loud["lufs"] is None:
         check("loudness", False, "no measurable audio")
     else:
         check("loudness", abs(loud["lufs"] - lufs_target) <= rules["loudness_tolerance_lu"], "{} LUFS (target {})".format(loud["lufs"], lufs_target))
-        check("true peak", loud["true_peak"] <= float(target.get("true_peak", rules["true_peak_max_db"])) + 0.2,
-              "{} dBTP (max {})".format(loud["true_peak"], target.get("true_peak", rules["true_peak_max_db"])))
+        check("true peak", loud["true_peak"] <= tp_target + 0.2, "{} dBTP (max {})".format(loud["true_peak"], tp_target))
     blacks = [b for b in media.black_segments(master, rules["max_black_seconds"]) if not edl.get("allow_black")]
     check("black frames", not blacks, ", ".join("{}-{}".format(E.tc(b["start"]), E.tc(b["end"])) for b in blacks) or "none")
     # A/V lengths and a black tail (method: kurbaitaev/ghost-editor QC, MIT; thresholds `observed` in rules.json).
@@ -423,6 +448,43 @@ def _qc(root):
     return record
 
 
+def contact_sheet(root, count=12, times=None, src=None, out=None):
+    """One labelled grid of frames for a quick look (method after Editroom's ContactSheet, MIT, (c) 2026 Wonder
+    Assembly LLC): up to 12 frames at (i + 0.5) * duration / n or the given times, each at most 360 px on its long
+    side and stamped with its time, 1-4 columns (n <= 4: n; <= 6: 3; else 4), 4 px dark-grey gaps.
+    Returns {"file", "times"}."""
+    root = Path(root)
+    src = Path(src) if src else root / "renders" / "master.mp4"
+    require(src.exists(), "No {}; render first".format(src))
+    dur = media.probe(src)["duration"]
+    if times:
+        times = [min(max(float(t), 0.0), max(dur - 0.05, 0.0)) for t in times][:12]
+    else:
+        n = max(1, min(int(count), 12))
+        times = [(i + 0.5) * dur / n for i in range(n)]
+    n = len(times)
+    cols = n if n <= 4 else (3 if n <= 6 else 4)
+    rows = -(-n // cols)
+    out = Path(out) if out else root / "renders" / "contact_sheet.jpg"
+    work = out.parent / ".sheet-frames"
+    if work.exists():
+        shutil.rmtree(work)
+    font = E.font_for("0")
+    try:
+        for i, t in enumerate(times):
+            label = "drawtext=text='{:.1f}s':x=6:y=h-th-8:fontsize=15:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=4{}".format(
+                t, ":fontfile=" + E.esc(font) if font else "")
+            media.save_frame(src, t, work / "f_{:03d}.jpg".format(i + 1),
+                             vf="scale='if(gt(iw,ih),360,-2)':'if(gt(iw,ih),-2,360)'," + label)
+        tmp = out.parent / (".tmp_" + out.name)
+        media.run(["ffmpeg", "-v", "error", "-y", "-framerate", "1", "-i", str(work / "f_%03d.jpg"),
+                   "-vf", "tile={}x{}:padding=4:margin=4:color=0x1a1a1a".format(cols, rows), "-frames:v", "1", "-q:v", "3", str(tmp)])
+        tmp.replace(out)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    return {"file": str(out), "times": [round(t, 2) for t in times]}
+
+
 def contact_frames(root, every=1.5):
     """Individual numbered QC frames from the master, every `every` seconds."""
     root = Path(root)
@@ -440,4 +502,4 @@ def contact_frames(root, every=1.5):
     return files
 
 
-__all__ = ["render", "qc", "contact_frames", "ProductionError"]
+__all__ = ["render", "qc", "contact_frames", "contact_sheet", "master_target", "ProductionError"]
