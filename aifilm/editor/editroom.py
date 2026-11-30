@@ -19,10 +19,11 @@ Mapping, and what does not carry over (listed in the result's `dropped`):
 - Not carried (listed): overlays, inserts, fx, burned subtitles, LUT files, Kelvin temperature, grain, vignette.
 
 This writes a file for the owner's own Mac; it does not render. Fixed step (owner rule 2026-11-30): every approved
-`render` also writes renders/<slug>.room next to master.mp4, so the owner can finish the approved cut in Editroom.
+`render` also packages renders/editroom/ (<slug>.room + media/), so the owner can finish the approved cut in Editroom.
 `editroom` on an EDL the owner has not approved writes editroom/<slug>.room, a preview only."""
 
 import os
+import shutil
 import uuid
 from pathlib import Path
 
@@ -288,9 +289,53 @@ def write_room(root, edl, out, mac_root=None):
     return {"file": str(out), "clips": len(doc["project"]["clips"]), "dropped": dropped}
 
 
+PACKAGE_MEDIA_BUDGET = 150 * 1024 * 1024  # media copied into a package up to this size; the delivery zip limit is 400 MiB
+
+
+def package(root, edl, folder, budget=PACKAGE_MEDIA_BUDGET):
+    """A self-contained Editroom folder for delivery: folder/<slug>.room, whose media point at folder/media/<name>.
+
+    The media (footage, music, SFX used by the cut) are hard-linked (or copied) into media/ when they fit in `budget`,
+    so a short reel opens on the owner's Mac straight from the delivery zip. A bigger edit gets MEDIA.txt instead,
+    listing which of the owner's own files to drop into media/ (his originals have the same names). The folder is
+    rebuilt from scratch every time, so a failed export never leaves an old project behind. Caller holds the lock."""
+    root, folder = Path(root).resolve(), Path(folder).resolve()
+    if folder.exists():
+        shutil.rmtree(folder)
+    media = folder / "media"
+    media.mkdir(parents=True)
+    doc, dropped = build(root, edl)
+    names, total = {}, 0
+    for a in doc["project"]["assets"]:
+        rel = a["relativePath"]
+        name = Path(rel).name
+        if name in names.values():  # two sources with one file name: keep both
+            name = "{}_{}".format(len(names), name)
+        names[rel] = name
+        total += inside(root, rel).stat().st_size
+    copied = total <= budget
+    for a in doc["project"]["assets"]:
+        rel, name = a["relativePath"], names[a["relativePath"]]
+        a.update(relativePath="media/" + name, path="media/" + name, name=name)
+        if copied:
+            try:
+                os.link(inside(root, rel), media / name)
+            except OSError:
+                shutil.copy2(inside(root, rel), media / name)
+    if not copied:
+        (media / "MEDIA.txt").write_text(
+            "Put these files in this media/ folder (your own originals, same names), then open the .room in Editroom.\n"
+            "Mann left them out because together they are {:.0f} MiB, too big for the delivery zip.\n\n".format(total / 1048576)
+            + "\n".join("{}  (from {})".format(names[r], r) for r in names) + "\n", encoding="utf-8")
+    out = folder / "{}.room".format(root.name)
+    write_json(out, doc)
+    return {"file": str(out), "clips": len(doc["project"]["clips"]), "dropped": dropped, "media_included": copied,
+            "media_mib": round(total / 1048576, 1)}
+
+
 def export(root, out=None, mac_root=None):
     """Write <project>/editroom/<slug>.room (or `out`) from edl.json: a preview the owner can open at any time.
-    Returns {"file", "clips", "dropped", "approved"}. The approved one is written by `render` (renders/<slug>.room)."""
+    Returns {"file", "clips", "dropped", "approved"}. The approved one is written by `render` (renders/editroom/<slug>.room)."""
     root = Path(root).resolve()
     with project_lock(root):
         edl = E.load(root)
@@ -300,4 +345,4 @@ def export(root, out=None, mac_root=None):
         return result
 
 
-__all__ = ["build", "check", "export", "write_room"]
+__all__ = ["build", "check", "export", "package", "write_room"]

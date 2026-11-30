@@ -229,9 +229,19 @@ class EditroomMediaTests(unittest.TestCase):
         E.storyboard(self.edit)
         E.approve(self.edit, "synthetic fixture approval")
         made = R.render(self.edit, preview=False)
-        room = self.edit / "renders" / "edit.room"  # fixed step: every approved render also writes the .room
+        room = self.edit / "renders" / "editroom" / "edit.room"  # fixed step: every approved render packages the .room
         self.assertEqual(made["editroom"]["file"], str(room.resolve()))
-        self.assertTrue(ER.check(json.loads(room.read_text(encoding="utf-8"))))
+        doc = json.loads(room.read_text(encoding="utf-8"))
+        self.assertTrue(ER.check(doc))
+        self.assertTrue(made["editroom"]["media_included"])
+        for a in doc["project"]["assets"]:  # everything the project needs sits inside the delivered folder
+            self.assertTrue(a["relativePath"].startswith("media/"), a)
+            self.assertTrue((room.parent / a["relativePath"]).is_file(), a)
+        small = ER.package(self.edit, E.load(self.edit), self.edit / "renders" / "editroom", budget=1)
+        self.assertFalse(small["media_included"])
+        listing = (self.edit / "renders" / "editroom" / "media" / "MEDIA.txt").read_text(encoding="utf-8")
+        self.assertIn("a.mp4", listing)
+        self.assertFalse((self.edit / "renders" / "editroom" / "media" / "a.mp4").exists())  # rebuilt from scratch
         loud = media.loudness(self.edit / "renders" / "master.mp4")
         self.assertLessEqual(abs(loud["lufs"] + 16), 0.5, loud)
         self.assertLessEqual(loud["true_peak"], -0.8, loud)

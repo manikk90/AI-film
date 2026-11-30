@@ -296,8 +296,9 @@ def render(root, preview=True, quality="standard"):
         # finish on his Mac. A failure here never fails the render; it is reported instead.
         from . import editroom
         try:
-            room = editroom.write_room(root, edl, out / "{}.room".format(Path(root).resolve().name))
+            room = editroom.package(root, edl, out / "editroom")
         except (ProductionError, OSError, KeyError, ValueError) as exc:
+            shutil.rmtree(out / "editroom", ignore_errors=True)  # never deliver a project from an older cut
             room = {"file": None, "error": str(exc)}
         write_json(out / "render.json", {"edl_fingerprint": E.edit_fingerprint(root, edl), "rendered": now(),
                                          "expected_seconds": total, "file": "renders/master.mp4", "clips": stats,
