@@ -65,6 +65,16 @@ class RhythmTest(unittest.TestCase):
         self.assertFalse(rhythm(timeline_edl([(3.0, "cover"), (3.0, "speaker")]))["open and close on the speaker"])
         self.assertFalse(rhythm(timeline_edl([(3.0, "speaker"), (3.0, "overlay")]))["open and close on the speaker"])
 
+    def test_dissolve_overlap_still_merges_speaker_runs(self):
+        # Regression (review P2): with dissolves, clips overlap on the timeline; two 5 s speaker
+        # clips joined by a 0.5 s dissolve are one 9.5 s speaker-only stretch.
+        edl = timeline_edl([(5.0, "speaker"), (5.0, "speaker"), (4.0, "cover"), (3.0, "speaker")])
+        edl["clips"][1]["transition_in"] = {"type": "dissolve", "duration": 0.5}
+        segs = TR.segments(edl)
+        self.assertEqual([s["kind"] for s in segs], ["speaker", "cover", "speaker"])
+        self.assertAlmostEqual(segs[0]["end"], 9.5)
+        self.assertFalse(rhythm(edl)["speaker-only run"])
+
     def test_inserts_count_as_cover_and_legacy_edls_are_untouched(self):
         edl = timeline_edl([(10.0, "speaker")])
         edl["clips"][0]["inserts"] = [{"source": "A", "in": 0, "out": 4, "at": 3.0}]
@@ -141,6 +151,61 @@ class FaceClearCraftCase(unittest.TestCase):
     def test_items_clear_of_the_face_pass(self):
         r = self.found("bottom", [0.05, 0.6, 0.95, 0.65])
         self.assertEqual(r["nothing over the face"]["result"], "pass", r["nothing over the face"])
+
+    def test_still_overlay_without_duration_is_checked_to_the_end(self):
+        # Regression (review P2): the renderer loops a still from `at` to the end of the film, so
+        # the face check must cover that whole span, not the image's ~0 s probe duration.
+        from aifilm.editor import craft as C
+        ff("-f", "lavfi", "-i", "color=c=red:s=36x64", "-frames:v", "1", self.edit / "sticker.png")
+        edl = {"version": 1, "format": {"width": 360, "height": 640, "fps": 30, "reframe": "auto"}, "sources": {"A": "raw/face.mp4"},
+               "clips": [{"id": "C01", "source": "A", "in": 0, "out": 4, "treatment": "overlay"}],
+               "overlays": [{"file": "sticker.png", "at": 2.0, "bbox": [0.2, 0.25, 0.8, 0.5]}]}
+        self.assertEqual(E.overlay_window(self.edit, edl["overlays"][0], 4.0), (2.0, 4.0))
+        r = {f["check"]: f for f in C.check(self.edit, edl, sample_contrast=False)}
+        self.assertEqual(r["nothing over the face"]["result"], "fail", r["nothing over the face"])
+
+    def test_burned_subtitles_on_the_face_fail(self):
+        # Regression (review P2): burned subtitle cues are drawn too, so they join the face check.
+        from aifilm.editor import craft as C
+        (self.edit / "caps.srt").write_text("1\n00:00:00,500 --> 00:00:02,000\nTeen baatein\n", encoding="utf-8")
+        edl = {"version": 1, "format": {"width": 360, "height": 640, "fps": 30, "reframe": "auto"}, "sources": {"A": "raw/face.mp4"},
+               "clips": [{"id": "C01", "source": "A", "in": 0, "out": 4, "treatment": "speaker"}],
+               "subtitles": {"file": "caps.srt", "position": "top", "margin_v_px": 200}}
+        r = {f["check"]: f for f in C.check(self.edit, edl, sample_contrast=False)}
+        self.assertEqual(r["nothing over the face"]["result"], "fail", r["nothing over the face"])
+        self.assertIn("subtitle", r["nothing over the face"]["detail"])
+        edl["subtitles"]["burn"] = False
+        r = {f["check"]: f for f in C.check(self.edit, edl, sample_contrast=False)}
+        self.assertNotIn("nothing over the face", r)
+
+
+@unittest.skipUnless(HAS_FFMPEG, "FFmpeg is required for media tests")
+class OverlayWindowCase(unittest.TestCase):
+    """SYNTHETIC fixtures: a 3 s testsrc video overlay and a one-frame PNG."""
+
+    def test_render_trims_video_overlay_to_its_duration(self):
+        # Regression (review P2): `duration` on a video overlay is honoured by the renderer (trimmed
+        # with -t), matching the span the face check uses. Without `duration` it plays to its end.
+        from aifilm.editor import render as R
+        from aifilm.editor import tools as T
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "src"
+            src.mkdir()
+            ff("-f", "lavfi", "-i", "testsrc2=s=320x180:r=30:d=4", "-c:v", "libx264", "-pix_fmt", "yuv420p", src / "a.mp4")
+            ff("-f", "lavfi", "-i", "testsrc=s=320x180:r=30:d=3", "-c:v", "libx264", "-pix_fmt", "yuv420p", src / "ov.mp4")
+            edit = Path(tmp) / "edit"
+            T.ingest(edit, [src / "a.mp4", src / "ov.mp4"])
+            edl = {"version": 1, "format": {"width": 320, "height": 180, "fps": 30}, "sources": {"A": "raw/a.mp4"},
+                   "clips": [{"id": "C01", "source": "A", "in": 0, "out": 4}],
+                   "overlays": [{"file": "raw/ov.mp4", "at": 0.5, "duration": 1.0}, {"file": "raw/ov.mp4", "at": 0.2}]}
+            inputs, *_ = R.build_graph(edit, edl, E.validate(edit, edl), [])
+            ov = [i for i, x in enumerate(inputs) if x == "-i" and str(inputs[i + 1]).endswith("ov.mp4")]
+            self.assertEqual(inputs[ov[0] - 2:ov[0]], ["-t", "1.000"])
+            self.assertNotEqual(inputs[ov[1] - 2], "-t")
+            self.assertEqual(E.overlay_window(edit, edl["overlays"][0], 4.0), (0.5, 1.5))
+            start, end = E.overlay_window(edit, edl["overlays"][1], 4.0)
+            self.assertEqual(start, 0.2)
+            self.assertAlmostEqual(end, 3.2, places=1)
 
 
 class TimingTest(unittest.TestCase):
