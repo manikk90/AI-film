@@ -252,8 +252,19 @@ def period_of(beats):
     return statistics.median(gaps) if gaps else None
 
 
-def extend_grid(beats, until):
-    """Continue a beat grid at its median period (music is looped under longer edits)."""
+def extend_grid(beats, until, loop_seconds=None):
+    """Continue a beat grid to `until` (music-file time). Render loops the music file at its
+    media duration (`-stream_loop -1`), so with `loop_seconds` the detected grid is tiled every
+    loop: the real phase resets at each seam unless the file ends exactly on the grid. Without
+    it (unknown length), the grid continues at its median period."""
+    if loop_seconds:
+        loop = float(loop_seconds)
+        one = sorted(float(b) for b in beats if 0 <= float(b) < loop)
+        out, k = [], 0
+        while one and k * loop + one[0] <= until:
+            out += [round(b + k * loop, 4) for b in one if b + k * loop <= until]
+            k += 1
+        return out
     beats = list(beats)
     p = period_of(beats)
     if not p:
@@ -282,17 +293,24 @@ def _summary(errors):
     return (statistics.median(absd), sum(absd) / len(absd)) if absd else (0.0, 0.0)
 
 
-def music_offset(beats, cut_times, search=(0.0, 2.0, 0.001)):
+def timeline_beats(beats, start, until, loop_seconds=None):
+    """Beat times on the edit timeline for music started `start` s into the file, up to `until`."""
+    full = extend_grid(sorted(beats), start + until + (period_of(sorted(beats)) or 0), loop_seconds)
+    return [round(b - start, 4) for b in full if start <= b <= start + until]
+
+
+def music_offset(beats, cut_times, search=(0.0, 2.0, 0.001), loop_seconds=None):
     """Grid-search the music start offset (seconds into the music file) that minimises the
     cut-to-beat error. Beat times are in music-file time; on the timeline a beat sits at
     beat - start. Exact alignments (beat - cut) inside the range are always tried as well.
+    `loop_seconds` (the music file's duration) tiles the grid the way render loops the file.
     Returns the best start, median/mean error and the ms error of every cut."""
     lo, hi, step = (tuple(search) + (0.001,))[:3]
     require(hi >= lo and step > 0, "search needs (min, max, step) with max >= min and step > 0")
     beats = sorted(float(b) for b in beats)
     cuts = sorted(float(c) for c in cut_times)
     require(len(beats) >= 2 and cuts, "need at least two beats and one cut")
-    beats = extend_grid(beats, max(cuts) + hi + (period_of(beats) or 0))
+    beats = extend_grid(beats, max(cuts) + hi + (period_of(beats) or 0), loop_seconds)
     cands = {round(lo + k * step, 4) for k in range(int(round((hi - lo) / step)) + 1)}
     cands |= {round(b - c, 4) for b in beats for c in cuts if lo <= b - c <= hi}
     best = None
@@ -367,15 +385,17 @@ def music_report(root, edl, search=None, master=None, rules=None):
         return rep
     start = float(music.get("start", 0))
     _, total = E.timeline(edl)
-    full = extend_grid(beats, start + total + p)
-    errs = cut_errors([b - start for b in full if b >= start], cuts)
+    loop = media.probe(inside(root, music["file"]))["duration"] or None
+    rep["loop_seconds"] = loop
+    tl = timeline_beats(beats, start, total + p, loop)
+    errs = cut_errors(tl, cuts)
     med, mean = _summary(errs)
     rep.update({"start": start, "median_error_ms": round(med, 1), "mean_error_ms": round(mean, 1), "per_cut": errs})
-    best = music_offset(beats, cuts, search or (0.0, round(4 * p, 3), 0.001))
+    best = music_offset(beats, cuts, search or (0.0, round(4 * p, 3), 0.001), loop_seconds=loop)
     rep["best_start"] = best["start"]
     rep["best_median_error_ms"] = best["median_error_ms"]
     if master:
-        tl = [round(b - start, 3) for b in full if b >= start and b - start <= total]
+        tl = [b for b in tl if b <= total]
         rep["offbeat"] = offbeat_check(master, tl, cutoff=int(rules.get("beat_kick_lowpass_hz", 120)), tolerance=1.0 / fps)
     return rep
 
@@ -439,5 +459,5 @@ def qc_checks(root, edl, master, rules):
     return checks, {"sfx_levels": levels, "music": music}, risky
 
 
-__all__ = ["cues_from_edl", "sfx_gain", "gain_for_files", "sfx_levels", "music_offset", "cut_errors", "offbeat_check",
+__all__ = ["cues_from_edl", "sfx_gain", "gain_for_files", "sfx_levels", "music_offset", "cut_errors", "timeline_beats", "offbeat_check",
            "beat_grid", "music_report", "riskiest", "qc_checks", "CUES", "ROLES"]

@@ -100,6 +100,25 @@ class OffsetTests(unittest.TestCase):
         self.assertAlmostEqual((best["start"] - true_start + 0.25) % 0.5 - 0.25, 0.0, delta=0.015)  # same phase as 0.37
 
 
+class LoopTests(unittest.TestCase):
+    """SYNTHETIC beat grid: a 2.2 s music file at 120 BPM (beats 0.25..1.75) that render loops
+    at its media duration, so the real grid resets phase every 2.2 s (2.45, 2.95, 3.45, 4.65...)."""
+
+    beats = [0.25, 0.75, 1.25, 1.75]
+
+    def test_grid_tiles_at_file_duration_not_median_period(self):
+        tl = SD.timeline_beats(self.beats, start=0.0, until=5.0, loop_seconds=2.2)
+        for t in (2.45, 2.95, 3.45, 3.95, 4.65):
+            self.assertTrue(any(abs(b - t) < 1e-6 for b in tl), (t, tl))
+        self.assertFalse(any(abs(b - 2.25) < 1e-6 for b in tl), "no extrapolated beat across the loop seam")
+
+    def test_offset_search_uses_the_loop(self):
+        cuts = [2.45, 3.45, 4.65, 5.15]  # on the real looped beats with the music started at 0
+        best = SD.music_offset(self.beats, cuts, (0.0, 0.0, 0.001), loop_seconds=2.2)
+        self.assertEqual(best["start"], 0.0)
+        self.assertLessEqual(best["median_error_ms"], 1.0, best)
+
+
 @unittest.skipUnless(HAS_FFMPEG and HAS_NUMPY, "FFmpeg and numpy are required for sound media tests")
 class SoundMediaTests(unittest.TestCase):
     @classmethod
