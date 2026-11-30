@@ -34,7 +34,7 @@ import tempfile
 from array import array
 from pathlib import Path
 
-from ..core import ProductionError, inside, now, project_lock, read_json, require, write_json
+from ..core import ProductionError, digest, inside, now, project_lock, read_json, require, write_json
 from . import media
 
 REPO = Path(__file__).resolve().parents[2]
@@ -440,9 +440,11 @@ def snap_merge(pieces, fps, words, duration):
     return out
 
 
-def subcheck(path, pieces, transcriber, cfg, fps, words):
+def subcheck(path, pieces, transcriber, cfg, fps, kept_words):
     """Re-transcribe each kept speech piece alone; a repeated opening inside it is a hidden false start
-    (whole-island transcription tends to merge restarts). The earlier attempt is cut off the piece."""
+    (whole-island transcription tends to merge restarts). The earlier attempt is cut off the piece, and
+    the piece's entries in `kept_words` (captions are built from them) are replaced, in place, by the
+    re-transcribed words from the trim point on."""
     k, win, clear = cfg["subcheck_opening_words"], cfg["false_start_window_s"], cfg["filler_pad_s"]
     fillers = set(cfg["fillers"])
     report = []
@@ -460,6 +462,10 @@ def subcheck(path, pieces, transcriber, cfg, fps, words):
             p["in"], p["first_word"] = round(new_in, 6), ws[hit]["start"]
             p["text"] = " ".join(w["word"] for w in ws[hit:])
             p["subcheck"] = "hidden false start removed"
+            span = [i for i, w in enumerate(kept_words) if row["cut_from"] - 1e-6 <= w["start"] < p["out"]]
+            if span:
+                kept_words[span[0]:span[-1] + 1] = [{"word": str(w["word"]).strip(), "start": round(float(w["start"]), 3),
+                                                    "end": round(float(w["end"]), 3)} for w in ws[hit:]]
         report.append(row)
     return report
 
@@ -507,15 +513,17 @@ def _analyse(root, source, script, tone, transcriber, overrides, check):
 
     def laugh(a, b):
         return guard_ok and b - a > 0.1 and peak_window_db(power, a + 0.03, b - 0.03, cfg["rms_window_s"]) > lv["laugh_db"]
-    sentences = None
+    sentences, script_sha = None, None
     if script:
-        sentences = script_sentences(inside(root, script).read_text(encoding="utf-8"))
+        raw = inside(root, script).read_bytes()
+        script_sha = digest(raw)  # the script drives grouping: a changed script makes this record stale (see load)
+        sentences = script_sentences(raw.decode("utf-8"))
         require(sentences, "Script {} has no sentences".format(script))
     out = plan(words, cfg, tone, sentences, duration, fps, reactions, laugh, overrides)
-    checks = subcheck(path, out["pieces"], transcriber, cfg, fps, words) if check else []
+    checks = subcheck(path, out["pieces"], transcriber, cfg, fps, out["kept_words"]) if check else []
     kept = sum(p["out"] - p["in"] for p in out["pieces"])
     rec = {"version": 1, "created": now(), "source": source, "sha256": E.hashed(root, source), "duration": round(duration, 3), "fps": fps,
-           "tone": tone, "script": script, "overrides": dict(overrides or {}),
+           "tone": tone, "script": script, "script_sha256": script_sha, "overrides": dict(overrides or {}),
            "method": "ghost-editor take selection + cut-video floor-relative silence/retakes/fillers (MIT, methods only); "
                      "thresholds are external calibrations in editor/rules.json rules.takes",
            "levels": lv, "guard_note": None if guard_ok else
@@ -543,7 +551,16 @@ def load(root):
         fresh = E.hashed(root, rec["source"]) == rec.get("sha256")
     except (ProductionError, OSError, KeyError):
         fresh = False
-    return rec, None if fresh else "analysis/takes.json is stale (its source changed or is missing); run `takes` again"
+    if not fresh:
+        return rec, "analysis/takes.json is stale (its source changed or is missing); run `takes` again"
+    if rec.get("script"):
+        try:
+            script_ok = bool(rec.get("script_sha256")) and E.hashed(root, rec["script"]) == rec["script_sha256"]
+        except (ProductionError, OSError):
+            script_ok = False
+        if not script_ok:
+            return rec, "analysis/takes.json is stale (its script {} changed or is missing); run `takes --script` again".format(rec["script"])
+    return rec, None
 
 
 def markdown(root, edl):

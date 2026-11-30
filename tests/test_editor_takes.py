@@ -145,9 +145,12 @@ class TakesPlanTest(unittest.TestCase):
                   {"word": "we", "start": 1.45, "end": 1.55}, {"word": "cut", "start": 1.57, "end": 1.68},
                   {"word": "video", "start": 1.7, "end": 2.0}, {"word": "now", "start": 2.05, "end": 2.35}]
         fake = lambda path, a, b, purpose="island": [w for w in hidden if a <= (w["start"] + w["end"]) / 2 <= b]  # noqa: E731
-        rep = TK.subcheck("unused", out["pieces"], fake, self.cfg, 30.0, words)
+        rep = TK.subcheck("unused", out["pieces"], fake, self.cfg, 30.0, out["kept_words"])
         self.assertTrue(rep[0]["hidden_false_start"])
         self.assertEqual(rep[0]["repeat"], "we cut")
+        # captions are built from kept_words: they must follow the trim (regression, review P2)
+        self.assertEqual([(w["word"], w["start"]) for w in out["kept_words"]],
+                         [("we", 1.45), ("cut", 1.57), ("video", 1.7), ("now", 2.05)])
         p = out["pieces"][0]
         self.assertGreaterEqual(p["in"], 1.45 - 1 / 30.0)
         self.assertLessEqual(p["in"], 1.45)
@@ -259,6 +262,24 @@ class TakesMediaTest(unittest.TestCase):
         edl = read_json(self.edit / "edl.json")
         self.assertNotIn("takes", edl)
         self.assertTrue(any("stale" in n for n in edl["notes"]))
+
+    def test_edited_script_makes_takes_stale(self):
+        # regression (review P1): script sentences drive retake grouping, so a changed script invalidates takes.json
+        from aifilm.editor import engine as G
+        script = self.edit / "SCRIPT.md"
+        script.write_text("Synthetic script. Welcome to the studio today we cut video.\n", encoding="utf-8")
+        rec, _ = self.run_takes(script="SCRIPT.md")
+        self.assertTrue(rec["script_sha256"])
+        self.assertIsNone(TK.load(self.edit)[1])
+        script.write_text("Synthetic script, edited. A different first line.\n", encoding="utf-8")
+        stale = TK.load(self.edit)[1]
+        self.assertIn("script", stale)
+        G.autocut(self.edit, "interview-broll-doc", seconds=10)
+        edl = read_json(self.edit / "edl.json")
+        self.assertNotIn("takes", edl)
+        self.assertTrue(any("stale" in n and "script" in n for n in edl["notes"]))
+        script.unlink()
+        self.assertIn("script", TK.load(self.edit)[1])
 
     def test_cli(self):
         fake = FakeTranscriber(self.words)
