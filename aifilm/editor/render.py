@@ -292,11 +292,19 @@ def render(root, preview=True, quality="standard"):
         prune_cache(root, cache.values())
         from . import footage
         credits_file = footage.credits(root, edl)
+        # Fixed step (owner rule 2026-11-30): the approved cut also goes out as an Editroom project, for the owner to
+        # finish on his Mac. A failure here never fails the render; it is reported instead.
+        from . import editroom
+        try:
+            room = editroom.package(root, edl, out / "editroom")
+        except (ProductionError, OSError, KeyError, ValueError) as exc:
+            shutil.rmtree(out / "editroom", ignore_errors=True)  # never deliver a project from an older cut
+            room = {"file": None, "error": str(exc)}
         write_json(out / "render.json", {"edl_fingerprint": E.edit_fingerprint(root, edl), "rendered": now(),
                                          "expected_seconds": total, "file": "renders/master.mp4", "clips": stats,
                                          "master_sha256": file_hash(master)})
         return {"master": str(master), "expected_seconds": total, "clips_reused": stats["cached"], "clips_rendered": stats["rendered"],
-                "credits": credits_file}
+                "credits": credits_file, "editroom": room}
 
 
 def preview_part(root, ids, context=1):
