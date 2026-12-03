@@ -75,6 +75,9 @@ EARSHOT_REF=7a7f7c5c70d4a763a1eca4b3666af7c77e313f97   # main as of 2026-11-22; 
 command -v earshot >/dev/null || "${PIP[@]}" "earshot @ git+https://github.com/Leonxlnx/earshot@${EARSHOT_REF}" \
   || warn "earshot could not be installed (is github.com allowed?); sfx.py falls back to its code sounds"
 
+say "rea-video: shot-level video breakdown for Marich (vendored, Apache-2.0; third_party/rea-video)"
+command -v rea-video >/dev/null || "${PIP[@]}" "$(dirname "$0")/../third_party/rea-video" || warn "rea-video could not be installed"
+
 say "Blender (LTS) for 3d-explainer"
 if ! command -v blender >/dev/null; then
   ver=4.5

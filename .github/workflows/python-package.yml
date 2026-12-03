@@ -52,6 +52,8 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         python -m pip install flake8 pytest
+        # PyYAML: studio/rea_video.py reads the rea-video model map (rea-video itself installs it too)
+        python -m pip install pyyaml
         python -m pip install -e ".[media]"
     - name: Playwright Chromium (canvas renders)
       run: |
