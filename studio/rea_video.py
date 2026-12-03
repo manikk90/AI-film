@@ -69,9 +69,17 @@ def fetch_url(url, project):
     return str(path)
 
 
+def yaml_module():
+    try:
+        import yaml
+    except ImportError as exc:
+        raise ProductionError("PyYAML is missing; install rea-video (it brings PyYAML) or `pip install pyyaml`") from exc
+    return yaml
+
+
 def load_models():
     """Every model entry, the user's own files overriding the bundled ones by id."""
-    import yaml
+    yaml = yaml_module()
     models = {}
     for folder in (BUNDLED_MODELS, USER_MODELS):
         for f in sorted(folder.glob("*.yaml")) if folder.is_dir() else []:
@@ -87,7 +95,7 @@ def chosen_model(args, sub):
     model = option(args, "--model")
     if model:
         return model
-    import yaml
+    yaml = yaml_module()
     target = next((a for a in args if not a.startswith("-")), None)
     if target:
         intent = Path(target) / "remake" / "intent.yaml"
