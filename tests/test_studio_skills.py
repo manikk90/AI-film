@@ -235,6 +235,7 @@ class SmallFixesTest(unittest.TestCase):
                 (Path(tmp) / "haarcascade_frontalface_default.xml").write_text("synthetic placeholder")
                 self.assertFalse(R.available())  # profile cascade missing
                 (Path(tmp) / "haarcascade_profileface.xml").write_text("synthetic placeholder")
-                self.assertTrue(R.available())
+                # both cascades present: usable only if this OpenCV build still has CascadeClassifier
+                self.assertEqual(R.available(), hasattr(cv2, "CascadeClassifier"))
             finally:
                 R.CACHE_DIR = saved
