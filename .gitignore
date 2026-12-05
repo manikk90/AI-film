@@ -12,6 +12,12 @@ exports/
 !.env.example
 .mann-footage-search.json
 node_modules/
+# Lemo demos fetch their OFL fonts into these folders (studio/lemo.py fonts); never committed
+third_party/lemo-opuscar/**/fonts/*.ttf
+third_party/lemo-opuscar/**/fonts/*.otf
+third_party/lemo-opuscar/**/fonts/*.woff
+third_party/lemo-opuscar/**/fonts/*.woff2
+third_party/lemo-opuscar/**/fonts/OFL-*.txt
 .claude/settings.local.json
 .claude/worktrees/
 .vercel/

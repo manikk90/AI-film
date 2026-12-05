@@ -1,0 +1,13 @@
+[
+ {
+  "name": "lemo",
+  "title": "Lemo styles",
+  "group": "Coded film styles",
+  "kind": "voice",
+  "input": "a style slug or the kind of film, plus the owner's script or voice",
+  "flags": [],
+  "source": "third_party/lemo-opuscar",
+  "commit": "see third_party/lemo-opuscar/SOURCE",
+  "styles": 99
+ }
+]
