@@ -47,25 +47,26 @@ def _faces_root(props):
 
 
 class AIFilmProps(bpy.types.PropertyGroup):
-    char_name: StringProperty(name="Name", default="Hero")
-    body_colour: FloatVectorProperty(name="Body", subtype="COLOR", size=4, min=0, max=1, default=(0.29, 0.64, 1.0, 1.0))
-    skin_colour: FloatVectorProperty(name="Skin", subtype="COLOR", size=4, min=0, max=1, default=(1.0, 0.85, 0.7, 1.0))
-    face_set: EnumProperty(name="Face set", items=[(f, f, "") for f in FACE_SETS], default="base")
-    faces_folder: StringProperty(name="Faces folder", subtype="DIR_PATH", default="",
-                                 description="Project assets/faces; empty uses the faces bundled with the add-on")
-    expression: EnumProperty(name="Face", items=[(e, e, "") for e in EXPRESSIONS], default="smile")
-    pose_name: EnumProperty(name="Pose", items=[(p, p, "") for p in POSES], default="stand")
-    ex_hair: BoolProperty(name="hair", default=True)
-    ex_crown: BoolProperty(name="crown", default=False)
-    ex_halo: BoolProperty(name="halo", default=False)
-    ex_garland: BoolProperty(name="garland", default=False)
-    ex_armbands: BoolProperty(name="armbands", default=False)
-    ex_tail: BoolProperty(name="tail", default=False)
-    ex_ears: BoolProperty(name="ears", default=False)
-    ex_pagdi: BoolProperty(name="pagdi", default=False)
-    ex_bow: BoolProperty(name="bow", default=False)
-    ex_quiver: BoolProperty(name="quiver", default=False)
-
+    # Blender reads properties from __annotations__; a plain dict keeps linters from parsing the string arguments
+    __annotations__ = {
+        "char_name": StringProperty(name="Name", default="Hero"),
+        "body_colour": FloatVectorProperty(name="Body", subtype="COLOR", size=4, min=0, max=1, default=(0.29, 0.64, 1.0, 1.0)),
+        "skin_colour": FloatVectorProperty(name="Skin", subtype="COLOR", size=4, min=0, max=1, default=(1.0, 0.85, 0.7, 1.0)),
+        "face_set": EnumProperty(name="Face set", items=[(f, f, "") for f in FACE_SETS], default="base"),
+        "faces_folder": StringProperty(name="Faces folder", subtype="DIR_PATH", default="", description="Project assets/faces; empty uses the faces bundled with the add-on"),
+        "expression": EnumProperty(name="Face", items=[(e, e, "") for e in EXPRESSIONS], default="smile"),
+        "pose_name": EnumProperty(name="Pose", items=[(p, p, "") for p in POSES], default="stand"),
+        "ex_hair": BoolProperty(name="hair", default=True),
+        "ex_crown": BoolProperty(name="crown", default=False),
+        "ex_halo": BoolProperty(name="halo", default=False),
+        "ex_garland": BoolProperty(name="garland", default=False),
+        "ex_armbands": BoolProperty(name="armbands", default=False),
+        "ex_tail": BoolProperty(name="tail", default=False),
+        "ex_ears": BoolProperty(name="ears", default=False),
+        "ex_pagdi": BoolProperty(name="pagdi", default=False),
+        "ex_bow": BoolProperty(name="bow", default=False),
+        "ex_quiver": BoolProperty(name="quiver", default=False) ,
+    }
 
 def _hex(c):
     def to8(v):
@@ -130,7 +131,7 @@ class AIFILM_OT_set_pose(bpy.types.Operator):
     bl_idname = "aifilm.set_pose"
     bl_label = "Pose (keyframe)"
     bl_options = {"REGISTER", "UNDO"}
-    pose: StringProperty(default="stand")
+    __annotations__ = {"pose": StringProperty(default="stand")}
 
     def execute(self, context):
         h = _active_handle(context)
