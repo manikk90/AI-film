@@ -32,10 +32,11 @@ jobs:
         python-version: ["3.9", "3.10", "3.11", "3.12"]
 
     env:
-      # Tests whose dependencies are deliberately not installed here (librosa, OpenCV, earshot). Raise it only when a
-      # new test needs one of those, and say so in the PR.
-      # Today: 3 (test_skill_tools: librosa, test_sound_sources: earshot, test_studio_skills: OpenCV).
-      MAX_SKIPPED: "3"
+      # Tests whose dependencies are deliberately not installed here (librosa, OpenCV, earshot, Blender). Raise it only
+      # when a new test needs one of those, and say so in the PR.
+      # Today: 4 (test_skill_tools: librosa, test_sound_sources: earshot, test_studio_skills: OpenCV,
+      # test_blender_video: the headless Blender smoke render; it runs wherever Blender is installed).
+      MAX_SKIPPED: "4"
 
     steps:
     - uses: actions/checkout@v6
