@@ -1,0 +1,128 @@
+{
+ "assembly-line-diagram": {
+  "frames": 60,
+  "q": "",
+  "ssim_480": 0.1727,
+  "t": 37.49
+ },
+ "backrooms": {
+  "frames": 13,
+  "q": "nosubs=1",
+  "ssim_480": 0.6946,
+  "t": 6.6
+ },
+ "blueprint": {
+  "frames": 13,
+  "q": "nosub",
+  "ssim_480": 0.7177,
+  "t": 33.5
+ },
+ "colored-pencil": {
+  "frames": 8,
+  "q": "",
+  "ssim_480": -1.0,
+  "t": 50.1
+ },
+ "crayon-book": {
+  "frames": 13,
+  "q": "",
+  "ssim_480": 0.2265,
+  "t": 43.68
+ },
+ "game-show": {
+  "frames": 60,
+  "q": "",
+  "ssim_480": 0.9087,
+  "t": 76.688
+ },
+ "hardcore-info": {
+  "frames": 13,
+  "q": "",
+  "ssim_480": 0.8101,
+  "t": 14.4
+ },
+ "impasto": {
+  "frames": 13,
+  "q": "",
+  "ssim_480": 0.2694,
+  "t": 26.08
+ },
+ "instruction-manual": {
+  "frames": 60,
+  "q": "",
+  "ssim_480": 0.7599,
+  "t": 38.75
+ },
+ "isometric-picture-book": {
+  "frames": 60,
+  "q": "nosub=1",
+  "ssim_480": 0.5955,
+  "t": 39.788
+ },
+ "kino-montage": {
+  "frames": 55,
+  "q": "",
+  "ssim_480": -1.0,
+  "t": 2.5
+ },
+ "one-bit-dither": {
+  "frames": 13,
+  "q": "",
+  "ssim_480": 0.7374,
+  "t": 25.5
+ },
+ "paper-popup": {
+  "frames": 13,
+  "q": "",
+  "ssim_480": 0.5375,
+  "t": 15.8
+ },
+ "printed-long-take": {
+  "frames": 13,
+  "q": "",
+  "ssim_480": 0.2165,
+  "t": 15.4
+ },
+ "risograph": {
+  "frames": 13,
+  "q": "nosub=1",
+  "ssim_480": 0.8956,
+  "t": 28.8
+ },
+ "scifi-toon": {
+  "frames": 60,
+  "q": "",
+  "ssim_480": 0.9568,
+  "t": 11.347
+ },
+ "security-xray": {
+  "frames": 13,
+  "q": "",
+  "ssim_480": 0.4162,
+  "t": 28.2
+ },
+ "shadow-puppet": {
+  "frames": 9,
+  "q": "",
+  "ssim_480": 0.748,
+  "t": 1.5
+ },
+ "tilt-shift": {
+  "frames": 13,
+  "q": "",
+  "ssim_480": 0.3576,
+  "t": 23.3
+ },
+ "ukiyoe": {
+  "frames": 60,
+  "q": "",
+  "ssim_480": 0.891,
+  "t": 28.078
+ },
+ "urban-sketch": {
+  "frames": 13,
+  "q": "",
+  "ssim_480": 0.3293,
+  "t": 19.2
+ }
+}

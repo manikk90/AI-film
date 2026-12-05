@@ -25,6 +25,7 @@ import contextlib
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -151,6 +152,19 @@ def stage() -> Path:
             continue
         dst = tree / rel
         st = p.stat()
+        if p.suffix in (".py", ".sh", ".mjs") and "styles" in rel.parts:
+            body = rewrite_hosts(p.read_text(encoding="utf-8", errors="ignore"))
+            if not dst.exists() or dst.read_text(encoding="utf-8", errors="ignore") != body:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_text(body, encoding="utf-8")
+            continue
+        if rel.name == "still.mjs" and "render" in rel.parts:
+            # SwiftShader WebGL needs ~20 s a frame; Playwright's 30 s screenshot default is too tight (cache copy only).
+            body = p.read_text(encoding="utf-8").replace("quality: 92 })", "quality: 92, timeout: 300000 })")
+            if not dst.exists() or dst.read_text(encoding="utf-8") != body:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_text(body, encoding="utf-8")
+            continue
         if dst.exists() and dst.stat().st_size == st.st_size and dst.stat().st_mtime >= st.st_mtime:
             continue
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -224,17 +238,133 @@ def font_cmd(demo: Path):
     return None
 
 
-def ensure_assets(spec: dict, out_dir: Path) -> Path:
-    """Stage the tree, run the demo's own fonts.sh and fetch the excluded files; write the credits. Returns the tree."""
-    tree = stage()
+FONT_KEEP = re.compile(r"curl|wget|pyftsubset|font|subset|skeleton|glyph|\.venv|^get\s|fetch_data|fetch\.sh\s+hdri|polyhaven|\.(ttf|otf|woff2?)\b", re.I | re.M)
+FONT_DROP = re.compile(r"tts|asr_check|ffmpeg|ffprobe|voice|edge|mix\.py|events\.mjs|video\.mjs|sampler|\bnode\b|srt|timeline|readcheck|loudnorm|fetch_gibs|fetch_landsat|plates\.py|bmng|mapfield|growth\.py|vectors\.py|foley|\.wav|\.ogg|poster_|mux\.sh|\bzsh\b", re.I)
+GH_RAW = re.compile(r"https://github\.com/([^/\s\"']+)/([^/\s\"']+)/raw/([^/\s\"']+)")
+
+
+def shell_statements(text: str) -> list[str]:
+    """build.sh as whole shell statements: continued lines, for/if/while blocks and { } groups stay in one piece."""
+    out, cur, depth, in_q = [], [], 0, False
+    for line in text.splitlines():
+        s = line.strip()
+        if not cur and (not s or s.startswith("#")):
+            continue
+        cur.append(line)
+        if in_q or line.count("'") % 2:         # inside a multi-line '...' (e.g. python -c): not shell syntax
+            if line.count("'") % 2:
+                in_q = not in_q
+                if in_q:
+                    continue
+            else:
+                continue
+        code = re.sub(r"#.*$", "", s) if not re.search(r"['\"].*#.*['\"]", s) else s
+        if re.match(r"(for|while|until|if|case)\b", code):
+            depth += 1
+        if re.match(r"(done|fi|esac)\b", code) or re.search(r";\s*(done|fi|esac)\s*$", code):
+            depth -= 1
+        if depth <= 0 and not re.search(r"(\\|&&|\|\||\|)\s*$", code) and code.count("{") <= code.count("}"):
+            out.append("\n".join(cur))
+            cur, depth = [], 0
+    if cur:
+        out.append("\n".join(cur))
+    return out
+
+
+def font_script(text: str) -> str:
+    """The font part of a demo's build.sh: variable setup, cd, mkdir and every statement that fetches or cuts fonts.
+    Voice, picture and mix steps are left out. Run by `run_font_steps` in the staged tree."""
+    keep = []
+    for st in shell_statements(text):
+        head = st.strip()
+        if re.match(r"(HERE|FILM|LIB|PY|NAME|GF|G|EMS|[A-Z_]+)=", head) and "\n" not in head:
+            if not FONT_DROP.search(head.split("=", 1)[1].replace("$(cd", "")):
+                keep.append(st)
+        elif re.match(r"(cd|mkdir|export)\b", head) and not FONT_DROP.search(head):
+            keep.append(st)
+        elif FONT_KEEP.search(st) and not FONT_DROP.search(re.sub(r"(node\s+)?\S*fonts?\.(sh|py|mjs)|fetch_fonts", "", st)):
+            keep.append(st)
+    return "\n".join(keep)
+
+
+def rewrite_hosts(text: str) -> str:
+    """github.com/<o>/<r>/raw/<ref>/<path> is the same file as raw.githubusercontent.com/<o>/<r>/<ref>/<path>, a host the
+    egress policy allows; the demo's own scripts use either spelling, so staged copies use the second."""
+    return GH_RAW.sub(r"https://raw.githubusercontent.com/\1/\2/\3", text)
+
+
+def missing_fonts(demo: Path) -> list[str]:
+    """Font files the demo's page, scripts or css name under fonts/ that are not on disk."""
+    miss = set()
+    for pat in ("*.html", "*.js", "*.css", "lib/*.js"):
+        for f in demo.glob(pat):
+            text = f.read_text(encoding="utf-8", errors="ignore")
+            for m in re.findall(r"fonts/([\w\-\[\]%.,]+\.(?:woff2?|ttf|otf|svg))", text):
+                name = m.replace("%5B", "[").replace("%5D", "]")
+                if not (demo / "fonts" / name).exists() and not next(demo.rglob(name), None):
+                    miss.add(name)
+    return sorted(miss)
+
+
+def run_font_steps(spec: dict, tree: Path) -> str | None:
+    """Run the demo's own font steps (its build.sh font lines, else its font downloader) in the staged tree.
+    Returns None when fonts are in place, else a one-line reason. A marker file skips repeats."""
     demo = tree / "styles" / spec["slug"] / "demo"
+    marker = demo / ".lemo_fonts_ok"
+    if marker.exists():
+        return None
+    venv = tree / ".venv" / "bin"
+    venv.mkdir(parents=True, exist_ok=True)
+    for name, target in (("python", sys.executable), ("pyftsubset", shutil.which("pyftsubset"))):
+        link = venv / name
+        if target and not link.exists():
+            os.symlink(target, link)
+    (demo / "fonts").mkdir(exist_ok=True)
+    sh = demo / "build.sh"
+    script = font_script(sh.read_text(encoding="utf-8", errors="ignore")) if sh.exists() else ""
+    reasons = []
+    if script and FONT_KEEP.search(re.sub(r"^\s*(HERE|FILM|LIB|PY|NAME)=.*$", "", script, flags=re.M)):
+        env = dict(os.environ, LIB=str(tree), PY=sys.executable)
+        r = subprocess.run(["sh", "-c", rewrite_hosts(script), str(sh)], cwd=str(tree), env=env,
+                           capture_output=True, text=True)
+        gone = missing_fonts(demo)
+        if r.returncode == 0 and not gone:
+            marker.write_text("build.sh\n")
+            return None
+        tail = ((r.stderr or r.stdout).strip().splitlines() or [""])[-1]
+        reasons.append(f"build.sh font steps exit {r.returncode}, missing {gone[:3]}: {tail[:110]}")
     cmd = font_cmd(demo)
     if cmd:
         r = subprocess.run(cmd, capture_output=True, text=True, cwd=str(demo))
-        if r.returncode != 0:
-            tail = (r.stderr or "").strip().splitlines()[-1:] or [""]
-            print(f"lemo: {spec['slug']}: {Path(cmd[-1]).name} failed (exit {r.returncode}): {tail[0][:120]}; fonts may be missing", file=sys.stderr)
-    done, _ = fetch_style(spec, tree)
+        if r.returncode == 0:
+            marker.write_text(Path(cmd[-1]).name + "\n")
+            return None
+        tail = ((r.stderr or r.stdout).strip().splitlines() or [""])[-1]
+        reasons.append(f"{Path(cmd[-1]).name} exit {r.returncode}: {tail[:110]}")
+    return "; ".join(reasons) or None
+
+
+def link_demo_modules(spec: dict, tree: Path) -> None:
+    """Demos whose import map points at ./node_modules (build.sh runs npm ci there): link the shared vendored modules."""
+    demo = tree / "styles" / spec["slug"] / "demo"
+    nm = tree / "node_modules"
+    if not demo.is_dir() or (demo / "node_modules").exists() or not nm.exists():
+        return
+    try:
+        if "./node_modules/" in (demo / "index.html").read_text(errors="ignore"):
+            os.symlink(nm, demo / "node_modules")
+    except OSError:
+        pass
+
+
+def ensure_assets(spec: dict, out_dir: Path) -> Path:
+    """Stage the tree, run the demo's own font steps and fetch the excluded files; write the credits. Returns the tree."""
+    tree = stage()
+    done, _ = fetch_style(spec, tree)          # excluded files first: some font tools read a fetched plot.json
+    link_demo_modules(spec, tree)
+    why = run_font_steps(spec, tree)
+    if why:
+        print(f"lemo: {spec['slug']}: fonts not in place ({why})", file=sys.stderr)
     write_credits(out_dir, spec, done)
     return tree
 
@@ -264,43 +394,73 @@ def run_python_film(spec: dict, tree: Path) -> int:
 
 
 def cmd_fonts(a) -> int:
-    """Run the demo's own font downloader (downloads its OFL fonts into a git-ignored folder). Needs network."""
+    """Run the demo's own font steps (OFL fonts into the git-ignored staged copy). Needs network."""
     spec = find(a.slug)
-    cmd = font_cmd(stage() / "styles" / spec["slug"] / "demo")
-    if not cmd:
-        die(f"{spec['slug']}: no font downloader in the vendored demo tools/; its fonts come from elsewhere (see missing)", 1)
-    return subprocess.run(cmd, cwd=str(Path(cmd[-1]).parent.parent if Path(cmd[-1]).parent.name == "tools" else Path(cmd[-1]).parent)).returncode
+    why = run_font_steps(spec, stage())
+    if why:
+        die(f"{spec['slug']}: fonts not in place ({why})", 1)
+    print(f"{spec['slug']}: fonts in place")
+    return 0
+
+
+def python_still(spec: dict, tree: Path, t: float, out: Path) -> int:
+    """film.py styles that expose a `still` command: render frame t into a temp folder and move it to out."""
+    demo = tree / "styles" / spec["slug"] / "demo"
+    tmp = out.parent / f".lemo_{spec['slug']}"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    env = dict(os.environ, STILLS=str(tmp), WORKERS="1")
+    r = subprocess.run([sys.executable, str(demo / "film.py"), "still", str(t)], cwd=str(demo), env=env,
+                       capture_output=True, text=True)
+    files = sorted(tmp.glob("*.jpg"))
+    if r.returncode != 0 or not files:
+        print((r.stderr or r.stdout).strip()[-1500:], file=sys.stderr)
+        shutil.rmtree(tmp, ignore_errors=True)
+        die(f"{spec['slug']}: python still failed (exit {r.returncode})", 1)
+    finish_still(files[0], out)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return 0
+
+
+def finish_still(src: Path, out: Path) -> None:
+    if out.suffix.lower() == ".png":
+        if not shutil.which("ffmpeg"):
+            die("ffmpeg needed to write a .png still; use a .jpg path")
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostats", "-y", "-i", str(src), str(out)],
+                       check=True)
+    else:
+        shutil.move(str(src), out)
 
 
 def cmd_still(a) -> int:
     spec = find(a.slug)
-    if spec["entry"].endswith(".py"):
-        die(f"{spec['slug']}: Python renderer (demo/film.py); no browser still here, use `render`", 1)
-    env = engine_env()
-    t = a.t if a.t is not None else spec["frame_sec"]
-    out = Path(a.out) if a.out else Path.cwd() / f"{spec['slug']}.jpg"
-    out = out.resolve()
+    mode = spec.get("still_mode", "browser")
+    if mode == "excluded-rights":
+        die(f"{spec['slug']}: excluded-rights (third-party marks are not in this repo); no still", 3)
+    if mode == "render-only":
+        die(f"{spec['slug']}: render-only (Python/Manim renderer without a frame command; use `render`)", 3)
+    t = a.t if a.t is not None else spec.get("poster_t", spec["frame_sec"])
+    q = a.q if a.q is not None else spec.get("poster_q", "")
+    out = (Path(a.out) if a.out else Path.cwd() / f"{spec['slug']}.jpg").resolve()
     tmp = out.parent / f".lemo_{spec['slug']}"
     with maybe_lock(out.parent):
         out.parent.mkdir(parents=True, exist_ok=True)
-        shutil.rmtree(tmp, ignore_errors=True)
         tree = ensure_assets(spec, out.parent)
-        cmd = ["node", "core/render/still.mjs", demo_dir(spec, tree), str(t), "--out", str(tmp), "--size", spec["res"]]
-        if a.q:
-            cmd += ["--q", a.q]
+        if mode == "python-frame":
+            return python_still(spec, tree, t, out) or print(out) or 0
+        env = engine_env()
+        shutil.rmtree(tmp, ignore_errors=True)
+        cmd = ["node", "core/render/still.mjs", demo_dir(spec, tree), str(t), "--out", str(tmp), "--size",
+               a.size or spec["res"]]
+        if q:
+            cmd += ["--q", q]
         r = subprocess.run(cmd, cwd=tree, env=env, capture_output=True, text=True)
         files = sorted(tmp.glob("*.jpg"))
         if r.returncode != 0 or not files:
             shutil.rmtree(tmp, ignore_errors=True)
             print((r.stderr or r.stdout).strip()[-1500:], file=sys.stderr)
             die(f"{spec['slug']}: still failed (exit {r.returncode})", 1)
-        if out.suffix.lower() in (".png",):
-            if not shutil.which("ffmpeg"):
-                die("ffmpeg needed to write a .png still; use a .jpg path")
-            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostats", "-y", "-i", str(files[0]),
-                            str(out)], check=True)
-        else:
-            shutil.move(str(files[0]), out)
+        finish_still(files[0], out)
         shutil.rmtree(tmp, ignore_errors=True)
     print(out)
     return 0
@@ -334,8 +494,9 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_show)
     p = sub.add_parser("still")
     p.add_argument("slug")
-    p.add_argument("--t", type=float, help="seconds; default = the style's showcase time")
+    p.add_argument("--t", type=float, help="seconds; default = the style's poster time (poster_t)")
     p.add_argument("--q", help="query string the demo reads, e.g. 'poster=1&nosub=1'")
+    p.add_argument("--size", help="WxH override (default: the style's own size); 3D styles are slow at full size")
     p.add_argument("--out", help="output path (.jpg, or .png via ffmpeg)")
     p.set_defaults(fn=cmd_still)
     p = sub.add_parser("fonts", help="fetch a demo's OFL fonts with its own fonts.sh (network)")
