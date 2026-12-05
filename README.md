@@ -56,6 +56,8 @@ For image references, manual video import and review commands, follow the [walkt
 
 [`styles/`](styles/README.md) holds 67 draft style prompts (Indian traditions, world folk arts, animation techniques, art movements, internet/digital looks, cinema eras) for films rendered in code, in the Lemo-Opuscar `STYLE.md` format. They are written prompts with **no demo film yet**; treat them as creative-direction references, not tested looks.
 
+The separate [Higgsfield cartoon / animation reference collection](docs/animation-styles/higgsfield/README.md) documents 14 styles, their palettes, 28 source image prompts and 28 source animation motion lines. It includes a [combined Markdown guide](docs/animation-styles/HIGGSFIELD-14-CARTOON-STYLES.md); video animation is untested.
+
 ## Viral studio
 
 [`studio/`](studio/README.md) and `.claude/` define a four-agent team, run with `/viral-studio`:
@@ -96,3 +98,4 @@ Media tests use FFmpeg-generated synthetic fixtures. Passing them proves workflo
 [CI workflow example](docs/ci-checks.example.yml) runs the same checks on Python 3.9 and 3.12. It is documentation only, not an active GitHub workflow; a maintainer can install it at `.github/workflows/checks.yml` with a workflow-enabled credential.
 
 Project media, exports and secrets are ignored by Git. Exported shot bundles do contain screenplay excerpts and assets; share them only with the intended tools/collaborators.
+

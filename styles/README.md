@@ -24,6 +24,11 @@ Living traditions (the Indian and world folk styles) are described as visual gra
 
 Edit `style.json` / `STYLE.md`, then run `python3 styles/build_index.py` to rebuild the index below and `catalog.json`; `python3 -m unittest tests.test_styles -v` checks every folder (keys, the 11 headings, size, status line).
 
+
+## Source-based image and animation references
+
+[Higgsfield: 14 cartoon styles](../docs/animation-styles/higgsfield/README.md) adds 14 standalone Markdown references with palettes, both image prompts and both animation motion lines per style, plus a source template and suggested animation setup. [Combined guide](../docs/animation-styles/HIGGSFIELD-14-CARTOON-STYLES.md). These are source references with still previews from the accompanying ChatGPT session; video animation is untested. They are separate from the code-rendered draft catalogue below.
+
 ## Index
 
 <!-- index:start -->
@@ -133,3 +138,4 @@ Edit `style.json` / `STYLE.md`, then run `python3 styles/build_index.py` to rebu
 | 66 | [Film Noir](film-noir/STYLE.md) | फ़िल्म नोयर | `film-noir` | draft | a night watchman recalls in voice-over how the lights of one office building went out floor by floor, told through blinds, stairwell shadows and the wet street below. |
 | 67 | [70s Grindhouse](grindhouse-70s/STYLE.md) | 70s ग्राइंडहाउस | `grindhouse-70s` | draft | a trailer for a film that never existed, in which two rival street-food carts race to feed a midnight crowd, with freeze-frame name titles, split screens, a missing reel and a burn-through finale. |
 <!-- index:end -->
+
