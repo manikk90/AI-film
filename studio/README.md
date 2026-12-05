@@ -12,30 +12,32 @@ A team of four agents (plus Mann, the editor) that finds what people want to wat
 
 The orchestrator (the main session, running `/viral-studio`) runs the agents, passes the files between them and stops at the owner's gates.
 
-## Flow
+## Flow (v2, owner rule 2026-12-05: full rules in `studio/WORKFLOW.md`)
 
 ```
-owner's ask ─► social: trend board + 3 pitches ─► [Gate 1: pick, or "khud chuno"]
+owner's ask ─► intake A: researcher + social bring 5 viral ideas ─► [Gate 0: pick, or "khud chuno"]
+               intake B: owner's topic ────────────────────────────┐
+                                                                    │
+   researcher: research + FACTS + detail bank (+ social competition scan)
                          │
-         ┌───────────────┴───────────────┐
-   researcher: research + FACTS     director: format brief (style, 9:16/16:9, duration)
-         └───────────────┬───────────────┘
-                writer: script v1 (hooks, retention map)
+   writer (story agent): rich story, final narration words ─► AI Director + social critique ─► vN+1
+   AI Director: style (top 3 of 243 + experiment) + engine (code | Blender, time + cost)
                          │
-         director (flow) + social (hooks) critique ─► writer: v2
+   [Gate 1: owner approves story + style + engine]  ◄── always the owner, even in auto; words locked
                          │
-            [Gate 2: owner approves script + format]   ◄── nothing is produced before this
+   writer: VO script (ElevenLabs v3 emotion tags)  +  crew: look pack (characters, locations, 3 frames at 3 timecodes)
                          │
-   director: 3 frames at 3 timecodes + a 20–30 s music sketch
+   [Gate 2: VO script + look pack]                 ◄── bible locked; auto: AI Director
                          │
-            [Gate 3: owner approves look + music]       ◄── full production only after this
+   crew: voice + word timing ─► AI Director: shot list ─► crew: storyboard + animatic + music sketch
                          │
-   director: voice → music → SFX → picture → edit → mix → QC → final/ + editor/ (NLE)
+   [Gate 3: storyboard + animatic]                 ◄── shot list locked; auto: AI Director
                          │
-            [Gate 4: owner approves the final cut] ─► social: publishing kit
+   crew (work orders): render → animation → VFX → music → SFX → edit → mix → QC per shot
                          │
-            studio-learn: owner feedback → studio/LEARNINGS.md
+   [Gate 4: owner approves the final cut] ─► social: publishing kit ─► studio-learn
 ```
+The AI Director (main session, Opus) is supreme: it plans and decides, and the `director` agent is its planning desk. The crew (Sonnet) builds only from work orders.
 
 ## Use it
 
@@ -95,12 +97,13 @@ By default every gate above is **mandatory**: the pipeline stops, shows the pack
 
 **Trigger:** the owner says "auto", "auto mode", "auto chalao" or "end to end auto kr do" — at the start of a request, or mid-film.
 **Scope:** that one film or job only. Say "hamesha auto" to make it the standing default across films; say "manual" or "gate pe pucho" any time to turn it off again (for one run or for good).
-**Covers:** `/viral-studio`'s Gate 1–4 and `/daksh`'s Gate R1–R2 — the gates the orchestrator itself holds by choosing to stop and wait. **Not Mann.** Mann's `approve`, `approve-style` and `lock-script` commands are enforced in code (`aifilm/editor/edl.py`) and refuse to run without the owner's own quoted words; auto mode cannot and does not fabricate those, so a Mann edit always waits for the owner's three decisions regardless of auto mode.
+**Covers:** `/viral-studio`'s Gate 0, 2, 3 and 4 (never Gate 1, the story) and `/daksh`'s Gate R1–R2 — the gates the orchestrator itself holds by choosing to stop and wait. **Not Mann.** Mann's `approve`, `approve-style` and `lock-script` commands are enforced in code (`aifilm/editor/edl.py`) and refuse to run without the owner's own quoted words; auto mode cannot and does not fabricate those, so a Mann edit always waits for the owner's three decisions regardless of auto mode.
 
-While auto mode is on, the orchestrator does not stop and wait at Gate 1–4 or R1–R2. In auto mode, the orchestrator's own recorded choice **is** the gate's approval — it satisfies "only after the owner approves" wherever that appears in `viral-studio/SKILL.md`, `writer.md` or `director.md`, so production goes ahead on that choice, never on silence. At each gate:
-- **Gate 1 (pick):** take the top-ranked pitch, as already happens when the owner says "khud chuno".
-- **Gate 2 (script + format):** take the script once the critique round passed with no unresolved fixes; if a fix is still open, revise once more before treating it as approved.
-- **Gate 3 (look + music):** take the director's own recommended frames and sketch over the `experiment` option.
+While auto mode is on, the orchestrator does not stop and wait at Gate 0, 2, 3, 4 or R1–R2 (Gate 1, the story, always waits for the owner). In auto mode, the orchestrator's own recorded choice **is** the gate's approval — it satisfies "only after the owner approves" wherever that appears in `viral-studio/SKILL.md`, `writer.md` or `director.md`, so production goes ahead on that choice, never on silence. At each gate:
+- **Workflow v2 (owner rule, 2026-12-05; `studio/WORKFLOW.md`):** in auto the owner still approves **the story at Gate 1** (story + style + engine). Auto covers only Gate 0 (when the owner said "khud chuno"), Gate 2 (VO script + look pack) and Gate 3 (storyboard + animatic).
+- **Gate 0 (pick):** take the top-ranked idea, as already happens when the owner says "khud chuno".
+- **Gate 2 (VO script + look pack):** take it once the VO script changes no locked word and every bible sheet renders in the chosen style.
+- **Gate 3 (storyboard + animatic):** take the Director's recommended boards and music sketch over the `experiment` option, once every shot row names its bible refs.
 - **Gate 4 (final cut):** take the delivered cut as approved only if `06-qc.md` shows no open QC issue (an open issue is a FAIL; "could not be checked" notes are not); a FAIL is not auto-approved, and the film goes back to the director's fix list instead. The two `deliver.py` files are still sent to the owner at Gate 4.
 - **Gate R1 (replica spec):** take Marich's spec as approved only if it names no blocking risk or rights gap.
 - **Gate R2 (replica report):** take `REPLICA_REPORT.md` as approved only if every acceptance check reads pass (or a not-measurable one is explained and accepted by a passing majority); a report with a real fail is never auto-approved — route it back to rebuild per the spec's fixes (Daksh's existing 2-iteration cap still applies), and if it still fails, stop and tell the owner instead of calling it done.

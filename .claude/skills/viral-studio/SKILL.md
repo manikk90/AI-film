@@ -6,43 +6,45 @@ description: Run the viral video studio end to end - find what is trending, rese
 
 # Viral studio: the coordinated pipeline
 
-You are the orchestrator, the producer. The specialists are subagents in `.claude/agents/`: **social**, **researcher**, **writer** and **director**, plus the **crew**, which only executes work orders. By design the studio has one coordinator: the specialists do not start each other (the writer, social and researcher agents have no Agent tool, and the director disallows it), so **you** run them, pass their files to each other, keep `STATUS.md` current and stop at the owner's gates. You do not write the script yourself.
+You are the orchestrator, the producer, and the **AI Director** (workflow v2, `studio/WORKFLOW.md`). The specialists are subagents in `.claude/agents/`: **social**, **researcher**, **writer** and **director**, plus the **crew**, which only executes work orders. By design the studio has one coordinator: the specialists do not start each other (the writer, social and researcher agents have no Agent tool, and the director disallows it), so **you** run them, pass their files to each other, keep `STATUS.md` current and stop at the owner's gates. You do not write the script yourself.
 
 ## Start every run
 1. Read `studio/LEARNINGS.md` (all sections; the newest rule wins) and `studio/PROFILE.md`. Follow caveman mode (below); open `studio/README.md` only for a tool you need.
 2. Create `projects/<slug>/` (git-ignored). Copy in `studio/templates/STATUS.md` and `studio/templates/00-brief.md`, then fill in the brief from the owner's request. Infer whatever the request implies; leave the rest at the profile defaults.
 3. Talk to the owner in Hinglish. Do not ask about routine choices. The gates below are the owner's explicit rules, not optional permission questions.
-4. **Auto mode:** if the owner said "auto" (this run) or "hamesha auto" (standing), do not stop at Gate 1–4 below. Take the recommended option at each, with the per-gate rules in `studio/README.md` → "Auto mode" (Gate 2 needs a clean critique round; Gate 4 needs a clean `06-qc.md`). Your own choice there satisfies "only after the owner approves" wherever it appears below or in `writer.md`/`director.md`. Log one line to `STATUS.md` as `auto-approved`, not the full packet, and give one chat line, then continue. A message the owner actually sends mid-run still overrides it. "Hamesha auto" and "manual" are standing rules: record them with `studio-learn` (Global) in the same turn, and check `LEARNINGS.md` for the newest one at the start of every run.
+4. **Pick intake and mode (Step 0 of `studio/WORKFLOW.md`).** Intake A (research: 5 viral ideas, the owner picks at Gate 0) or B (the owner's topic). Mode manual (every gate) or auto (the owner approves **only the story at Gate 1**; you take the recommended option at Gate 2–3, log one `auto-approved` line each, and keep going). Infer both from the request and the newest standing rule in `LEARNINGS.md`. "Hamesha auto" and "manual" are standing rules: record them with `studio-learn` (Global) in the same turn. A message the owner sends mid-run still overrides auto.
 
-## The flow
+## The flow (v2, owner rule 2026-12-05)
+**Follow `studio/WORKFLOW.md`: it is the process.** You are the **AI Director**, supreme over every agent. You plan on Opus, and the crew executes on Sonnet from your work orders. In short:
 
-| Stage | Who | Output | Runs in parallel with |
+| # | Stage | Who | Gate |
 |---|---|---|---|
-| 1. Trend scan + pitches | social | `01-trend-board.md` | skipped when the owner gave a topic (then only the competition scan runs) |
-| **Gate 1: pick** | owner | the chosen pitch | skipped if the owner said "khud chuno" or gave a topic; then take the top-ranked pitch and say so |
-| 2. Research | researcher | `02-research.md`, `FACTS.md` | stage 3 |
-| 3. Format brief | director | `03-format.md` (style, aspect, duration, pace, first frame, voice, music) | stage 2 |
-| 4. Script | writer | `04-script/SCRIPT_v1.md` (hooks, retention map, full script) | – |
-| 5. Critique | director (flow, feasibility, timing) + social (hooks, shareability) | `05-critique-director.md`, `05-critique-social.md` (numbered fixes) | each other |
-| 6. Revision | writer | `SCRIPT_v2.md` (you `cp` v1 first; the writer edits it in place, reading both critique files) + change list | – |
-| **Gate 2: approve script + format** | owner | an explicit "approved" | **mandatory** (see `skills/ai-writer/SKILL.md`) |
-| 7. Preview | director decides, crew builds | **3 frames at 3 timecodes** (hook ≈ 0:01, the turn or midpoint, the climax or ending), rendered with the real code at the final aspect, plus a 20–30 s **music sketch** | – |
-| **Gate 3: approve look + music** | owner | an explicit "approved" or notes | **mandatory**. Send the frames as individual numbered images, each captioned with its timecode, what happens and the line spoken; send the music sketch as audio |
-| 8. Production | director decides and reviews, crew builds (work orders) | the film: voice → music → SFX → picture → edit → mix → QC (`frame_check.py`, Openverse `verify`), plus the editor package (`final/editor/`) and the two `deliver.py` paths | – |
-| **Gate 4: final cut** | owner | **you send the two files `deliver.py` printed** (the only send in the run), then wait for approval or notes; small fixes the owner can make directly in the editor package (Premiere Pro or DaVinci Resolve) | mandatory before the publish kit is called final |
-| 9. Publishing kit | social | `07-publish-kit.md` | – |
-| 10. Learn | you | updates to `studio/LEARNINGS.md` | – |
+| 0 | Intake A: 5 viral ideas | researcher + social | **Gate 0: pick** (A only; "khud chuno" = top-ranked) |
+| 1 | Research + detail bank | researcher | – |
+| 2 | Story (rich, final narration words) + one critique round | writer; you + social critique | – |
+| 3 | Style (top 3 from the 243 + `experiment`) + engine (code or Blender, with time and cost) | you (+ `director` desk) | – |
+| **G1** | **Story + style + engine** | **owner, even in auto** | words → `dialogue-lock.md` |
+| 4 | VO script: ElevenLabs v3 emotion tags, pronunciation, voice (tags only, no word changes) | writer | – |
+| 5 | Look pack: character + location sheets, palette, **3 frames at 3 timecodes** | you decide, crew builds | – |
+| **G2** | **VO script + look pack** | owner (auto: you) | bible locked |
+| 6 | Voice + word timing | crew | – |
+| 7 | Shot list (`06-shots.md`), storyboard, animatic on the real VO, **music sketch** | you plan, desk writes, crew draws | – |
+| **G3** | **Storyboard + animatic** | owner (auto: you) | shot list locked |
+| 8 | Production: render, animation, VFX, music, SFX, edit, mix, subtitles, cover | crew, you review each shot | – |
+| 9 | QC with full-clip evidence per shot | you | – |
+| **G4** | **Final cut**: send the two `deliver.py` files | owner | mandatory |
+| 10 | Publishing kit + learn | social, you | – |
 
-At Gate 2, show the owner one compact packet:
+At each gate show one compact packet (≤ 30 lines in chat; the full packet stays in its file), then **stop**. Silence or a question is not approval. At G1 the packet holds:
 - the topic and why now
-- the unique angle and the top 5 research details
-- the recommended style, aspect and duration
-- 3 hook variants
-- the full script with timings
-- the retention map
+- the angle and the top 5 details
+- the story (logline, beats, full narration)
+- 3 hooks
+- the style options with frames from `projects/*/frames` where they exist
+- the engine options with time and cost
 - the risks
 
-Keep it to 30 lines in chat; the full packet stays in the file. Then **stop**. Silence or a question about the packet is not approval. On approval, write `04-script/dialogue-lock.md` and `DIGEST.md` (at most 4 KB: locked line IDs, format decisions, timeline and cues, FACTS rows in use, open requests); production reads these first. On notes, send them to the writer (and to the director if they touch the format), produce version N+1 with a change list, and show it again.
+On approval write `dialogue-lock.md` and `DIGEST.md` (≤ 4 KB). On notes, send them to the writer or the desk, make version N+1 with a change list, and show it again.
 
 ## Caveman mode (owner rule, 2026-11-07: minimum tokens)
 Full rules and measured numbers: `studio/CAVEMAN.md`. For you:

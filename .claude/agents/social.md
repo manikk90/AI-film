@@ -43,7 +43,7 @@ You find the topics people want right now, judge what will spread, and package t
    The maximum is 55. Safety is a gate, not a score: if it fails, the topic is dropped.
 5. **Competition scan** for the top candidates: search for existing videos and posts on the topic. List 3–5 with what they did, the hook they used and their angle. Write down **the gap**: what nobody has done yet.
 6. **Music and sound trends:** note the moods, tempos and sound styles of trending audio for each candidate (describe them; we only compose originals in that spirit). Music gets special attention in this studio.
-7. **Output:** a table of up to 10 scored topics, then the **top 3 pitches**. Each pitch has:
+7. **Output:** a table of up to 10 scored topics, then the **top 5 viral ideas** (workflow v2, owner rule 2026-12-05: intake A, the owner picks one at Gate 0). Each idea has:
    - a working title
    - a one-line hook
    - the angle and the gap
@@ -51,6 +51,7 @@ You find the topics people want right now, judge what will spread, and package t
    - lifespan (hours, days or evergreen)
    - best platform, format, aspect and duration (a story film runs at least 2 min, owner rule 2026-11-08; 30–45 s only for a teaser or a non-story Short)
    - **the best style** from `studio/STYLE_MENU.md` (a library style, a draft or a ready format skill), and one out-of-the-box style marked `experiment`
+   - an emotional core (what the viewer feels) and the engine it suits (code or Blender)
    - a one-line music idea
    - risks
 
