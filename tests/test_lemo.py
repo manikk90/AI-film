@@ -117,5 +117,43 @@ class FetchTest(unittest.TestCase):
             self.assertIn("LicenseRef-PublicDomain", credits)
 
 
+class A2CoverageTest(unittest.TestCase):
+    """Synthetic inputs only: no media, no upstream data."""
+
+    @classmethod
+    def setUpClass(cls):
+        import lemo_a2 as A2
+        cls.A2 = A2
+        cls.specs = json.loads(SPECS.read_text(encoding="utf-8"))
+
+    def test_scored_styles_have_poster_t(self):
+        for s in self.specs:
+            if s.get("still_mode", "browser") in ("browser", "python"):
+                self.assertIsInstance(s.get("poster_t"), (int, float), s["slug"])
+
+    def test_result_enum(self):
+        A2 = self.A2
+        self.assertEqual(set(A2.RESULTS), {"pass", "pass-palette", "fail", "needs_owner_input", "excluded-rights",
+                                            "render-only", "error"})
+        for s in self.specs:
+            for ssim, de, err in ((0.99, 1.0, ""), (0.92, 2.0, ""), (0.5, 20.0, ""), (None, None, "boom")):
+                self.assertIn(A2.classify(s, ssim, de, err)[0], A2.RESULTS)
+
+    def test_classify_rules(self):
+        c = self.A2.classify
+        plain = {"slug": "x", "rights_flags": [], "engine": "canvas2d", "motion": ""}
+        self.assertEqual(c(plain, 0.96, None)[0], "pass")
+        self.assertEqual(c(plain, 0.92, 1.0)[0], "fail")                      # 2D: no palette route
+        self.assertEqual(c(dict(plain, engine="three.js"), 0.92, 1.0)[0], "pass-palette")
+        self.assertEqual(c(dict(plain, engine="three.js"), 0.92, 9.0)[0], "fail")
+        self.assertEqual(c(dict(plain, still_mode="excluded-rights"), None, None)[0], "excluded-rights")
+        self.assertEqual(c(dict(plain, still_mode="render-only"), None, None)[0], "render-only")
+        third = dict(plain, rights_flags=["3rd-photos-scans"])
+        err = "[page] optional file missing: http://h/styles/x/demo/assets/a.jpg (404, requested by image)"
+        self.assertEqual(c(third, None, None, err)[0], "needs_owner_input")
+        self.assertEqual(c(plain, None, None, err)[0], "error")
+        self.assertEqual(c(dict(plain, owner_input="why"), None, None, "boom"), ("needs_owner_input", "why"))
+
+
 if __name__ == "__main__":
     unittest.main()
