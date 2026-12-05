@@ -1,0 +1,3678 @@
+[
+ {
+  "slug": "caption-news",
+  "num": "01",
+  "name": "Caption News",
+  "category": "Edit & Documentary",
+  "engine": "canvas2d+ffmpeg-footage",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 59.5,
+  "frame_sec": 22.3,
+  "palette": [
+   "#0e0e0c",
+   "#ff4a3d",
+   "#151512",
+   "#f7f5ef"
+  ],
+  "fonts": [
+   "Inter Tight"
+  ],
+  "motion": "hard cuts on real footage; word-synced captions pop per phrase",
+  "sound": "brisk narrator over news bed, ducked",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro af_bella",
+   "3rd:footage+photos/scans+data/maps"
+  ],
+  "missing": [
+   "demo/assets/*.json [licence:LicenseRef-PublicDomain] x1"
+  ],
+  "overlap_skill": "news-report;breaking-news",
+  "rights_flags": [
+   "3rd-footage",
+   "3rd-photos-scans",
+   "3rd-data-maps"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/caption-news/demo/index.html",
+  "upstream_film": "The Bee Ledger",
+  "upstream_line": "America lost 1.3 million bee colonies, yet the count rose 6 %: a news short that works with the sound off."
+ },
+ {
+  "slug": "newsreel",
+  "num": "02",
+  "name": "1920s Newsreel",
+  "category": "Edit & Documentary",
+  "engine": "canvas2d+ffmpeg-footage",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 54.6,
+  "frame_sec": 8.19,
+  "palette": [
+   "#0c0b0a",
+   "#f3eee4",
+   "#d6cfc0",
+   "#d8d0bf"
+  ],
+  "fonts": [
+   "Limelight",
+   "Oswald"
+  ],
+  "motion": "archive cuts, iris wipes, intertitle cards, gate weave, flicker",
+  "sound": "bright announcer, brass march bed, crackle",
+  "third_party": [
+   "fonts:OFL",
+   "music:freepats,pluck",
+   "voice:Kokoro am_liam,bm_george",
+   "3rd:footage"
+  ],
+  "missing": [],
+  "overlap_skill": "cinema-scope(partial)",
+  "rights_flags": [
+   "3rd-footage"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/newsreel/demo/index.html",
+  "upstream_film": "Knock-Knee Alert",
+  "upstream_line": "1926: the papers say the Charleston will ruin America's knees; at Ford's own picnic the kids dance it anyway."
+ },
+ {
+  "slug": "countdown",
+  "num": "03",
+  "name": "Live Countdown Split-screen",
+  "category": "Edit & Documentary",
+  "engine": "canvas2d+ffmpeg-footage",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 59.5,
+  "frame_sec": 8.93,
+  "palette": [
+   "#0b0e11",
+   "#06080a",
+   "#f2f5f7",
+   "#7c878d"
+  ],
+  "fonts": [
+   "Barlow",
+   "Barlow Condensed"
+  ],
+  "motion": "split screens; digits drop 14px in 0.12s each second",
+  "sound": "native event audio plus pulse under VO",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro bf_emma",
+   "3rd:footage"
+  ],
+  "missing": [],
+  "overlap_skill": "triptych-timecode",
+  "rights_flags": [
+   "3rd-footage"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/countdown/demo/index.html",
+  "upstream_film": "Counting Itself Down",
+  "upstream_line": ""
+ },
+ {
+  "slug": "city-symphony",
+  "num": "04",
+  "name": "City Symphony",
+  "category": "Edit & Documentary",
+  "engine": "python+ffmpeg-footage",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 11.2,
+  "palette": [
+   "#b0aaa0"
+  ],
+  "fonts": [
+   "Michroma"
+  ],
+  "motion": "speed ramps 0.3x-75x with frame blending; cuts on beats",
+  "sound": "music only: no VO, no foley",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:none",
+   "3rd:footage"
+  ],
+  "missing": [],
+  "overlap_skill": "beat-transition-edit",
+  "rights_flags": [
+   "3rd-footage"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/city-symphony/demo/index.html",
+  "upstream_film": "One Day in New York",
+  "upstream_line": "One day in New York in time-lapse: rivers of light, a grid on the sixteenths, 1899 beside today."
+ },
+ {
+  "slug": "visual-investigation",
+  "num": "05",
+  "name": "Visual Investigation",
+  "category": "Edit & Documentary",
+  "engine": "canvas2d+ffmpeg-footage",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 60.0,
+  "frame_sec": 3.8,
+  "palette": [
+   "#0b0c0e",
+   "#bdb8aa",
+   "#141619",
+   "#2e3238"
+  ],
+  "fonts": [
+   "Source Serif",
+   "IBM Plex Mono"
+  ],
+  "motion": "evidence cuts in <=0.1s with 3-4 frame white flash",
+  "sound": "low string drone, clockwork ticks, room tone",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro am_michael",
+   "3rd:footage+photos/scans"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-footage",
+   "3rd-photos-scans"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/visual-investigation/demo/index.html",
+  "upstream_film": "The Hindenburg: Four Minutes, 32 Seconds",
+  "upstream_line": "Newsreel, photos, testimony and the 1937 inquiry on one clock: five sources point to the same spot."
+ },
+ {
+  "slug": "kino-montage",
+  "num": "06",
+  "name": "Constructivist Montage",
+  "category": "Edit & Documentary",
+  "engine": "canvas2d+ffmpeg-footage",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 60.0,
+  "frame_sec": 2.5,
+  "palette": [
+   "#141210",
+   "#d52b1e",
+   "#ede4d0"
+  ],
+  "fonts": [
+   "Oswald",
+   "Space Mono"
+  ],
+  "motion": "constructivist diagonals, rhythmic hard cuts, red type slams",
+  "sound": "minor machine ostinato, spiccato cello, bassoon",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro am_michael",
+   "3rd:footage+photos/scans"
+  ],
+  "missing": [],
+  "overlap_skill": "red-kinetic-collage-edit(partial)",
+  "rights_flags": [
+   "3rd-footage",
+   "3rd-photos-scans"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/kino-montage/demo/index.html",
+  "upstream_film": "410 Days",
+  "upstream_line": "The Empire State's 1931 brochure credits its builders; the site film and Hine's photos answer: 2,500 a day."
+ },
+ {
+  "slug": "telestrator",
+  "num": "07",
+  "name": "Sports Telestrator",
+  "category": "Edit & Documentary",
+  "engine": "canvas2d+ffmpeg-footage",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 54.4,
+  "frame_sec": 13.6,
+  "palette": [
+   "#0b0f14",
+   "#ff3b30",
+   "#080c0e",
+   "#ffd400"
+  ],
+  "fonts": [
+   "Barlow Condensed",
+   "IBM Plex Mono"
+  ],
+  "motion": "freeze: 0.1s flash, 1.035 punch, 42% desaturate, drawn arrows",
+  "sound": "VO per freeze over ducked crowd",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro bm_george",
+   "3rd:footage"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-footage"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/telestrator/demo/index.html",
+  "upstream_film": "Freeze Frame",
+  "upstream_line": "Down 3–0 at half-time, Fenerbahçe scored three in 12 minutes: freeze, draw, split screen, shot map."
+ },
+ {
+  "slug": "news-package",
+  "num": "08",
+  "name": "Broadcast News Package",
+  "category": "Edit & Documentary",
+  "engine": "canvas2d+ai-image",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 53.5,
+  "frame_sec": 4.4,
+  "palette": [
+   "#121417",
+   "#262a31",
+   "#22262c",
+   "#f4f1e8"
+  ],
+  "fonts": [
+   "Barlow",
+   "IBM Plex"
+  ],
+  "motion": "one graphic per sentence: lower thirds, map moves, plates",
+  "sound": "anchor VO, news bed, graphic whooshes",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Doubao TTS (EXCLUDED)",
+   "3rd:data/maps+AI images"
+  ],
+  "missing": [
+   "demo/assets/*.json [licence:LicenseRef-PublicDomain AND ISC] x1",
+   "demo/assets/plates/*.jpg [big-image] x2"
+  ],
+  "overlap_skill": "news-report;breaking-news",
+  "rights_flags": [
+   "3rd-data-maps",
+   "3rd-AI-images",
+   "voice-track-unlicensed"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/news-package/demo/index.html",
+  "upstream_film": "The Week in AI",
+  "upstream_line": "Four AI stories from one week in a full on-air package: rundown, headline strap, price board, spec card."
+ },
+ {
+  "slug": "crayon-book",
+  "num": "09",
+  "name": "Crayon Picture Book",
+  "category": "Painting & Illustration",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 43.68,
+  "palette": [
+   "#2d3263",
+   "#ee8ea4",
+   "#2b2f5e",
+   "#2c3b6e"
+  ],
+  "fonts": [
+   "Patrick Hand",
+   "Gaegu",
+   "Short Stack"
+  ],
+  "motion": "drawings on twos at 12fps; camera on ones; line boil",
+  "sound": "ukulele, clarinet, toy percussion; no strings",
+  "third_party": [
+   "fonts:OFL",
+   "music:pluck",
+   "voice:Kokoro af_heart",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/fonts/*.txt [licence:OFL-1.1] x6",
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "crayon-carousel;kids-story",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/crayon-book/demo/index.html",
+  "upstream_film": "The Moon Can't Sleep",
+  "upstream_line": "The moon can't sleep, so a little girl climbs onto the roof to sing it a lullaby."
+ },
+ {
+  "slug": "watercolor",
+  "num": "10",
+  "name": "Watercolor Brush",
+  "category": "Painting & Illustration",
+  "engine": "canvas2d",
+  "fps": 60,
+  "res": "1920x1080",
+  "dur": 113.6,
+  "frame_sec": 68.0,
+  "palette": [
+   "#8fbf5a",
+   "#2f5a45",
+   "#3f7fa8",
+   "#7fb24f"
+  ],
+  "fonts": [
+   "Cormorant Garamond",
+   "Caveat",
+   "IBM Plex Mono"
+  ],
+  "motion": "washes paint in by cue or screen position; smooth camera",
+  "sound": "felt piano, guitar, glockenspiel, kalimba, pad",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro af_heart",
+   "3rd:data/maps"
+  ],
+  "missing": [
+   "demo/*.js [licence:LicenseRef-PublicDomain AND ISC] x1",
+   "demo/vendor/*(none) [licence:ISC] x2",
+   "demo/vendor/*.cjs [licence:ISC] x1",
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "watercolor-lyrics;watercolor-map",
+  "rights_flags": [
+   "3rd-data-maps"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/watercolor/demo/index.html",
+  "upstream_film": "Follow the Rain",
+  "upstream_line": "Follow the rain from Australia's red desert heart to its green coast in one unbroken painted walk."
+ },
+ {
+  "slug": "impasto",
+  "num": "11",
+  "name": "Impasto Oil Painting",
+  "category": "Painting & Illustration",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 39.7,
+  "frame_sec": 28.58,
+  "palette": [
+   "#f8c850",
+   "#ffe08a",
+   "#2a2224",
+   "#1a0a06"
+  ],
+  "fonts": [
+   "Cormorant Garamond"
+  ],
+  "motion": "paint holds still; only story elements move; smooth ones",
+  "sound": "palette-knife scrapes, world foley, warm score",
+  "third_party": [
+   "fonts:OFL",
+   "music:freepats",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "living-painting",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/impasto/demo/index.html",
+  "upstream_film": "The Colour of Rain",
+  "upstream_line": "In a grey, rainy square one red umbrella opens, and a waltz paints the whole plaza in colour."
+ },
+ {
+  "slug": "urban-sketch",
+  "num": "12",
+  "name": "Urban Sketch · Pen & Wash",
+  "category": "Painting & Illustration",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 33.4,
+  "frame_sec": 16.2,
+  "palette": [
+   "#f5eede",
+   "#4a3a30",
+   "#2e2622",
+   "#231c1a"
+  ],
+  "fonts": [
+   "Caveat",
+   "Reenie Beanie"
+  ],
+  "motion": "figures boil at 12fps; page static; camera smooth",
+  "sound": "paper room tone, then location ambience",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,karoryfer",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "sketch-doodle-edit(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/urban-sketch/demo/index.html",
+  "upstream_film": "Where the Wind Went",
+  "upstream_line": "A park that is only a pen sketch; wherever the wind carries her straw hat, colour follows."
+ },
+ {
+  "slug": "colored-pencil",
+  "num": "13",
+  "name": "Colored-Pencil Science Illustration",
+  "category": "Painting & Illustration",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 50.8,
+  "frame_sec": 50.1,
+  "palette": [
+   "#f8f4ea"
+  ],
+  "fonts": [
+   "Klee One"
+  ],
+  "motion": "hatching locked to surfaces; strokes draw on over 3D",
+  "sound": "pencil and wax-crayon foley, chamber score",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro bf_emma",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/*.json [licence:OFL-1.1] x1"
+  ],
+  "overlap_skill": "sketch-music-video",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/colored-pencil/demo/index.html",
+  "upstream_film": "The Other Half",
+  "upstream_line": "Do trees feed each other? A pencil drawing sinks below the grass, follows one grain of sugar along a fungal thread to the next tree, and pulls back over a whole wood joined underground."
+ },
+ {
+  "slug": "one-line",
+  "num": "14",
+  "name": "One-line Drawing",
+  "category": "Sketch & Board",
+  "engine": "canvas2d+svg",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 47.5,
+  "frame_sec": 47.2,
+  "palette": [
+   "-"
+  ],
+  "fonts": [
+   "Caveat",
+   "Sacramento"
+  ],
+  "motion": "one unbroken line draws on ones; timing follows curvature",
+  "sound": "one solo instrument, one melodic line",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro am_liam",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "ink-line-lyrics",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/one-line/demo/index.html",
+  "upstream_film": "The Line That Never Lifted",
+  "upstream_line": "One unbroken line draws a whole life, then the pen passes to a child."
+ },
+ {
+  "slug": "whiteboard",
+  "num": "15",
+  "name": "Whiteboard Explainer",
+  "category": "Sketch & Board",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 111.0,
+  "frame_sec": 55.5,
+  "palette": [
+   "#9aa0a8",
+   "#23262c",
+   "#e9ebee",
+   "#ffffff"
+  ],
+  "fonts": [
+   "Architects Daughter"
+  ],
+  "motion": "strokes slow-fast-slow; hand tracks pen; text writes on",
+  "sound": "marker hiss per stroke, light score",
+  "third_party": [
+   "fonts:OFL",
+   "music:freepats",
+   "voice:Kokoro bm_george",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/fonts/*.json [licence:OFL-1.1] x1"
+  ],
+  "overlap_skill": "scribble-edit(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/whiteboard/demo/index.html",
+  "upstream_film": "Einstein in Your Pocket",
+  "upstream_line": "How your phone knows where you are: GPS, atomic clocks, and the 38 microseconds relativity adds every day."
+ },
+ {
+  "slug": "chalkboard",
+  "num": "16",
+  "name": "Chalkboard",
+  "category": "Sketch & Board",
+  "engine": "webgl+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 49.3,
+  "frame_sec": 44.2,
+  "palette": [
+   "#d9d4c6",
+   "#0f1c15",
+   "#6a4a2e",
+   "#bdb8a8"
+  ],
+  "fonts": [
+   "Covered By Your Grace",
+   "Delius"
+  ],
+  "motion": "chalk writes at measured hand speed; dust; erase wipes",
+  "sound": "voice loudest; plucked score 15-18dB under",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,pluck",
+   "voice:edge-tts (EXCLUDED)",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "lyric-video",
+  "rights_flags": [
+   "voice-track-unlicensed"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/chalkboard/demo/index.html",
+  "upstream_film": "The Story of Chinese Characters",
+  "upstream_line": "Chalk writes a popular claim about two characters, wipes it, and traces 射 back three thousand years."
+ },
+ {
+  "slug": "sketchnote",
+  "num": "17",
+  "name": "Sketchnote",
+  "category": "Sketch & Board",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 51.0,
+  "frame_sec": 48.7,
+  "palette": [
+   "#fbfaf6",
+   "#ffffff",
+   "#5b5852"
+  ],
+  "fonts": [
+   "Kalam",
+   "Patrick Hand"
+  ],
+  "motion": "outlines in 0.25-0.5s; wobble on twos; smooth camera",
+  "sound": "fineliner scratch foley, light plucks",
+  "third_party": [
+   "fonts:OFL",
+   "music:freepats",
+   "voice:Kokoro af_heart",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/*.json [licence:OFL-1.1] x1"
+  ],
+  "overlap_skill": "sketch-doodle-edit",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/sketchnote/demo/index.html",
+  "upstream_film": "How Bees Make Honey",
+  "upstream_line": ""
+ },
+ {
+  "slug": "stick-explainer",
+  "num": "18",
+  "name": "Stick-figure Explainer",
+  "category": "Sketch & Board",
+  "engine": "canvas2d",
+  "fps": 60,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 9.5,
+  "palette": [
+   "#f3f0ea",
+   "#e9e4da",
+   "#24242c",
+   "#9c978c"
+  ],
+  "fonts": [
+   "Jost"
+  ],
+  "motion": "60fps spring-damped stick poses; limbs lag; no jumps",
+  "sound": "kalimba or celesta hit per gesture",
+  "third_party": [
+   "fonts:OFL",
+   "music:freepats",
+   "voice:Kokoro af_heart",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "blender-video(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/stick-explainer/demo/index.html",
+  "upstream_film": "Six Hands Away",
+  "upstream_line": "A chain of hands from you to a stranger: tested with letters in 1967, explained by rings that outgrow the Earth, closed around the globe."
+ },
+ {
+  "slug": "ipad-sketch",
+  "num": "19",
+  "name": "Tablet Sketch Explainer",
+  "category": "Sketch & Board",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 51.0,
+  "frame_sec": 46.45,
+  "palette": [
+   "#7a3a2e",
+   "#f3eadb",
+   "#43362e",
+   "#4a2a1c"
+  ],
+  "fonts": [
+   "Caveat",
+   "Long Cang"
+  ],
+  "motion": "sped-up drawing: lines 0.3-1.4s, small strokes 0.03-0.1s",
+  "sound": "graphite foley, gentle piano",
+  "third_party": [
+   "fonts:OFL",
+   "music:vcsl,karoryfer,freepats",
+   "voice:Kokoro af_heart",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/*.json [licence:OFL-1.1] x1"
+  ],
+  "overlap_skill": "sketch-to-motion",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/ipad-sketch/demo/index.html",
+  "upstream_film": "From Cherry to Cup",
+  "upstream_line": "The coffee in your cup turns into a red cherry, then walks back to the cup: ripening, drying, roasting and grinding, one colour change at a time on a single pencil page."
+ },
+ {
+  "slug": "marker-paper",
+  "num": "20",
+  "name": "Marker on Paper",
+  "category": "Sketch & Board",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 6.9,
+  "palette": [
+   "#faf9f5",
+   "#1b1c20",
+   "#f8f7f3",
+   "#e2e0d9"
+  ],
+  "fonts": [
+   "Kalam",
+   "LXGW Marker Gothic"
+  ],
+  "motion": "drawings on twos; three boil drawings per sheet",
+  "sound": "felt-tip foley per pen-down, light score",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro bm_george",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/*.json [licence:OFL-1.1] x1",
+   "demo/fonts/*.txt [licence:OFL-1.1] x2"
+  ],
+  "overlap_skill": "scribble-edit",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/marker-paper/demo/index.html",
+  "upstream_film": "How Far Can You See?",
+  "upstream_line": ""
+ },
+ {
+  "slug": "ink-wash",
+  "num": "21",
+  "name": "Chinese Ink Wash",
+  "category": "Traditional Crafts",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 48.0,
+  "frame_sec": 34.56,
+  "palette": [
+   "#b02e22",
+   "#f2ecde",
+   "#2f2b27",
+   "#cdc3aa"
+  ],
+  "fonts": [
+   "Cormorant",
+   "Ma Shan Zheng"
+  ],
+  "motion": "figures on twos; ink blooms, ripples, camera on ones",
+  "sound": "guqin-led plucks; no piano or strings",
+  "third_party": [
+   "fonts:OFL",
+   "music:pluck",
+   "voice:Kokoro bm_george",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/ink-wash/demo/index.html",
+  "upstream_film": "The Swordsman and the River",
+  "upstream_line": "A swordsman crosses the river on the water and splits the current with a single stroke."
+ },
+ {
+  "slug": "shadow-puppet",
+  "num": "22",
+  "name": "Shadow Puppetry",
+  "category": "Traditional Crafts",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 54.4,
+  "frame_sec": 21.76,
+  "palette": [
+   "#2b170d",
+   "#e9d2a4",
+   "#a3170f",
+   "#2a1a10"
+  ],
+  "fonts": [
+   "Cormorant Garamond",
+   "Ma Shan Zheng"
+  ],
+  "motion": "pin-jointed puppets with hand tremor; fire and water on twos",
+  "sound": "percussion first: drums, gongs, clappers",
+  "third_party": [
+   "fonts:OFL",
+   "music:karoryfer",
+   "voice:Kokoro am_michael",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "shadow-puppet",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/shadow-puppet/demo/index.html",
+  "upstream_film": "Hou Yi Shoots the Suns",
+  "upstream_line": "Ten suns scorch the earth until the archer Hou Yi draws his bow, told with leather puppets on a lit screen."
+ },
+ {
+  "slug": "ukiyoe",
+  "num": "23",
+  "name": "Ukiyo-e",
+  "category": "Traditional Crafts",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 44.0,
+  "frame_sec": 26.4,
+  "palette": [
+   "#f3e7c6",
+   "#7a5a2a",
+   "#f4ead4",
+   "#6f7a58"
+  ],
+  "fonts": [
+   "Shippori Mincho",
+   "Yuji"
+  ],
+  "motion": "prints hold still; one or two small actions per view",
+  "sound": "shamisen, shakuhachi, koto; no piano",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats,pluck",
+   "voice:Kokoro am_adam",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "miniature-painting-lyrics(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/ukiyoe/demo/index.html",
+  "upstream_film": "Toward the Mountain",
+  "upstream_line": "A traveller walks toward a distant mountain; every shot is a woodblock print, a great wave at the climax, the mountain and the whole scroll at the end."
+ },
+ {
+  "slug": "papercut-red",
+  "num": "24",
+  "name": "Red Paper-cut",
+  "category": "Traditional Crafts",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 49.0,
+  "frame_sec": 35.28,
+  "palette": [
+   "#fff1d6",
+   "#303c74",
+   "#b8191b",
+   "#1d4a8a"
+  ],
+  "fonts": [
+   "Fraunces",
+   "Ma Shan Zheng"
+  ],
+  "motion": "rigged paper pieces on twos; camera and flames on ones",
+  "sound": "scissor shear, paper folds, folk plucks",
+  "third_party": [
+   "fonts:OFL",
+   "music:karoryfer,pluck",
+   "voice:Kokoro af_sarah",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "paper-cutout",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/papercut-red/demo/index.html",
+  "upstream_film": "Nian Comes to Town",
+  "upstream_line": "On New Year's Eve the beast Nian comes to town, and one girl's giant paper-cut lights up the village to scare it off."
+ },
+ {
+  "slug": "paper-lantern",
+  "num": "25",
+  "name": "Paper-cut Lightbox",
+  "category": "Traditional Crafts",
+  "engine": "three+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 51.0,
+  "frame_sec": 9.6,
+  "palette": [
+   "#c8a070",
+   "#ffc878",
+   "#0e1532",
+   "#d8c8a0"
+  ],
+  "fonts": [
+   "Cormorant",
+   "Noto Serif SC"
+  ],
+  "motion": "layers slide, pivot, scale in on one axis, light up",
+  "sound": "music box, celesta, harp, bamboo flute",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,vsco,vcsl",
+   "voice:Kokoro bm_george",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/paper-lantern/demo/index.html",
+  "upstream_film": "The Last Night Train",
+  "upstream_line": ""
+ },
+ {
+  "slug": "stained-glass",
+  "num": "26",
+  "name": "Stained Glass",
+  "category": "Traditional Crafts",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 56.5,
+  "frame_sec": 40.68,
+  "palette": [
+   "#6e6556",
+   "#2a2a2e",
+   "#e9dcc0",
+   "#1d3a9c"
+  ],
+  "fonts": [
+   "Cinzel",
+   "Cormorant Garamond",
+   "Uncial Antiqua"
+  ],
+  "motion": "figures at 8fps; light shafts and dust on ones",
+  "sound": "organ drone, harp, chimes, chant-like voice",
+  "third_party": [
+   "fonts:OFL",
+   "music:freepats",
+   "voice:Kokoro bf_alice",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/stained-glass/demo/index.html",
+  "upstream_film": "The Dragon of the East Window",
+  "upstream_line": "Sunlight crosses a cathedral window from dawn to dusk, waking each pane of a knight-and-dragon tale."
+ },
+ {
+  "slug": "gilded-illumination",
+  "num": "27",
+  "name": "Gilded Illumination",
+  "category": "Traditional Crafts",
+  "engine": "canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 46.8,
+  "frame_sec": 41.1,
+  "palette": [
+   "#2a6136",
+   "#3a7a44",
+   "#326f3d",
+   "#b07a6c"
+  ],
+  "fonts": [
+   "IM Fell English",
+   "Grenze Gotisch",
+   "Uncial Antiqua"
+  ],
+  "motion": "shapes spring in; strokes trace paths; writing wipes on",
+  "sound": "fiddle, harp, portative organ",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro bf_emma",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "miniature-painting-lyrics(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/gilded-illumination/demo/index.html",
+  "upstream_film": "Borrowed Light",
+  "upstream_line": ""
+ },
+ {
+  "slug": "risograph",
+  "num": "28",
+  "name": "Risograph Print",
+  "category": "Print & Printmaking",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 40.0,
+  "frame_sec": 28.8,
+  "palette": [
+   "-"
+  ],
+  "fonts": [
+   "Bricolage Grotesque",
+   "Jost"
+  ],
+  "motion": "characters on twos; one fixed misregistration per print",
+  "sound": "lo-fi bass, vibraphone, nylon guitar",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro am_adam",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/fonts/*.txt [licence:OFL-1.1] x2",
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "comic-halftone(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/risograph/demo/index.html",
+  "upstream_film": "Sunday Ride",
+  "upstream_line": "A Sunday-morning bike ride through the city — bakery, park, riverside — each stop adding an ink until three misregistered plates overprint."
+ },
+ {
+  "slug": "halftone-dossier",
+  "num": "29",
+  "name": "Halftone Dossier",
+  "category": "Print & Printmaking",
+  "engine": "canvas2d+svg",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 30.0,
+  "frame_sec": 9.0,
+  "palette": [
+   "#f4ecdd",
+   "#1d2340",
+   "#ff5a87",
+   "#ffc628"
+  ],
+  "fonts": [
+   "Bagel Fat One",
+   "JetBrains Mono"
+  ],
+  "motion": "transforms on ones; line boil ~10fps; back-ease overshoot entries",
+  "sound": "synth-pop kit, square bass, marimba pluck",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "comic-halftone",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/halftone-dossier/demo/index.html",
+  "upstream_film": "Case File: Chubby",
+  "upstream_line": "A chubby orange cat stands trial for testing gravity and 4 a.m. parkour, and walks free."
+ },
+ {
+  "slug": "woodcut",
+  "num": "30",
+  "name": "Woodcut Print",
+  "category": "Print & Printmaking",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 58.5,
+  "frame_sec": 49.14,
+  "palette": [
+   "#efe8d8",
+   "#111111",
+   "#d8c29c",
+   "#c8502a"
+  ],
+  "fonts": [
+   "IM Fell English"
+  ],
+  "motion": "characters on twos; hatching locked to body parts",
+  "sound": "low strings, log drum, woodblock",
+  "third_party": [
+   "fonts:OFL",
+   "music:vcsl",
+   "voice:Kokoro am_onyx",
+   "3rd:3D models/textures"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]",
+   "core/assets/polyhaven/** [polyhaven]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-3D-models-textures"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/woodcut/demo/index.html",
+  "upstream_film": "The Bell Founder",
+  "upstream_line": "A village spends a whole winter casting one bell; the first time it rings, the snow stops."
+ },
+ {
+  "slug": "engraving",
+  "num": "31",
+  "name": "Copperplate Engraving",
+  "category": "Print & Printmaking",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 40.0,
+  "frame_sec": 34.0,
+  "palette": [
+   "#1c1510",
+   "#f4eddb",
+   "#2b1e14",
+   "#efe6d0"
+  ],
+  "fonts": [
+   "Bodoni Moda",
+   "Pinyon Script"
+  ],
+  "motion": "burin order: outline, hatch, cross-hatch, darks at constant speed",
+  "sound": "paper and press foley, chamber score",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro bm_fable",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/engraving/demo/index.html",
+  "upstream_film": "The Honeybee, Plate VII",
+  "upstream_line": "A natural-history plate engraves itself: the burin cuts the copper, the bee builds up line by line, and a watercolour wash brings it to life."
+ },
+ {
+  "slug": "silkscreen-poster",
+  "num": "32",
+  "name": "Silkscreen Travel Poster",
+  "category": "Print & Printmaking",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 50.0,
+  "frame_sec": 44.5,
+  "palette": [
+   "#f3ead8",
+   "#b7b2a6",
+   "#d6d1c4",
+   "#8e897e"
+  ],
+  "fonts": [
+   "Big Shoulders Display",
+   "Outfit"
+  ],
+  "motion": "linear squeegee pulls; accent ink half a beat late",
+  "sound": "strummed guitar, harmonica, upright bass",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,karoryfer,freepats",
+   "voice:Kokoro bf_emma",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/silkscreen-poster/demo/index.html",
+  "upstream_film": "The Long Way Home",
+  "upstream_line": "A traveller crosses the world one full-bleed screen print at a time, a ticket stub counting the distance from home, until the far side turns into the way back."
+ },
+ {
+  "slug": "printed-long-take",
+  "num": "33",
+  "name": "Scratchboard Long Take",
+  "category": "Print & Printmaking",
+  "engine": "three+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 60.0,
+  "frame_sec": 16.1,
+  "palette": [
+   "#ede5cd",
+   "#16171b",
+   "#c4332b",
+   "#dfa443"
+  ],
+  "fonts": [
+   "Noto Serif SC"
+  ],
+  "motion": "one continuous camera take; print texture steps separately",
+  "sound": "world ambience layers, sparse score",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:edge-tts (EXCLUDED)",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "one-take-forest-lyrics(partial)",
+  "rights_flags": [
+   "voice-track-unlicensed"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/printed-long-take/demo/index.html",
+  "upstream_film": "Thirty-Three Cranes",
+  "upstream_line": "Red-crowned cranes in a Hokkaido valley, one scratchboard take, counted back from 33 to 1,927."
+ },
+ {
+  "slug": "pop-art",
+  "num": "34",
+  "name": "Pop Art",
+  "category": "Print & Printmaking",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 42.4,
+  "palette": [
+   "#1d2330"
+  ],
+  "fonts": [
+   "Anton",
+   "Archivo Black"
+  ],
+  "motion": "stamps scale 1.1 to 1 on beat; plates slide into register",
+  "sound": "squeegee drags, stamp thumps, punchy kit",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,karoryfer",
+   "voice:Kokoro am_michael",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/fonts/*.txt [licence:OFL-1.1] x3",
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "comic-halftone",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/pop-art/demo/index.html",
+  "upstream_film": "The Same Banana",
+  "upstream_line": "Almost every banana in the shops is one plant, copied: a wall of identical prints, an old banana eaten black by dots, and a wave of colour that turns into many bananas."
+ },
+ {
+  "slug": "vintage-collage",
+  "num": "35",
+  "name": "Vintage Engraving Collage",
+  "category": "Print & Printmaking",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 9.6,
+  "palette": [
+   "#ecdfc2",
+   "#f6eedb",
+   "#221c17",
+   "#c65f3a"
+  ],
+  "fonts": [
+   "Courier Prime",
+   "IM Fell English"
+  ],
+  "motion": "paper pieces on twos slide in with overshoot; smooth camera",
+  "sound": "paper slide, pat and slap foley",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro bm_george",
+   "3rd:photos/scans"
+  ],
+  "missing": [],
+  "overlap_skill": "red-kinetic-collage-edit",
+  "rights_flags": [
+   "3rd-photos-scans"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/vintage-collage/demo/index.html",
+  "upstream_film": "The Inverted Jenny",
+  "upstream_line": "A 1918 airmail sheet printed with its plane upside down: bought for $24, cut up and scattered, and number 66 is still missing."
+ },
+ {
+  "slug": "swiss-motion",
+  "num": "36",
+  "name": "Swiss Motion Graphics",
+  "category": "Graphic & Type",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 44.0,
+  "frame_sec": 31.68,
+  "palette": [
+   "#eae9e5",
+   "#cfcec9",
+   "#e2e1dc",
+   "#ffffff"
+  ],
+  "fonts": [
+   "Archivo",
+   "DM Serif Display"
+  ],
+  "motion": "two curves: cubic-bezier(.7,0,.2,1) snaps, linear draws; no overshoot",
+  "sound": "motorik pulse; snaps on subdivisions",
+  "third_party": [
+   "fonts:OFL",
+   "music:freepats",
+   "voice:Kokoro af_sarah",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "kinetic-lyrics(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/swiss-motion/demo/index.html",
+  "upstream_film": "Five Rules for a Poster",
+  "upstream_line": "A concert poster lays itself out by five Swiss design rules; the fifth is to break just one."
+ },
+ {
+  "slug": "spy-titles",
+  "num": "37",
+  "name": "60s Spy Title Sequence",
+  "category": "Graphic & Type",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 44.1,
+  "frame_sec": 26.46,
+  "palette": [
+   "#1b1714",
+   "#efe4c9",
+   "#d23a22",
+   "#e2a52a"
+  ],
+  "fonts": [
+   "League Gothic",
+   "League Spartan"
+  ],
+  "motion": "silhouette puppets on twos; credit slides and grids on ones",
+  "sound": "60s spy big-band stabs, surf guitar",
+  "third_party": [
+   "fonts:OFL",
+   "music:karoryfer,freepats",
+   "voice:Kokoro bm_george",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/fonts/*.txt [licence:OFL-1.1] x2",
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/spy-titles/demo/index.html",
+  "upstream_film": "The Velvet Cipher",
+  "upstream_line": "Opening titles for an imaginary 1964 spy film: a chase for a stolen key until the shapes lock into the title."
+ },
+ {
+  "slug": "art-deco",
+  "num": "38",
+  "name": "Art Deco",
+  "category": "Graphic & Type",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 58.4,
+  "frame_sec": 17.52,
+  "palette": [
+   "#050403",
+   "#000000",
+   "#ffffff",
+   "#ffcf7a"
+  ],
+  "fonts": [
+   "Limelight",
+   "Poiret One",
+   "Josefin Sans",
+   "Italiana"
+  ],
+  "motion": "characters on twos; gold draw-on, bulb chases on ones; 116-138 BPM",
+  "sound": "1920s symphonic jazz, stride piano, clarinet",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,karoryfer",
+   "voice:Kokoro am_puck,bm_fable",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "party-lyrics(partial)",
+  "rights_flags": [
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/art-deco/demo/index.html",
+  "upstream_film": "Midnight at the Starlight Hotel",
+  "upstream_line": "A grand hotel, 1930: a bellboy races lifts and revolving doors to deliver one letter before midnight."
+ },
+ {
+  "slug": "pictogram-motion",
+  "num": "39",
+  "name": "Pictogram Motion",
+  "category": "Graphic & Type",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 50.0,
+  "frame_sec": 9.2,
+  "palette": [
+   "#8e9ab3",
+   "#f2ba1d",
+   "#000000",
+   "#fbf6ec"
+  ],
+  "fonts": [
+   "Inter Tight",
+   "DM Mono"
+  ],
+  "motion": "one tempo; every key pose lands on a beat",
+  "sound": "percussion-led; optional calm VO",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro bf_emma",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/pictogram-motion/demo/index.html",
+  "upstream_film": "Left Behind",
+  "upstream_line": "A yellow umbrella left on a bus waits out a sunny day on the lost-property shelf, then opens with 312 others when the storm comes back: objects, vehicles, weather and signs as beat-locked geometric pictograms."
+ },
+ {
+  "slug": "bauhaus-shapes",
+  "num": "40",
+  "name": "Bauhaus Shapes",
+  "category": "Graphic & Type",
+  "engine": "canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 9.4,
+  "palette": [
+   "#f8f7f3",
+   "#f5e8e1",
+   "#f2efe9",
+   "#0e9f7a"
+  ],
+  "fonts": [
+   "Jost"
+  ],
+  "motion": "true cycloid rolls; shapes grow and split on grid",
+  "sound": "marimba, vibraphone, kalimba, pizzicato on grid",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro af_heart",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/bauhaus-shapes/demo/index.html",
+  "upstream_film": "COMPOUND",
+  "upstream_line": "One dot doubles every ten years: 128 after seventy, 6.02 without compounding, and the last ten years are worth all the rest."
+ },
+ {
+  "slug": "flat-space-explainer",
+  "num": "41",
+  "name": "Scale Zoom Explainer",
+  "category": "Graphic & Type",
+  "engine": "svg",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 8.9,
+  "palette": [
+   "#1d2052",
+   "#e2c9a6",
+   "#252a63",
+   "#30367c"
+  ],
+  "fonts": [
+   "Jost"
+  ],
+  "motion": "anticipation, overshoot, settle on every move; smooth guide camera",
+  "sound": "vibraphone, glockenspiel, marimba, harp",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro af_heart",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/fonts/*.txt [licence:OFL-1.1] x2"
+  ],
+  "overlap_skill": "daksh-ai(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/flat-space-explainer/demo/index.html",
+  "upstream_film": "The Long Way Down",
+  "upstream_line": ""
+ },
+ {
+  "slug": "text-flash-cuts",
+  "num": "42",
+  "name": "Text Flash Cuts",
+  "category": "Graphic & Type",
+  "engine": "canvas2d+ai-image",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 46.2,
+  "frame_sec": 38.3,
+  "palette": [
+   "#d4162b",
+   "#0a0a0c",
+   "#f2efe8",
+   "#1b1b1f"
+  ],
+  "fonts": [
+   "Cormorant Garamond"
+  ],
+  "motion": "flash cards 2-9 frames at 30fps; shots 0.3-1.6s; beat-locked",
+  "sound": "harpsichord 16ths, pizzicato bass, woodblock clock",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:none",
+   "3rd:AI images"
+  ],
+  "missing": [],
+  "overlap_skill": "flicker-edit;led-matrix-text",
+  "rights_flags": [
+   "3rd-AI-images"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/text-flash-cuts/demo/index.html",
+  "upstream_film": "Behind You",
+  "upstream_line": "A letter, a phone call, a wall of windows, thirteen steps: the girl who told him not to look back is always one step closer, until she turns her head."
+ },
+ {
+  "slug": "silhouette-rhythm",
+  "num": "43",
+  "name": "Silhouette Rhythm",
+  "category": "Graphic & Type",
+  "engine": "webgl+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 49.0,
+  "frame_sec": 37.0,
+  "palette": [
+   "#fff3e4",
+   "#ffd9a8"
+  ],
+  "fonts": [
+   "Anton",
+   "Barlow Condensed"
+  ],
+  "motion": "poses snap in 0.13s ease-out-back; hold to next beat",
+  "sound": "marimba, kalimba, plucked bass, dry kit",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,karoryfer,freepats",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "red-silhouette-lyrics",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/silhouette-rhythm/demo/index.html",
+  "upstream_film": "Half a Beat",
+  "upstream_line": ""
+ },
+ {
+  "slug": "blueprint",
+  "num": "44",
+  "name": "Blueprint",
+  "category": "Line Diagrams",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 46.7,
+  "frame_sec": 33.3,
+  "palette": [
+   "#18336b",
+   "#2a58a6",
+   "#eaf1fa"
+  ],
+  "fonts": [
+   "B612",
+   "B612 Mono",
+   "Architects Daughter",
+   "Allura"
+  ],
+  "motion": "draw-on and camera on ones; hard cuts on downbeats",
+  "sound": "harpsichord, bassoon, spiccato strings, music box",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro bm_daniel",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "blueprint-explainer",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/blueprint/demo/index.html",
+  "upstream_film": "Patent Pending: The Cloud Catcher",
+  "upstream_line": "An inventor's blueprint draws, explodes and assembles a cloud-catching machine, and its revision cloud starts to rain."
+ },
+ {
+  "slug": "iso-infographic",
+  "num": "45",
+  "name": "Isometric Infographic",
+  "category": "Line Diagrams",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 58.8,
+  "frame_sec": 35.28,
+  "palette": [
+   "#b3352b",
+   "#3c7fb1",
+   "#d9a53a",
+   "#c9a874"
+  ],
+  "fonts": [
+   "Jost"
+  ],
+  "motion": "a line leads every move: route, leader, cut line first",
+  "sound": "kalimba, marimba, nylon guitar, hand percussion",
+  "third_party": [
+   "fonts:OFL",
+   "music:vcsl,karoryfer,freepats",
+   "voice:Kokoro bf_alice",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/fonts/*.txt [licence:OFL-1.1] x1"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/iso-infographic/demo/index.html",
+  "upstream_film": "From Bean to Cup",
+  "upstream_line": "A coffee's journey from the plantation to your hands, across one isometric world."
+ },
+ {
+  "slug": "teardown",
+  "num": "46",
+  "name": "Exploded Teardown",
+  "category": "Line Diagrams",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 38.8,
+  "frame_sec": 9.75,
+  "palette": [
+   "#ffffff",
+   "#e0582c",
+   "#d9b46a",
+   "#f1efe9"
+  ],
+  "fonts": [
+   "Inter",
+   "JetBrains Mono"
+  ],
+  "motion": "exploded layers ease-in-out cubed; top layers leave first",
+  "sound": "tuned mallets, round bass, small kick",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro am_michael",
+   "3rd:data/maps+3D models/textures"
+  ],
+  "missing": [
+   "demo/data/*.json [licence:CC-BY-4.0] x1",
+   "core/assets/polyhaven/** [polyhaven]"
+  ],
+  "overlap_skill": "3d-explainer(partial)",
+  "rights_flags": [
+   "3rd-data-maps",
+   "3rd-3D-models-textures"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/teardown/demo/index.html",
+  "upstream_film": "21 Keys, Opened",
+  "upstream_line": "Half an open-source keyboard comes apart in one orbit, down to the chip, then closes with its real dimensions."
+ },
+ {
+  "slug": "hardcore-info",
+  "num": "47",
+  "name": "Line-Art Cutaway",
+  "category": "Line Diagrams",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 14.5,
+  "palette": [
+   "#f6f5f0",
+   "#141414",
+   "#5a5955",
+   "#8a8984"
+  ],
+  "fonts": [
+   "IBM Plex Sans",
+   "IBM Plex Mono"
+  ],
+  "motion": "layers lift one by one on beat; smooth camera; no boil",
+  "sound": "vibraphone pulses, glockenspiel, harp sweeps",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,karoryfer",
+   "voice:Kokoro bm_george",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "3d-explainer(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/hardcore-info/demo/index.html",
+  "upstream_film": "Where Is Your Phone's Antenna?",
+  "upstream_line": ""
+ },
+ {
+  "slug": "precise-mechanism",
+  "num": "48",
+  "name": "Color-Coded Mechanism",
+  "category": "Line Diagrams",
+  "engine": "three+canvas2d+svg",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 21.0,
+  "palette": [
+   "#25282d",
+   "#8c867d",
+   "#5e5a54",
+   "#7a756d"
+  ],
+  "fonts": [
+   "Inter",
+   "IBM Plex Mono"
+  ],
+  "motion": "one master clock drives all; smooth speed curve into slow-mo",
+  "sound": "metal tick foley from three micro-clicks",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro bm_george",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/precise-mechanism/demo/index.html",
+  "upstream_film": "Three Systems Keep the Time",
+  "upstream_line": ""
+ },
+ {
+  "slug": "instruction-manual",
+  "num": "49",
+  "name": "Instruction Manual Art",
+  "category": "Line Diagrams",
+  "engine": "canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 50.6,
+  "frame_sec": 6.1,
+  "palette": [
+   "#ffffff",
+   "#fbf9f4",
+   "#f1eee7",
+   "#e4e0d6"
+  ],
+  "fonts": [
+   "Inter"
+  ],
+  "motion": "parts fly dotted guides, settle, then a beat of stillness",
+  "sound": "pizzicato, marimba, glockenspiel; note per part",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,vsco,vcsl,freepats",
+   "voice:Kokoro bm_george",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/instruction-manual/demo/index.html",
+  "upstream_film": "Step Ten",
+  "upstream_line": ""
+ },
+ {
+  "slug": "pen-plotter",
+  "num": "50",
+  "name": "Pen Plotter",
+  "category": "Line Diagrams",
+  "engine": "three+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 49.9,
+  "frame_sec": 18.4,
+  "palette": [
+   "#efe7d6",
+   "#8a7a60",
+   "#0c0a08",
+   "#e8473a"
+  ],
+  "fonts": [
+   "Relief SingleLine"
+  ],
+  "motion": "pen eases every move; jump-cut time-lapse inside shots",
+  "sound": "stepper whine follows pen speed; pen scratch",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,vsco,vcsl",
+   "voice:none",
+   "3rd:data/maps"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-data-maps",
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/pen-plotter/demo/index.html",
+  "upstream_film": "8848.86",
+  "upstream_line": "At night under a desk lamp, a pen plotter draws Mount Qomolangma from real elevation data with four pens, and writes its height last."
+ },
+ {
+  "slug": "assembly-line-diagram",
+  "num": "51",
+  "name": "Assembly-Line Diagram",
+  "category": "Line Diagrams",
+  "engine": "canvas2d+svg",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 54.9,
+  "frame_sec": 8.24,
+  "palette": [
+   "#5a5e70",
+   "#4a4d5c",
+   "#f2ece0",
+   "#c99a5a"
+  ],
+  "fonts": [
+   "Archivo",
+   "Big Shoulders Display"
+  ],
+  "motion": "belt never stops; stations start on arrival, on beat",
+  "sound": "~120 BPM march; each station adds a layer",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro am_michael",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/assembly-line-diagram/demo/index.html",
+  "upstream_film": "The Disassembly Line",
+  "upstream_line": "A body cut open as a factory that runs backwards: a 12:30 sandwich is taken apart station by station, and six hours later it runs for the bus."
+ },
+ {
+  "slug": "rubber-hose",
+  "num": "52",
+  "name": "1930s Rubber Hose Cartoon",
+  "category": "Cartoons",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 50.0,
+  "frame_sec": 30.0,
+  "palette": [
+   "#c4c1b8",
+   "#4a4844",
+   "#3f3e3a",
+   "#f1eee6"
+  ],
+  "fonts": [
+   "Limelight",
+   "Shrikhand",
+   "IM Fell English SC"
+  ],
+  "motion": "rubber-limb characters on twos; beat-even tempo grid",
+  "sound": "1930s hot dance band, stride piano, wah trumpet",
+  "third_party": [
+   "fonts:OFL",
+   "music:vcsl,freepats,pluck",
+   "voice:Kokoro bm_lewis",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/rubber-hose/demo/index.html",
+  "upstream_film": "Coffee Cup Chase",
+  "upstream_line": ""
+ },
+ {
+  "slug": "cel-anime-80s",
+  "num": "53",
+  "name": "80s Cel Anime",
+  "category": "Cartoons",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 59.0,
+  "frame_sec": 13.2,
+  "palette": [
+   "#ffffff",
+   "#fff0c0",
+   "#35e7ff",
+   "#000000"
+  ],
+  "fonts": [
+   "Dela Gothic One",
+   "Kanit",
+   "Barlow"
+  ],
+  "motion": "characters on twos, acting beats on threes; light sweeps on ones",
+  "sound": "city pop: sax lead, FM e-piano",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro af_bella,am_michael",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "anime-reel;titan-anime",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/cel-anime-80s/demo/index.html",
+  "upstream_film": "City Lights, 1987",
+  "upstream_line": "A courier girl rides through a rain-soaked neon city to deliver a tape before the dawn launch."
+ },
+ {
+  "slug": "scifi-toon",
+  "num": "54",
+  "name": "Sci-Fi Sitcom Toon",
+  "category": "Cartoons",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 57.5,
+  "frame_sec": 11.5,
+  "palette": [
+   "#ffffff",
+   "#e8f0e0",
+   "#e8392b",
+   "#ff7fd0"
+  ],
+  "fonts": [
+   "Bungee",
+   "Titan One",
+   "Baloo 2",
+   "VT323"
+  ],
+  "motion": "characters on twos; portal swirls, props, wipes on ones",
+  "sound": "synth score, theremin-like lead, no samples",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro af_sky,am_eric,am_onyx",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/scifi-toon/demo/index.html",
+  "upstream_film": "Coffee Run",
+  "upstream_line": "A jaded genius opens a portal just to buy coffee and tumbles through ever-stranger universes."
+ },
+ {
+  "slug": "midcentury-toon",
+  "num": "55",
+  "name": "Mid-century Cartoon",
+  "category": "Cartoons",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 40.0,
+  "frame_sec": 3.2,
+  "palette": [
+   "#2b2420",
+   "#ffffff",
+   "#f4ead5",
+   "#e6d8bc"
+  ],
+  "fonts": [
+   "Jost",
+   "Oleo Script",
+   "Roboto Slab"
+  ],
+  "motion": "poses and cel jitter on twos; iris wipes on ones",
+  "sound": "West-Coast cool jazz: flute, vibraphone, brushes",
+  "third_party": [
+   "fonts:OFL",
+   "music:karoryfer,freepats",
+   "voice:Kokoro am_michael",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/midcentury-toon/demo/index.html",
+  "upstream_film": "Meet Pip",
+  "upstream_line": "A robot vacuum set up in three steps, told like a 1950s classroom film."
+ },
+ {
+  "slug": "comic-history",
+  "num": "56",
+  "name": "Comic History Cartoon",
+  "category": "Cartoons",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 51.0,
+  "frame_sec": 9.9,
+  "palette": [
+   "#fbf6ea",
+   "#5a4a3a",
+   "#7a8390",
+   "#5a80cc"
+  ],
+  "fonts": [
+   "IM Fell English",
+   "Old Standard TT",
+   "Lilita One"
+  ],
+  "motion": "map puppets on twos; spring-overshoot hops; smooth camera",
+  "sound": "one instrument family per side",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro bm_george",
+   "3rd:data/maps"
+  ],
+  "missing": [
+   "demo/*.json [licence:LicenseRef-PublicDomain AND ISC] x1",
+   "demo/tools/*.json [licence:CC-BY-NC-4.0] x1"
+  ],
+  "overlap_skill": "comic-reel(partial)",
+  "rights_flags": [
+   "3rd-data-maps"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/comic-history/demo/index.html",
+  "upstream_film": "One Piece of Paper",
+  "upstream_line": "Alsace-Lorraine changed hands four times between 1871 and 1945: each time someone tore off the paper and pasted a new piece, and the woman living on it never moved."
+ },
+ {
+  "slug": "manga-panels",
+  "num": "57",
+  "name": "Manga Panels",
+  "category": "Cartoons",
+  "engine": "canvas2d+ai-image",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 48.0,
+  "frame_sec": 40.2,
+  "palette": [
+   "#f03c1e",
+   "#f3f0e8",
+   "#121212",
+   "#d9d5cc"
+  ],
+  "fonts": [
+   "Dela Gothic One",
+   "Barlow Condensed"
+  ],
+  "motion": "panel wipe 0.1s; content slams 40-110px, settles 0.22s",
+  "sound": "anime-opening rock, or quiet cue under VO",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:none",
+   "3rd:AI images"
+  ],
+  "missing": [
+   "demo/tools/*.txt [licence:CC-BY-NC-4.0] x1"
+  ],
+  "overlap_skill": "comic-reel;podcast-comic;latent-comic",
+  "rights_flags": [
+   "3rd-AI-images"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/manga-panels/demo/index.html",
+  "upstream_film": "KOMA ONE: Thirty Frames a Second",
+  "upstream_line": "A street photographer chases a running light to the moment the pigeons rise; her pocket camera splits that second into thirty panels."
+ },
+ {
+  "slug": "pixel-rpg",
+  "num": "58",
+  "name": "16-bit Pixel RPG",
+  "category": "Games",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 54.5,
+  "frame_sec": 27.25,
+  "palette": [
+   "#e43b44",
+   "#2ce8f5",
+   "#3a4466",
+   "#a22633"
+  ],
+  "fonts": [
+   "(pixel font, own)"
+  ],
+  "motion": "sprites at 8-12fps; integer-pixel camera; game-native acting",
+  "sound": "chiptune pulses, triangle bass, noise drums",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro bm_george",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/pixel-rpg/demo/index.html",
+  "upstream_film": "The Last Save Point",
+  "upstream_line": "At the final boss door a hero saves the game, and the save screen replays the whole journey."
+ },
+ {
+  "slug": "hd-2d",
+  "num": "59",
+  "name": "2.5D Pixel Art",
+  "category": "Games",
+  "engine": "three+canvas2d",
+  "fps": 60,
+  "res": "1920x1080",
+  "dur": 76.5,
+  "frame_sec": 55.08,
+  "palette": [
+   "#ffffff",
+   "#fff0c8",
+   "#ffc070",
+   "#e2c989"
+  ],
+  "fonts": [
+   "Cinzel",
+   "Cormorant Garamond"
+  ],
+  "motion": "pixel sprites step 6-10fps; 3D world and light glide",
+  "sound": "harp, celesta, strings, horns, timpani",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro af_heart,bm_george",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/hd-2d/demo/index.html",
+  "upstream_film": "The Lampbearer",
+  "upstream_line": "The lighthouse goes dark; a girl carries the last flame through a night forest and up the storm cliffs."
+ },
+ {
+  "slug": "microgame",
+  "num": "60",
+  "name": "Microgame Frenzy",
+  "category": "Games",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 59.8,
+  "frame_sec": 23.92,
+  "palette": [
+   "#8a1f3a",
+   "#ffffff",
+   "#3d168f",
+   "#0c0420"
+  ],
+  "fonts": [
+   "Lilita One",
+   "Gochi Hand",
+   "Inter",
+   "VT323"
+  ],
+  "motion": "frame-rate ladder: 8fps early, on ones at climax",
+  "sound": "music-first tempo grid and cue table",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,vsco,vcsl,karoryfer,freepats,pluck",
+   "voice:Kokoro af_bella,am_fenrir",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/microgame/demo/index.html",
+  "upstream_film": "Five-Second Astronaut",
+  "upstream_line": "A clumsy cadet survives a five-second boot camp, faster and faster, until the boss: landing home."
+ },
+ {
+  "slug": "game-show",
+  "num": "61",
+  "name": "Rhythm Game Show",
+  "category": "Games",
+  "engine": "canvas2d+svg",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 148.8,
+  "frame_sec": 74.4,
+  "palette": [
+   "#5cf2ff",
+   "#2b2f77",
+   "#35b37e",
+   "#e8ecf4"
+  ],
+  "fonts": [
+   "Bagel Fat One",
+   "Fredoka",
+   "JetBrains Mono"
+  ],
+  "motion": "idle hop per beat, off-beat ripple; squash wobble on hits",
+  "sound": "synth kit built from picture events",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro af_bella,af_kore,af_nova,af_sky,am_adam,am_echo,am_michael,am_puck,bm_fable",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "ranking-format(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/game-show/demo/index.html",
+  "upstream_film": "Rhythm of AI, 1997 → 2026",
+  "upstream_line": "The history of AI as a rhythm game: models take the stage on the beat, and a report card closes the show."
+ },
+ {
+  "slug": "ascii-crt",
+  "num": "62",
+  "name": "CRT ASCII Terminal",
+  "category": "Film & Tape",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 59.8,
+  "frame_sec": 50.23,
+  "palette": [
+   "#ff0000",
+   "#00ff00",
+   "#000000"
+  ],
+  "fonts": [
+   "VT323"
+  ],
+  "motion": "glyphs locked to grid; typing and counters jump cell to cell",
+  "sound": "analog-synth score: saw, square, resonant filter",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro am_echo",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "led-matrix-text",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/ascii-crt/demo/index.html",
+  "upstream_film": "Tranquility.log",
+  "upstream_line": "A moon-base AI wakes after forty years to a signal from Earth, and replies by drawing “home” in characters."
+ },
+ {
+  "slug": "silent-film",
+  "num": "63",
+  "name": "1920s Silent Film",
+  "category": "Film & Tape",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 54.2,
+  "frame_sec": 39.02,
+  "palette": [
+   "#cfc7b6",
+   "#2a2520",
+   "#ece5d5",
+   "#d97757"
+  ],
+  "fonts": [
+   "Playfair Display",
+   "Old Standard TT"
+  ],
+  "motion": "motion sampled at 16-18fps; flicker, weave, scratches per frame",
+  "sound": "upright piano accompaniment; no VO",
+  "third_party": [
+   "fonts:OFL",
+   "music:freepats",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "cinema-scope",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/silent-film/demo/index.html",
+  "upstream_film": "The Runaway Loaf",
+  "upstream_line": "A baker's boy chases a runaway loaf downhill, then breaks it in half for a hungry girl."
+ },
+ {
+  "slug": "backrooms",
+  "num": "64",
+  "name": "Liminal Found Footage",
+  "category": "Film & Tape",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 59.7,
+  "frame_sec": 8.96,
+  "palette": [
+   "#3a362d",
+   "#f4f4ee",
+   "#5d5545",
+   "#ffffff"
+  ],
+  "fonts": [
+   "IBM Plex Mono",
+   "IBM Plex Sans"
+  ],
+  "motion": "one handheld found-footage take; cuts only at tape breaks",
+  "sound": "no score; diegetic hum and muffled music",
+  "third_party": [
+   "fonts:OFL",
+   "music:vcsl,freepats",
+   "voice:Kokoro af_bella,am_michael",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/backrooms/demo/index.html",
+  "upstream_film": "Night Shift Orientation",
+  "upstream_line": "A new night-shift hire films their first night in an endless yellow office, following the rules on the wall."
+ },
+ {
+  "slug": "scratch-film",
+  "num": "65",
+  "name": "Scratch Film",
+  "category": "Film & Tape",
+  "engine": "canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 39.2,
+  "palette": [
+   "#d9c9a2",
+   "#fff4dc",
+   "#ffffff",
+   "#3a2a1c"
+  ],
+  "fonts": [
+   "Jost",
+   "IBM Plex Mono"
+  ],
+  "motion": "everything on twos (15 drawings/s at 30fps); tremble reseeds",
+  "sound": "struck vibraphone, glockenspiel, pizzicato",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro bf_emma",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/scratch-film/demo/index.html",
+  "upstream_film": "The Night Climb",
+  "upstream_line": ""
+ },
+ {
+  "slug": "double-exposure",
+  "num": "66",
+  "name": "Double Exposure",
+  "category": "Film & Tape",
+  "engine": "webgl+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 50.5,
+  "frame_sec": 38.5,
+  "palette": [
+   "-"
+  ],
+  "fonts": [
+   "Newsreader"
+  ],
+  "motion": "smooth ones; silhouettes fill with second image on clicks",
+  "sound": "shutter clicks, piano and strings",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,vsco,vcsl",
+   "voice:Kokoro af_heart",
+   "3rd:photos/scans"
+  ],
+  "missing": [
+   "demo/fonts/*.txt [licence:OFL-1.1] x1"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-photos-scans",
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/double-exposure/demo/index.html",
+  "upstream_film": "Mountains and Seas",
+  "upstream_line": "From the mountains to the sea as night falls: a stag, a wolf, an eagle, a salmon and a whale, each carrying its own place inside its silhouette, until the whale's harbour lands on the real shore."
+ },
+ {
+  "slug": "dark-keynote",
+  "num": "67",
+  "name": "Dark Tech Keynote",
+  "category": "Screens & Interfaces",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 42.0,
+  "frame_sec": 8.4,
+  "palette": [
+   "#0a0b0f",
+   "#1a1e28",
+   "#8a90a0",
+   "#6e7890"
+  ],
+  "fonts": [
+   "Inter",
+   "Inter Tight",
+   "JetBrains Mono"
+  ],
+  "motion": "moves start a beat early, land on grid; no boil",
+  "sound": "marimba, vibraphone, pad, low pulse",
+  "third_party": [
+   "fonts:OFL",
+   "music:vcsl",
+   "voice:Kokoro af_kore",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "glass-stat-card(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/dark-keynote/demo/index.html",
+  "upstream_film": "Room to Think",
+  "upstream_line": "Launch film for Tidy, a fictional app: one buried cursor snaps hundreds of windows back into place."
+ },
+ {
+  "slug": "living-screencast",
+  "num": "68",
+  "name": "Mascot Screencast",
+  "category": "Screens & Interfaces",
+  "engine": "svg",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 59.4,
+  "frame_sec": 5.94,
+  "palette": [
+   "#f2c14e",
+   "#d97757",
+   "#fff8f0",
+   "#1f1e1c"
+  ],
+  "fonts": [
+   "Inter",
+   "Newsreader"
+  ],
+  "motion": "UI on ones; pixel mascot stepped to grid, squash jumps",
+  "sound": "hi-fi band plus chiptune layer",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,karoryfer,freepats",
+   "voice:Kokoro am_michael",
+   "3rd:Clawd+Claude UI (EXCLUDED)"
+  ],
+  "missing": [
+   "demo/*.html [clawd-ui] x1",
+   "demo/*.js [clawd-ui] x2",
+   "demo/fonts/*.txt [licence:OFL-1.1] x1"
+  ],
+  "overlap_skill": "iphone-style-by-daksh-ai(partial)",
+  "rights_flags": [
+   "3rd-Clawd",
+   "3rd-Claude-UI-(EXCLUDED)",
+   "voice-track-unlicensed",
+   "clawd-and-claude-ui",
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/living-screencast/demo/index.html",
+  "upstream_film": "Clawd Moves In",
+  "upstream_line": "Clawd hops out of the terminal into the Claude app and acts out plan mode and self-checks in one take."
+ },
+ {
+  "slug": "hologram-hud",
+  "num": "69",
+  "name": "Sci-fi Hologram HUD",
+  "category": "Screens & Interfaces",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 39.0,
+  "frame_sec": 25.5,
+  "palette": [
+   "#d97757"
+  ],
+  "fonts": [
+   "Rajdhani",
+   "Share Tech Mono"
+  ],
+  "motion": "glyph scramble every frame; target locks snap in ~0.2s",
+  "sound": "synth grid; locks on downbeats",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro af_heart",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/hologram-hud/demo/index.html",
+  "upstream_film": "Volt · Spec Scan",
+  "upstream_line": "An e-bike is scanned into a hologram; target boxes lock onto the battery, motor and brakes."
+ },
+ {
+  "slug": "desktop-flythrough",
+  "num": "70",
+  "name": "Tabletop App Flythrough",
+  "category": "Screens & Interfaces",
+  "engine": "three+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 60.0,
+  "frame_sec": 56.85,
+  "palette": [
+   "#f2c14e",
+   "#f3efe7",
+   "#fbfbfb",
+   "#aab2c3"
+  ],
+  "fonts": [
+   "Instrument Sans",
+   "IBM Plex Mono"
+  ],
+  "motion": "110-130 BPM; actions on 16th grid; squash-stretch hops",
+  "sound": "marimba, plucked bass, soft kick",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:edge-tts (EXCLUDED)",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "voice-track-unlicensed"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/desktop-flythrough/demo/index.html",
+  "upstream_film": "Before the Ding",
+  "upstream_line": "A cat photo hops across app cards on a sunlit desk, from one phone to a friend's."
+ },
+ {
+  "slug": "spreadsheet",
+  "num": "71",
+  "name": "Spreadsheet Film",
+  "category": "Screens & Interfaces",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 47.3,
+  "palette": [
+   "#ffffff",
+   "#3a3a34",
+   "#b9b8b2",
+   "#9a9a94"
+  ],
+  "fonts": [
+   "Inter"
+  ],
+  "motion": "cells snap and hop cell to cell; smooth zoom and scroll",
+  "sound": "key clicks, Enter clack, selection ticks",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,freepats",
+   "voice:Kokoro af_bella",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/spreadsheet/demo/index.html",
+  "upstream_film": "The Hidden Column",
+  "upstream_line": "The total says treatment B; unhide the stone-size columns and A wins every group. Simpson's paradox told in one sheet, 1 cell = 1 patient."
+ },
+ {
+  "slug": "one-bit-dither",
+  "num": "72",
+  "name": "1-bit Dither",
+  "category": "Screens & Interfaces",
+  "engine": "three+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 50.0,
+  "frame_sec": 25.5,
+  "palette": [
+   "#c8c8c8",
+   "#0b0b0b",
+   "#3a3a3a",
+   "#6e6e6e"
+  ],
+  "fonts": [
+   "Anton",
+   "Newsreader",
+   "Architects Daughter"
+  ],
+  "motion": "motion reads as dither change; spline camera, eased",
+  "sound": "relays, clocks, stylus, scanning tones",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/fonts/*.txt [licence:OFL-1.1] x1"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/one-bit-dither/demo/index.html",
+  "upstream_film": "The Moon's Fax",
+  "upstream_line": "February 1966: the first close-up of the Moon arrives at an English radio telescope as a newspaper fax, printed one line at a time in two inks, a day early and stretched too tall."
+ },
+ {
+  "slug": "circuit-board",
+  "num": "73",
+  "name": "Circuit Board",
+  "category": "Light & Lines",
+  "engine": "canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 60.0,
+  "frame_sec": 58.0,
+  "palette": [
+   "#f2eee1",
+   "#4aa977",
+   "#7a5a2a",
+   "#0b1a12"
+  ],
+  "fonts": [
+   "Noto Sans SC"
+  ],
+  "motion": "traces route on; measured motion blur, 180-degree shutter",
+  "sound": "synth tones, FM bells, relay clicks",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:edge-tts (EXCLUDED)",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "voice-track-unlicensed"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/circuit-board/demo/index.html",
+  "upstream_film": "Seven Milliseconds",
+  "upstream_line": "Rivers become copper traces as current runs 2,080 km from a dam to a phone charger."
+ },
+ {
+  "slug": "firefly-pointillism",
+  "num": "74",
+  "name": "Firefly Pointillism",
+  "category": "Light & Lines",
+  "engine": "canvas2d",
+  "fps": 60,
+  "res": "1920x1080",
+  "dur": 50.6,
+  "frame_sec": 49.8,
+  "palette": [
+   "#050708"
+  ],
+  "fonts": [
+   "-"
+  ],
+  "motion": "curved particle paths; points breathe and gather into figures",
+  "sound": "sampled harp glissandi, soft strings",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro af_bella",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "particle-text",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/firefly-pointillism/demo/film.py",
+  "upstream_film": "Shine Back",
+  "upstream_line": "A firefly's blink is a question: a girl gets her answer as a deer, loses every light in a storm, and asks the whole dark with the last one."
+ },
+ {
+  "slug": "flow-field",
+  "num": "75",
+  "name": "Flow-field Wind Lines",
+  "category": "Light & Lines",
+  "engine": "webgl+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 24.9,
+  "palette": [
+   "#3a332c",
+   "#3d4a52",
+   "#26221f",
+   "#b8432a"
+  ],
+  "fonts": [
+   "Newsreader",
+   "IBM Plex Mono"
+  ],
+  "motion": "continuous streamlines; nothing pops; strokes at constant speed",
+  "sound": "three-band filtered noise as lead",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,vsco,vcsl",
+   "voice:Kokoro bm_george",
+   "3rd:data/maps"
+  ],
+  "missing": [
+   "demo/*.js [licence:MIT AND LicenseRef-IBTrACS] x1",
+   "demo/data/*.csv [licence:LicenseRef-IBTrACS] x1"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-data-maps",
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/flow-field/demo/index.html",
+  "upstream_film": "Typhoon Yagi over Qiongzhou",
+  "upstream_line": "Thousands of ink wind lines, computed from the best track, draw Super Typhoon Yagi: the eye opening over the South China Sea, the landfall on Hainan, the spiral coming apart in Vietnam, and a whole week folded into one last line."
+ },
+ {
+  "slug": "oscilloscope-math",
+  "num": "76",
+  "name": "Oscilloscope Math",
+  "category": "Light & Lines",
+  "engine": "manim",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 51.1,
+  "frame_sec": 28.6,
+  "palette": [
+   "#ff0000",
+   "#00ff00",
+   "#0000ff",
+   "#000000"
+  ],
+  "fonts": [
+   "JetBrains Mono",
+   "Noto Serif SC"
+  ],
+  "motion": "uniform real rotations; elements grow from attach point",
+  "sound": "audible tone computed from the trace",
+  "third_party": [
+   "fonts:OFL",
+   "music:vcsl,pluck",
+   "voice:Kokoro am_michael",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/oscilloscope-math/demo/film.py",
+  "upstream_film": "The Gibbs Phenomenon",
+  "upstream_line": ""
+ },
+ {
+  "slug": "neon-tubes",
+  "num": "77",
+  "name": "Neon Tubes",
+  "category": "Light & Lines",
+  "engine": "webgl+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 48.0,
+  "frame_sec": 16.75,
+  "palette": [
+   "#2c4a3c",
+   "#2a2a2e",
+   "#3a3836",
+   "#141414"
+  ],
+  "fonts": [
+   "Barlow Condensed"
+  ],
+  "motion": "strike flicker 50/70ms, ramp 0.1s; switches on music grid",
+  "sound": "transformer hum 100/120Hz, flash clicks",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [
+   "demo/*.json [licence:OFL-1.1] x1"
+  ],
+  "overlap_skill": "neon-lyrics;neon-outline;glass-to-neon-lyrics",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/neon-tubes/demo/index.html",
+  "upstream_film": "Midnight Snack",
+  "upstream_line": "A neon cat goes out for the goldfish on the sign at the end of the street, cracks its bowl, and runs the fading fish home through the rain to the goblet on its own sign."
+ },
+ {
+  "slug": "brick-toy",
+  "num": "78",
+  "name": "Brick Toy",
+  "category": "3D & Miniature",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 54.0,
+  "frame_sec": 38.88,
+  "palette": [
+   "#f2cd37",
+   "#0f2036",
+   "#fff6ee",
+   "#ff4b3e"
+  ],
+  "fonts": [
+   "Fredoka"
+  ],
+  "motion": "bricks and figures on twos; camera, focus, fire on ones",
+  "sound": "glockenspiel, toy piano, ukulele, claps",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro am_adam,bm_george",
+   "3rd:3D models/textures"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]",
+   "core/assets/polyhaven/** [polyhaven]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-3D-models-textures"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/brick-toy/demo/index.html",
+  "upstream_film": "Rocket from Spare Parts",
+  "upstream_line": "A brick astronaut builds a rocket from spare parts and flies to a brick moon."
+ },
+ {
+  "slug": "paper-popup",
+  "num": "79",
+  "name": "Paper Pop-up Book",
+  "category": "3D & Miniature",
+  "engine": "three+canvas2d",
+  "fps": 60,
+  "res": "1920x1080",
+  "dur": 133.0,
+  "frame_sec": 16.0,
+  "palette": [
+   "#fffaf0",
+   "#ffffff",
+   "#ffd23f",
+   "#e8a33a"
+  ],
+  "fonts": [
+   "Fredoka",
+   "IM Fell English",
+   "Lilita One"
+  ],
+  "motion": "stiff paper with back() overshoot pop-ups; macro camera",
+  "sound": "page swish, card thump, pop-up snap",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro af_bella",
+   "3rd:3D models/textures"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]",
+   "core/assets/polyhaven/** [polyhaven]"
+  ],
+  "overlap_skill": "paper-cutout(partial)",
+  "rights_flags": [
+   "3rd-3D-models-textures"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/paper-popup/demo/index.html",
+  "upstream_film": "Pip's Paper Adventure",
+  "upstream_line": "A pop-up book opens on a desk; a sprite named Pip adventures through paper worlds and jumps out into ours."
+ },
+ {
+  "slug": "tilt-shift",
+  "num": "80",
+  "name": "Tilt-Shift Miniature",
+  "category": "3D & Miniature",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 38.0,
+  "frame_sec": 22.8,
+  "palette": [
+   "#ffffff",
+   "#f4f4f0",
+   "#f2b705",
+   "#f4f1ea"
+  ],
+  "fonts": [
+   "Overpass",
+   "Overpass Mono"
+  ],
+  "motion": "time-lapse stutter: world updates at low rate, camera smooth",
+  "sound": "marimba, glockenspiel, woodblocks, pulse",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro am_adam",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/tilt-shift/demo/index.html",
+  "upstream_film": "Toy Town Rush Hour",
+  "upstream_line": "Morning rush hour in a town that looks like a model: traffic, trains and tiny people."
+ },
+ {
+  "slug": "lowpoly-island",
+  "num": "81",
+  "name": "Low-poly Isometric Island",
+  "category": "3D & Miniature",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 53.0,
+  "frame_sec": 21.2,
+  "palette": [
+   "#ffffff",
+   "#ffc676",
+   "#d9544a",
+   "#f5c2b0"
+  ],
+  "fonts": [
+   "Josefin Sans",
+   "Quicksand"
+  ],
+  "motion": "objects rise with cubic ease and damped-sine overshoot",
+  "sound": "event-driven note per growth",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro af_sky",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/lowpoly-island/demo/index.html",
+  "upstream_film": "The Island That Grew",
+  "upstream_line": "An island and its village grow tile by tile from an empty sea, each tile a note, into a starry night."
+ },
+ {
+  "slug": "glass-product",
+  "num": "82",
+  "name": "Glass Product Render",
+  "category": "3D & Miniature",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 32.0,
+  "frame_sec": 19.2,
+  "palette": [
+   "#ffffff",
+   "#000000",
+   "#62dcff",
+   "#16181b"
+  ],
+  "fonts": [
+   "Inter Tight"
+  ],
+  "motion": "eased orbits; parts float out and snap back; caustics",
+  "sound": "minimal electronic, glass tones, granular",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro am_michael",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "price-tag-zoom(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/glass-product/demo/index.html",
+  "upstream_film": "Aura — Hear the Light",
+  "upstream_line": "Unboxing and close-ups of Aura, fictional glass earbuds, in strip-light sweeps and caustics."
+ },
+ {
+  "slug": "memphis-diorama",
+  "num": "83",
+  "name": "Memphis Diorama",
+  "category": "3D & Miniature",
+  "engine": "three+canvas2d",
+  "fps": 60,
+  "res": "1920x1080",
+  "dur": 45.0,
+  "frame_sec": 25.0,
+  "palette": [
+   "#ffffff",
+   "#ffd234",
+   "#ff5a5f",
+   "#e3eafa"
+  ],
+  "fonts": [
+   "Inter Tight",
+   "IBM Plex Mono"
+  ],
+  "motion": "smooth 60fps motion; only grain boils at 12fps",
+  "sound": "piano, Rhodes, marimba, music box",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [
+   "contributed-EianLu"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/memphis-diorama/demo/index.html",
+  "upstream_film": "Four Seasons in Pomelo Town",
+  "upstream_line": "One river bend, four seasons, one take; each turns when the big tree squats and springs back."
+ },
+ {
+  "slug": "isometric-picture-book",
+  "num": "84",
+  "name": "Isometric People Scene",
+  "category": "3D & Miniature",
+  "engine": "canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 59.8,
+  "frame_sec": 37.5,
+  "palette": [
+   "#f2e6d0",
+   "#5e6660",
+   "#e9c46a",
+   "#fff7e6"
+  ],
+  "fonts": [
+   "Newsreader"
+  ],
+  "motion": "isometric crowds; walk cycles judged frame by frame",
+  "sound": "upright piano; vibraphone note per character",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,vsco,vcsl",
+   "voice:edge-tts (EXCLUDED)",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "voice-track-unlicensed",
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/isometric-picture-book/demo/index.html",
+  "upstream_film": "Seventy-Two Seats",
+  "upstream_line": "Travellers board an isometric plane, and the order shows why one way is nearly twice as fast."
+ },
+ {
+  "slug": "crayon-world",
+  "num": "85",
+  "name": "Crayon World 3D",
+  "category": "3D & Miniature",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 64.5,
+  "frame_sec": 32.5,
+  "palette": [
+   "#2b2f5e",
+   "#2c2f6b",
+   "#8cc3e8",
+   "#ffffff"
+  ],
+  "fonts": [
+   "Patrick Hand",
+   "Long Cang"
+  ],
+  "motion": "3D crayon drawings at 12/s; no boil on still things",
+  "sound": "music box, nylon guitar, clarinet",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats,pluck",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "crayon-carousel;kids-story",
+  "rights_flags": [
+   "contributed-2nd1st"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/crayon-world/demo/index.html",
+  "upstream_film": "The Butterfly",
+  "upstream_line": "A first-person flight over a crayon village to one flower in an old man's garden; then his eyes, and what he says."
+ },
+ {
+  "slug": "satellite-briefing",
+  "num": "86",
+  "name": "Satellite Briefing",
+  "category": "Instruments & Evidence",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 37.8,
+  "frame_sec": 37.4,
+  "palette": [
+   "#3a2e26",
+   "#ffffff",
+   "#f2f5f6",
+   "#ffbe55"
+  ],
+  "fonts": [
+   "Barlow Condensed",
+   "IBM Plex Mono"
+  ],
+  "motion": "camera never stops: log-space zoom, 2-5% creep holds",
+  "sound": "FM pings, dividing ticks, noise scans",
+  "third_party": [
+   "fonts:OFL",
+   "music:freepats,pluck",
+   "voice:Kokoro bf_emma",
+   "3rd:data/maps"
+  ],
+  "missing": [
+   "demo/assets/*.json [licence:MIT AND LicenseRef-PublicDomain] x1"
+  ],
+  "overlap_skill": "watercolor-map(partial)",
+  "rights_flags": [
+   "3rd-data-maps"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/satellite-briefing/demo/index.html",
+  "upstream_film": "The Map Still Says Sea",
+  "upstream_line": "A satellite follows the map to the Aral Sea and finds a desert; only the part someone dammed came back."
+ },
+ {
+  "slug": "briefing-board",
+  "num": "87",
+  "name": "Engineering Briefing Board",
+  "category": "Instruments & Evidence",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 40.0,
+  "frame_sec": 39.9,
+  "palette": [
+   "#8f8b83",
+   "#4a4f57",
+   "#f3f1eb",
+   "#b9bcbf"
+  ],
+  "fonts": [
+   "Archivo",
+   "IBM Plex Mono"
+  ],
+  "motion": "overlapping eased camera moves; velocity never jumps",
+  "sound": "room AC bed, traffic, voice",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro af_heart",
+   "3rd:photos/scans"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-photos-scans"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/briefing-board/demo/index.html",
+  "upstream_film": "The Ship Decides",
+  "upstream_line": "Four bridge types are tested on one briefing wall, and the ship that must pass under picks the winner."
+ },
+ {
+  "slug": "lidar-survey",
+  "num": "88",
+  "name": "LiDAR Survey",
+  "category": "Instruments & Evidence",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 40.0,
+  "frame_sec": 10.9,
+  "palette": [
+   "#05080a",
+   "#0a1013",
+   "#1f3f35",
+   "#5c9a7a"
+  ],
+  "fonts": [
+   "Barlow Condensed",
+   "IBM Plex Mono"
+  ],
+  "motion": "spline camera never stops; scan front sweeps points in",
+  "sound": "FM pings, point crackle, noise sweeps",
+  "third_party": [
+   "fonts:OFL",
+   "music:synth-only",
+   "voice:Kokoro bm_george",
+   "3rd:data/maps"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-data-maps"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/lidar-survey/demo/index.html",
+  "upstream_film": "The Fields Under the Forest",
+  "upstream_line": "A laser survey strips the canopy off a Connecticut forest and finds 3.4 km of old farm walls."
+ },
+ {
+  "slug": "microscope",
+  "num": "89",
+  "name": "Under the Microscope",
+  "category": "Instruments & Evidence",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 39.5,
+  "frame_sec": 6.5,
+  "palette": [
+   "#0b0d0f",
+   "#2a3036",
+   "#15191c"
+  ],
+  "fonts": [
+   "Barlow Condensed",
+   "IBM Plex Mono"
+  ],
+  "motion": "log-spiral zoom between keys; objective changes",
+  "sound": "turret click, focus servo, pen on glass",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro af_heart",
+   "3rd:photos/scans"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-photos-scans"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/microscope/demo/index.html",
+  "upstream_film": "Measured Blue",
+  "upstream_line": "One continuous move from a liver slide to a single nucleus; two circles, counted pixel by pixel, differ 2.4 times in blue."
+ },
+ {
+  "slug": "archive-lighttable",
+  "num": "90",
+  "name": "Archive Light Table",
+  "category": "Instruments & Evidence",
+  "engine": "webgl+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 40.0,
+  "frame_sec": 22.3,
+  "palette": [
+   "#0d0e10",
+   "#ff5a1f",
+   "#15171a",
+   "#16171a"
+  ],
+  "fonts": [
+   "IBM Plex Mono",
+   "IBM Plex Sans"
+  ],
+  "motion": "monotone camera glides across table; no overshoot",
+  "sound": "ballast hum 100Hz, starter clicks, room tone",
+  "third_party": [
+   "fonts:OFL",
+   "music:salamander,vsco,vcsl,freepats",
+   "voice:Kokoro bm_george",
+   "3rd:photos/scans"
+  ],
+  "missing": [
+   "demo/sources/*.xml [licence:LicenseRef-PublicDomain] x5"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-photos-scans",
+   "sample-library-credit-cc-by-3.0"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/archive-lighttable/demo/index.html",
+  "upstream_film": "Two Seconds Short",
+  "upstream_line": "The telegram said 57 seconds; under a loupe, the Wrights' glass negatives and the archive say 59."
+ },
+ {
+  "slug": "security-xray",
+  "num": "91",
+  "name": "Security X-ray",
+  "category": "Instruments & Evidence",
+  "engine": "three+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 51.9,
+  "frame_sec": 16.6,
+  "palette": [
+   "#0c0d10",
+   "#ff8a1a",
+   "#6bdc2e",
+   "#2f7dff"
+  ],
+  "fonts": [
+   "IBM Plex Mono"
+  ],
+  "motion": "belt with inertial stops; fast operator snaps",
+  "sound": "console tones: chirp, two-tone alarm",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro af_heart",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/security-xray/demo/index.html",
+  "upstream_film": "Night Shift at Lane 3",
+  "upstream_line": "One night at an airport screening console: a power bank, a bottle of water, and six live crabs that move in the CT."
+ },
+ {
+  "slug": "dark-documentary",
+  "num": "92",
+  "name": "Radar Sweep Documentary",
+  "category": "Instruments & Evidence",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 16.0,
+  "palette": [
+   "#5e5e5e",
+   "#858585",
+   "#a9a9a9",
+   "#cfcfcf"
+  ],
+  "fonts": [
+   "JetBrains Mono",
+   "IBM Plex"
+  ],
+  "motion": "scan surges on each beat plus steady drift",
+  "sound": "wind, rain, room tone, air surges",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro bm_lewis",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "dark-red-timeline-motion-graphics(partial)",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/dark-documentary/demo/index.html",
+  "upstream_film": "Catching the Moon",
+  "upstream_line": "A storm at Parkes, 21 July 1969: a 64-metre dish tipped to its limit holds on and catches the moonwalk for the world."
+ },
+ {
+  "slug": "thermal-camera",
+  "num": "93",
+  "name": "Thermal Camera",
+  "category": "Instruments & Evidence",
+  "engine": "three+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 49.0,
+  "frame_sec": 1.3,
+  "palette": [
+   "#c9ffd6",
+   "#05070d",
+   "#0e1220",
+   "#2b2228"
+  ],
+  "fonts": [
+   "Inter",
+   "IBM Plex Mono"
+  ],
+  "motion": "fresh sensor noise per frame; readouts 6Hz; crosshair snaps",
+  "sound": "fan hum, scan sweep, lock beep",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/thermal-camera/demo/index.html",
+  "upstream_film": "A Building on a Winter Night",
+  "upstream_line": "A thermal camera circles an old apartment block on a snowy night: a leaking window, pipes inside the walls, a cat asleep on a warm bonnet, and the same block a year after its retrofit."
+ },
+ {
+  "slug": "dataviz",
+  "num": "94",
+  "name": "Data Storytelling",
+  "category": "Data & Maps",
+  "engine": "canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 50.0,
+  "frame_sec": 42.0,
+  "palette": [
+   "#d97757",
+   "#f6f3ec",
+   "#bdb4a5",
+   "#e4ddcf"
+  ],
+  "fonts": [
+   "Newsreader",
+   "IBM Plex Mono",
+   "Caveat"
+  ],
+  "motion": "data marks mapped to a musical grid; divide beat to accelerate",
+  "sound": "place ambience, graphite and paper foley",
+  "third_party": [
+   "fonts:OFL",
+   "music:pluck",
+   "voice:Kokoro af_alloy",
+   "3rd:data/maps"
+  ],
+  "missing": [
+   "demo/data/*.csv [licence:LicenseRef-PublicDomain] x1",
+   "demo/data/*.json [licence:LicenseRef-PublicDomain] x1",
+   "demo/fonts/*.txt [licence:OFL-1.1] x3",
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "particle-chart(partial)",
+  "rights_flags": [
+   "3rd-data-maps"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/dataviz/demo/index.html",
+  "upstream_film": "A Hundred Summers",
+  "upstream_line": "A hundred years of summer temperatures, where the chart itself tells the story."
+ },
+ {
+  "slug": "white-model",
+  "num": "95",
+  "name": "Projection-Mapped Model",
+  "category": "Data & Maps",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 40.0,
+  "frame_sec": 30.4,
+  "palette": [
+   "#ffffff",
+   "#ffa13d",
+   "#eef1f4",
+   "#f4f5f6"
+  ],
+  "fonts": [
+   "Inter Tight",
+   "IBM Plex Mono"
+  ],
+  "motion": "slow continuous camera; projected light layers reveal model",
+  "sound": "projector fan hum, relays, room tone",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,freepats",
+   "voice:Kokoro bm_george",
+   "3rd:data/maps"
+  ],
+  "missing": [
+   "demo/data/*.json [licence:CC-BY-4.0] x1",
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [
+   "3rd-data-maps"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/white-model/demo/index.html",
+  "upstream_film": "How a Flattened City Grew Back",
+  "upstream_line": "A projector paints Rotterdam's white model layer by layer, from the 1940 gap to today's towers."
+ },
+ {
+  "slug": "data-physical",
+  "num": "96",
+  "name": "Data Physicalization",
+  "category": "Data & Maps",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 39.4,
+  "frame_sec": 37.8,
+  "palette": [
+   "#c4beb4",
+   "#fff1dc",
+   "#b9d2ff",
+   "#c6dbff"
+  ],
+  "fonts": [
+   "Inter",
+   "JetBrains Mono"
+  ],
+  "motion": "stacks cascade bottom-up 0.5-1.0s; camera creeps 2-5%",
+  "sound": "material foley: metal ticks, acrylic toks",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro af_heart",
+   "3rd:data/maps+3D models/textures"
+  ],
+  "missing": [
+   "demo/data/*.csv [licence:CC-BY-4.0] x2",
+   "demo/data/*.json [licence:CC-BY-4.0] x2",
+   "core/fonts/*.woff2 [fonts]",
+   "core/assets/polyhaven/** [polyhaven]"
+  ],
+  "overlap_skill": "particle-chart(partial)",
+  "rights_flags": [
+   "3rd-data-maps",
+   "3rd-3D-models-textures"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/data-physical/demo/index.html",
+  "upstream_film": "Two Spirals",
+  "upstream_line": "Twelve years of wind and solar stacked as real plates, spiralling round a walnut dial until solar overtakes."
+ },
+ {
+  "slug": "transit-map",
+  "num": "97",
+  "name": "Transit Map",
+  "category": "Data & Maps",
+  "engine": "webgl+canvas2d",
+  "fps": 30,
+  "res": "1920x1080",
+  "dur": 47.0,
+  "frame_sec": 36.2,
+  "palette": [
+   "#e3002b",
+   "#3d3a34",
+   "#1b1c1e",
+   "#efe8d8"
+  ],
+  "fonts": [
+   "Inter"
+  ],
+  "motion": "pen tips on monotone keys; stops pop; never stop mid-segment",
+  "sound": "glockenspiel stop plucks, interchange pops",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:none",
+   "3rd:none"
+  ],
+  "missing": [],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/transit-map/demo/index.html",
+  "upstream_film": "6 Kilometres",
+  "upstream_line": "A printed metro map grows from one 6 km line in 1993 to 21 lines and 906 km."
+ },
+ {
+  "slug": "map-explainer",
+  "num": "98",
+  "name": "3D Map Explainer",
+  "category": "Data & Maps",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 13.8,
+  "palette": [
+   "#ffd08a",
+   "#9fe3ea",
+   "#05080c",
+   "#2b2119"
+  ],
+  "fonts": [
+   "Barlow Condensed"
+  ],
+  "motion": "3D relief; log-space camera, drifting holds; glowing layer arrives",
+  "sound": "plucked low strings, spiccato cello, harp",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl",
+   "voice:Kokoro bm_george",
+   "3rd:data/maps"
+  ],
+  "missing": [
+   "demo/*.html [odbl-data] x1"
+  ],
+  "overlap_skill": "3d-explainer(partial);watercolor-map(partial)",
+  "rights_flags": [
+   "3rd-data-maps",
+   "odbl-data"
+  ],
+  "entry": "third_party/lemo-opuscar/styles/map-explainer/demo/index.html",
+  "upstream_film": "Strait of Hormuz",
+  "upstream_line": "From the globe down into the strait a fifth of the world's oil squeezes through: two lanes, a cut through the sea floor, and pipelines that can carry only a fraction of it around."
+ },
+ {
+  "slug": "pip-simulation",
+  "num": "99",
+  "name": "Blob Simulation",
+  "category": "Data & Maps",
+  "engine": "three+canvas2d",
+  "fps": 24,
+  "res": "1920x1080",
+  "dur": 52.0,
+  "frame_sec": 44.7,
+  "palette": [
+   "#e3ddd1",
+   "#4a6fe3",
+   "#8b67d6",
+   "#e0607e"
+  ],
+  "fonts": [
+   "Fredoka",
+   "Inter"
+  ],
+  "motion": "agents hop by distance over stride; hop fades on stop",
+  "sound": "marimba, kalimba, hang, glockenspiel",
+  "third_party": [
+   "fonts:OFL",
+   "music:vsco,vcsl,freepats",
+   "voice:Kokoro bm_george",
+   "3rd:none"
+  ],
+  "missing": [
+   "core/fonts/*.woff2 [fonts]"
+  ],
+  "overlap_skill": "",
+  "rights_flags": [],
+  "entry": "third_party/lemo-opuscar/styles/pip-simulation/demo/index.html",
+  "upstream_film": "Is Faster Better?",
+  "upstream_line": "160 flocked Pips race for beans: the fast ones eat first and run dry first, and after 20 generations the board turns blue."
+ }
+]

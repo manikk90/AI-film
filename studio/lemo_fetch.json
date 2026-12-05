@@ -1,0 +1,541 @@
+{
+ "sha": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+ "styles": {
+  "caption-news": [
+   "styles/caption-news/demo/assets/states.json"
+  ],
+  "news-package": [
+   "styles/news-package/demo/assets/europe.json"
+  ],
+  "crayon-book": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2",
+   "styles/crayon-book/demo/fonts/caveatbrush_OFL.txt",
+   "styles/crayon-book/demo/fonts/gaegu_OFL.txt",
+   "styles/crayon-book/demo/fonts/gochihand_OFL.txt",
+   "styles/crayon-book/demo/fonts/patrickhand_OFL.txt",
+   "styles/crayon-book/demo/fonts/shortstack_OFL.txt",
+   "styles/crayon-book/demo/fonts/sniglet_OFL.txt"
+  ],
+  "watercolor": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2",
+   "styles/watercolor/demo/aus.js",
+   "styles/watercolor/demo/vendor/LICENSE-topojson-client",
+   "styles/watercolor/demo/vendor/LICENSE-world-atlas",
+   "styles/watercolor/demo/vendor/topojson-client.min.cjs"
+  ],
+  "impasto": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "colored-pencil": [
+   "styles/colored-pencil/demo/glyphs.json"
+  ],
+  "whiteboard": [
+   "styles/whiteboard/demo/fonts/EMSTech.json"
+  ],
+  "sketchnote": [
+   "styles/sketchnote/demo/glyphs.json"
+  ],
+  "ipad-sketch": [
+   "styles/ipad-sketch/demo/glyphs.json"
+  ],
+  "marker-paper": [
+   "styles/marker-paper/demo/fonts/Kalam-OFL.txt",
+   "styles/marker-paper/demo/fonts/LXGWMarkerGothic-OFL.txt",
+   "styles/marker-paper/demo/glyphs.json"
+  ],
+  "ink-wash": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "shadow-puppet": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "ukiyoe": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "papercut-red": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "stained-glass": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "risograph": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2",
+   "styles/risograph/demo/fonts/Bricolage-OFL.txt",
+   "styles/risograph/demo/fonts/Jost-OFL.txt"
+  ],
+  "halftone-dossier": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "woodcut": [
+   "core/assets/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+   "core/assets/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.gltf",
+   "core/assets/polyhaven/tea_set_01/tea_set_01.bin",
+   "core/assets/polyhaven/tea_set_01/tea_set_01.gltf",
+   "core/assets/polyhaven/walnut_diff.jpg",
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "engraving": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "silkscreen-poster": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "pop-art": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2",
+   "styles/pop-art/demo/fonts/anton_OFL.txt",
+   "styles/pop-art/demo/fonts/archivoblack_OFL.txt",
+   "styles/pop-art/demo/fonts/notosanssc_OFL.txt"
+  ],
+  "swiss-motion": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "spy-titles": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2",
+   "styles/spy-titles/demo/fonts/LeagueGothic-OFL.txt",
+   "styles/spy-titles/demo/fonts/LeagueSpartan-OFL.txt"
+  ],
+  "art-deco": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "flat-space-explainer": [
+   "styles/flat-space-explainer/demo/fonts/Jost-OFL.txt",
+   "styles/flat-space-explainer/demo/fonts/NotoSansSC-OFL.txt"
+  ],
+  "blueprint": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "iso-infographic": [
+   "styles/iso-infographic/demo/fonts/Jost-OFL.txt"
+  ],
+  "teardown": [
+   "core/assets/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+   "core/assets/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.gltf",
+   "core/assets/polyhaven/tea_set_01/tea_set_01.bin",
+   "core/assets/polyhaven/tea_set_01/tea_set_01.gltf",
+   "styles/teardown/demo/data/pcb.json"
+  ],
+  "rubber-hose": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "cel-anime-80s": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "scifi-toon": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "midcentury-toon": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "comic-history": [
+   "styles/comic-history/demo/europe.json",
+   "styles/comic-history/demo/tools/sheets.json"
+  ],
+  "manga-panels": [
+   "styles/manga-panels/demo/tools/style_suffix.txt"
+  ],
+  "hd-2d": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "microgame": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "game-show": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "ascii-crt": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "silent-film": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "backrooms": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "double-exposure": [
+   "styles/double-exposure/demo/fonts/newsreader_OFL.txt"
+  ],
+  "dark-keynote": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "living-screencast": [
+   "styles/living-screencast/demo/fonts/newsreader_OFL.txt"
+  ],
+  "hologram-hud": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "one-bit-dither": [
+   "styles/one-bit-dither/demo/fonts/newsreader_OFL.txt"
+  ],
+  "flow-field": [
+   "styles/flow-field/demo/data/yagi_cma_track.csv",
+   "styles/flow-field/demo/track.js"
+  ],
+  "neon-tubes": [
+   "styles/neon-tubes/demo/glyphs.json"
+  ],
+  "brick-toy": [
+   "core/assets/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+   "core/assets/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.gltf",
+   "core/assets/polyhaven/tea_set_01/tea_set_01.bin",
+   "core/assets/polyhaven/tea_set_01/tea_set_01.gltf",
+   "core/assets/polyhaven/walnut_diff.jpg",
+   "core/assets/polyhaven/walnut_nor.jpg",
+   "core/assets/polyhaven/walnut_rough.jpg",
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "paper-popup": [
+   "core/assets/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+   "core/assets/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.gltf",
+   "core/assets/polyhaven/tea_set_01/tea_set_01.bin",
+   "core/assets/polyhaven/tea_set_01/tea_set_01.gltf",
+   "core/assets/polyhaven/walnut_diff.jpg",
+   "core/assets/polyhaven/walnut_nor.jpg",
+   "core/assets/polyhaven/walnut_rough.jpg",
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "tilt-shift": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "lowpoly-island": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "glass-product": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "memphis-diorama": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "crayon-world": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ],
+  "satellite-briefing": [
+   "styles/satellite-briefing/demo/assets/vectors.json"
+  ],
+  "archive-lighttable": [
+   "styles/archive-lighttable/demo/sources/sru_cph.3b12982.xml",
+   "styles/archive-lighttable/demo/sources/sru_cph.3b18080.xml",
+   "styles/archive-lighttable/demo/sources/sru_ppprs.00610.xml",
+   "styles/archive-lighttable/demo/sources/sru_ppprs.00626.xml",
+   "styles/archive-lighttable/demo/sources/sru_ppprs.00629.xml"
+  ],
+  "dataviz": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2",
+   "styles/dataviz/demo/data/GLB.Ts+dSST.csv",
+   "styles/dataviz/demo/data/jja.json",
+   "styles/dataviz/demo/fonts/caveat_OFL.txt",
+   "styles/dataviz/demo/fonts/ibmplexmono_OFL.txt",
+   "styles/dataviz/demo/fonts/newsreader_OFL.txt"
+  ],
+  "white-model": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2",
+   "styles/white-model/demo/data/model.json"
+  ],
+  "data-physical": [
+   "core/assets/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+   "core/assets/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.gltf",
+   "core/assets/polyhaven/tea_set_01/tea_set_01.bin",
+   "core/assets/polyhaven/tea_set_01/tea_set_01.gltf",
+   "core/assets/polyhaven/walnut_diff.jpg",
+   "core/assets/polyhaven/walnut_nor.jpg",
+   "core/assets/polyhaven/walnut_rough.jpg",
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2",
+   "styles/data-physical/demo/data/owid_solar_capacity.metadata.json",
+   "styles/data-physical/demo/data/owid_wind_capacity.metadata.json",
+   "styles/data-physical/demo/data/world_solar_capacity_irena2026.csv",
+   "styles/data-physical/demo/data/world_wind_capacity_irena2026.csv"
+  ],
+  "map-explainer": [
+   "styles/map-explainer/demo/index.html"
+  ],
+  "pip-simulation": [
+   "core/fonts/f0.woff2",
+   "core/fonts/f1.woff2",
+   "core/fonts/f2.woff2",
+   "core/fonts/f3.woff2",
+   "core/fonts/f4.woff2",
+   "core/fonts/f5.woff2",
+   "core/fonts/f6.woff2",
+   "core/fonts/f7.woff2"
+  ]
+ }
+}
