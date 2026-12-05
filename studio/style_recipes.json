@@ -1,0 +1,5321 @@
+{
+ "generated_by": "studio/style_frame.py recipes",
+ "note": "generated; never hand-edit",
+ "count": 243,
+ "families": [
+  "flat-vector",
+  "ink-line",
+  "hatching",
+  "halftone-comic",
+  "riso-screenprint",
+  "woodblock",
+  "watercolor",
+  "oil-impasto",
+  "pencil-crayon-charcoal",
+  "paper-cutout",
+  "silhouette-puppet",
+  "pixel-art",
+  "dither-1bit",
+  "neon-glow",
+  "blueprint-line",
+  "contour-map",
+  "thermal-instrument",
+  "crt-screen",
+  "film-grade",
+  "lowpoly-miniature",
+  "cel-anime",
+  "glitch",
+  "ornate-folk",
+  "grade-only"
+ ],
+ "unmatched": [
+  "skill:bairan-style",
+  "skill:daksh-ai",
+  "own:rea-video"
+ ],
+ "styles": [
+  {
+   "source": "lemo",
+   "slug": "caption-news",
+   "name": "Caption News",
+   "category": "Edit & Documentary",
+   "family": "crt-screen",
+   "params": {},
+   "palette": [
+    "#0e0e0c",
+    "#ff4a3d",
+    "#151512",
+    "#f7f5ef"
+   ],
+   "palette_src": "spec",
+   "rule": "row:crt",
+   "seed": 3852142301
+  },
+  {
+   "source": "lemo",
+   "slug": "newsreel",
+   "name": "1920s Newsreel",
+   "category": "Edit & Documentary",
+   "family": "film-grade",
+   "params": {
+    "variant": "bw",
+    "grain": 8,
+    "scratches": 8
+   },
+   "palette": [
+    "#0c0b0a",
+    "#f3eee4",
+    "#d6cfc0",
+    "#d8d0bf"
+   ],
+   "palette_src": "spec",
+   "rule": "row:film",
+   "seed": 2283828697
+  },
+  {
+   "source": "lemo",
+   "slug": "countdown",
+   "name": "Live Countdown Split-screen",
+   "category": "Edit & Documentary",
+   "family": "crt-screen",
+   "params": {},
+   "palette": [
+    "#0b0e11",
+    "#06080a",
+    "#f2f5f7",
+    "#7c878d"
+   ],
+   "palette_src": "spec",
+   "rule": "row:crt",
+   "seed": 1617413284
+  },
+  {
+   "source": "lemo",
+   "slug": "city-symphony",
+   "name": "City Symphony",
+   "category": "Edit & Documentary",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false
+   },
+   "palette": [
+    "#b0aaa0"
+   ],
+   "palette_src": "spec",
+   "rule": "category:Edit & Documentary",
+   "seed": 1699285267
+  },
+  {
+   "source": "lemo",
+   "slug": "visual-investigation",
+   "name": "Visual Investigation",
+   "category": "Edit & Documentary",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false
+   },
+   "palette": [
+    "#0b0c0e",
+    "#bdb8aa",
+    "#141619",
+    "#2e3238"
+   ],
+   "palette_src": "spec",
+   "rule": "category:Edit & Documentary",
+   "seed": 3033331825
+  },
+  {
+   "source": "lemo",
+   "slug": "kino-montage",
+   "name": "Constructivist Montage",
+   "category": "Edit & Documentary",
+   "family": "film-grade",
+   "params": {
+    "variant": "bw",
+    "grain": 8,
+    "scratches": 8
+   },
+   "palette": [
+    "#141210",
+    "#d52b1e",
+    "#ede4d0"
+   ],
+   "palette_src": "spec",
+   "rule": "row:film",
+   "seed": 4072100470
+  },
+  {
+   "source": "lemo",
+   "slug": "telestrator",
+   "name": "Sports Telestrator",
+   "category": "Edit & Documentary",
+   "family": "crt-screen",
+   "params": {},
+   "palette": [
+    "#0b0f14",
+    "#ff3b30",
+    "#080c0e",
+    "#ffd400"
+   ],
+   "palette_src": "spec",
+   "rule": "row:crt",
+   "seed": 837891452
+  },
+  {
+   "source": "lemo",
+   "slug": "news-package",
+   "name": "Broadcast News Package",
+   "category": "Edit & Documentary",
+   "family": "crt-screen",
+   "params": {},
+   "palette": [
+    "#121417",
+    "#262a31",
+    "#22262c",
+    "#f4f1e8"
+   ],
+   "palette_src": "spec",
+   "rule": "row:crt",
+   "seed": 291203374
+  },
+  {
+   "source": "lemo",
+   "slug": "crayon-book",
+   "name": "Crayon Picture Book",
+   "category": "Painting & Illustration",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "crayon"
+   },
+   "palette": [
+    "#2d3263",
+    "#ee8ea4",
+    "#2b2f5e",
+    "#2c3b6e"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pencil",
+   "seed": 3799499940
+  },
+  {
+   "source": "lemo",
+   "slug": "watercolor",
+   "name": "Watercolor Brush",
+   "category": "Painting & Illustration",
+   "family": "watercolor",
+   "params": {},
+   "palette": [
+    "#8fbf5a",
+    "#2f5a45",
+    "#3f7fa8",
+    "#7fb24f"
+   ],
+   "palette_src": "spec",
+   "rule": "row:watercolor",
+   "seed": 2061912704
+  },
+  {
+   "source": "lemo",
+   "slug": "impasto",
+   "name": "Impasto Oil Painting",
+   "category": "Painting & Illustration",
+   "family": "oil-impasto",
+   "params": {},
+   "palette": [
+    "#f8c850",
+    "#ffe08a",
+    "#2a2224",
+    "#1a0a06"
+   ],
+   "palette_src": "spec",
+   "rule": "row:oil",
+   "seed": 2498521839
+  },
+  {
+   "source": "lemo",
+   "slug": "urban-sketch",
+   "name": "Urban Sketch \u00b7 Pen & Wash",
+   "category": "Painting & Illustration",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil"
+   },
+   "palette": [
+    "#f5eede",
+    "#4a3a30",
+    "#2e2622",
+    "#231c1a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pencil",
+   "seed": 4190820572
+  },
+  {
+   "source": "lemo",
+   "slug": "colored-pencil",
+   "name": "Colored-Pencil Science Illustration",
+   "category": "Painting & Illustration",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil"
+   },
+   "palette": [
+    "#f8f4ea"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pencil",
+   "seed": 2520699720
+  },
+  {
+   "source": "lemo",
+   "slug": "one-line",
+   "name": "One-line Drawing",
+   "category": "Sketch & Board",
+   "family": "ink-line",
+   "params": {},
+   "palette": [
+    "-"
+   ],
+   "palette_src": "spec",
+   "rule": "row:ink-line",
+   "seed": 2191231180
+  },
+  {
+   "source": "lemo",
+   "slug": "whiteboard",
+   "name": "Whiteboard Explainer",
+   "category": "Sketch & Board",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil"
+   },
+   "palette": [
+    "#9aa0a8",
+    "#23262c",
+    "#e9ebee",
+    "#ffffff"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pencil",
+   "seed": 3909959211
+  },
+  {
+   "source": "lemo",
+   "slug": "chalkboard",
+   "name": "Chalkboard",
+   "category": "Sketch & Board",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "charcoal"
+   },
+   "palette": [
+    "#d9d4c6",
+    "#0f1c15",
+    "#6a4a2e",
+    "#bdb8a8"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pencil",
+   "seed": 940412047
+  },
+  {
+   "source": "lemo",
+   "slug": "sketchnote",
+   "name": "Sketchnote",
+   "category": "Sketch & Board",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil"
+   },
+   "palette": [
+    "#fbfaf6",
+    "#ffffff",
+    "#5b5852"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pencil",
+   "seed": 1666676353
+  },
+  {
+   "source": "lemo",
+   "slug": "stick-explainer",
+   "name": "Stick-figure Explainer",
+   "category": "Sketch & Board",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil"
+   },
+   "palette": [
+    "#f3f0ea",
+    "#e9e4da",
+    "#24242c",
+    "#9c978c"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pencil",
+   "seed": 3038815560
+  },
+  {
+   "source": "lemo",
+   "slug": "ipad-sketch",
+   "name": "Tablet Sketch Explainer",
+   "category": "Sketch & Board",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil"
+   },
+   "palette": [
+    "#7a3a2e",
+    "#f3eadb",
+    "#43362e",
+    "#4a2a1c"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pencil",
+   "seed": 1799401383
+  },
+  {
+   "source": "lemo",
+   "slug": "marker-paper",
+   "name": "Marker on Paper",
+   "category": "Sketch & Board",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil"
+   },
+   "palette": [
+    "#faf9f5",
+    "#1b1c20",
+    "#f8f7f3",
+    "#e2e0d9"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pencil",
+   "seed": 2803988488
+  },
+  {
+   "source": "lemo",
+   "slug": "ink-wash",
+   "name": "Chinese Ink Wash",
+   "category": "Traditional Crafts",
+   "family": "watercolor",
+   "params": {},
+   "palette": [
+    "#b02e22",
+    "#f2ecde",
+    "#2f2b27",
+    "#cdc3aa"
+   ],
+   "palette_src": "spec",
+   "rule": "row:watercolor",
+   "seed": 2357049454
+  },
+  {
+   "source": "lemo",
+   "slug": "shadow-puppet",
+   "name": "Shadow Puppetry",
+   "category": "Traditional Crafts",
+   "family": "silhouette-puppet",
+   "params": {},
+   "palette": [
+    "#2b170d",
+    "#e9d2a4",
+    "#a3170f",
+    "#2a1a10"
+   ],
+   "palette_src": "spec",
+   "rule": "row:silhouette",
+   "seed": 2504762283
+  },
+  {
+   "source": "lemo",
+   "slug": "ukiyoe",
+   "name": "Ukiyo-e",
+   "category": "Traditional Crafts",
+   "family": "woodblock",
+   "params": {},
+   "palette": [
+    "#f3e7c6",
+    "#7a5a2a",
+    "#f4ead4",
+    "#6f7a58"
+   ],
+   "palette_src": "spec",
+   "rule": "row:woodblock",
+   "seed": 482526336
+  },
+  {
+   "source": "lemo",
+   "slug": "papercut-red",
+   "name": "Red Paper-cut",
+   "category": "Traditional Crafts",
+   "family": "paper-cutout",
+   "params": {},
+   "palette": [
+    "#fff1d6",
+    "#303c74",
+    "#b8191b",
+    "#1d4a8a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:paper",
+   "seed": 3113217020
+  },
+  {
+   "source": "lemo",
+   "slug": "paper-lantern",
+   "name": "Paper-cut Lightbox",
+   "category": "Traditional Crafts",
+   "family": "paper-cutout",
+   "params": {},
+   "palette": [
+    "#c8a070",
+    "#ffc878",
+    "#0e1532",
+    "#d8c8a0"
+   ],
+   "palette_src": "spec",
+   "rule": "row:paper",
+   "seed": 3223265857
+  },
+  {
+   "source": "lemo",
+   "slug": "stained-glass",
+   "name": "Stained Glass",
+   "category": "Traditional Crafts",
+   "family": "ornate-folk",
+   "params": {},
+   "palette": [
+    "#6e6556",
+    "#2a2a2e",
+    "#e9dcc0",
+    "#1d3a9c"
+   ],
+   "palette_src": "spec",
+   "rule": "row:ornate-folk",
+   "seed": 3574443833
+  },
+  {
+   "source": "lemo",
+   "slug": "gilded-illumination",
+   "name": "Gilded Illumination",
+   "category": "Traditional Crafts",
+   "family": "ornate-folk",
+   "params": {},
+   "palette": [
+    "#2a6136",
+    "#3a7a44",
+    "#326f3d",
+    "#b07a6c"
+   ],
+   "palette_src": "spec",
+   "rule": "row:ornate-folk",
+   "seed": 9011762
+  },
+  {
+   "source": "lemo",
+   "slug": "risograph",
+   "name": "Risograph Print",
+   "category": "Print & Printmaking",
+   "family": "riso-screenprint",
+   "params": {},
+   "palette": [
+    "-"
+   ],
+   "palette_src": "spec",
+   "rule": "row:riso",
+   "seed": 2066990547
+  },
+  {
+   "source": "lemo",
+   "slug": "halftone-dossier",
+   "name": "Halftone Dossier",
+   "category": "Print & Printmaking",
+   "family": "halftone-comic",
+   "params": {},
+   "palette": [
+    "#f4ecdd",
+    "#1d2340",
+    "#ff5a87",
+    "#ffc628"
+   ],
+   "palette_src": "spec",
+   "rule": "row:halftone",
+   "seed": 3657053449
+  },
+  {
+   "source": "lemo",
+   "slug": "woodcut",
+   "name": "Woodcut Print",
+   "category": "Print & Printmaking",
+   "family": "woodblock",
+   "params": {},
+   "palette": [
+    "#efe8d8",
+    "#111111",
+    "#d8c29c",
+    "#c8502a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:woodblock",
+   "seed": 4192678554
+  },
+  {
+   "source": "lemo",
+   "slug": "engraving",
+   "name": "Copperplate Engraving",
+   "category": "Print & Printmaking",
+   "family": "hatching",
+   "params": {},
+   "palette": [
+    "#1c1510",
+    "#f4eddb",
+    "#2b1e14",
+    "#efe6d0"
+   ],
+   "palette_src": "spec",
+   "rule": "row:engraving",
+   "seed": 1911463121
+  },
+  {
+   "source": "lemo",
+   "slug": "silkscreen-poster",
+   "name": "Silkscreen Travel Poster",
+   "category": "Print & Printmaking",
+   "family": "riso-screenprint",
+   "params": {},
+   "palette": [
+    "#f3ead8",
+    "#b7b2a6",
+    "#d6d1c4",
+    "#8e897e"
+   ],
+   "palette_src": "spec",
+   "rule": "row:riso",
+   "seed": 262168395
+  },
+  {
+   "source": "lemo",
+   "slug": "printed-long-take",
+   "name": "Scratchboard Long Take",
+   "category": "Print & Printmaking",
+   "family": "woodblock",
+   "params": {},
+   "palette": [
+    "#ede5cd",
+    "#16171b",
+    "#c4332b",
+    "#dfa443"
+   ],
+   "palette_src": "spec",
+   "rule": "row:woodblock",
+   "seed": 1151866108
+  },
+  {
+   "source": "lemo",
+   "slug": "pop-art",
+   "name": "Pop Art",
+   "category": "Print & Printmaking",
+   "family": "halftone-comic",
+   "params": {},
+   "palette": [
+    "#1d2330"
+   ],
+   "palette_src": "spec",
+   "rule": "row:halftone",
+   "seed": 2152711797
+  },
+  {
+   "source": "lemo",
+   "slug": "vintage-collage",
+   "name": "Vintage Engraving Collage",
+   "category": "Print & Printmaking",
+   "family": "hatching",
+   "params": {},
+   "palette": [
+    "#ecdfc2",
+    "#f6eedb",
+    "#221c17",
+    "#c65f3a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:engraving",
+   "seed": 399101446
+  },
+  {
+   "source": "lemo",
+   "slug": "swiss-motion",
+   "name": "Swiss Motion Graphics",
+   "category": "Graphic & Type",
+   "family": "flat-vector",
+   "params": {},
+   "palette": [
+    "#eae9e5",
+    "#cfcec9",
+    "#e2e1dc",
+    "#ffffff"
+   ],
+   "palette_src": "spec",
+   "rule": "row:flat",
+   "seed": 1870046916
+  },
+  {
+   "source": "lemo",
+   "slug": "spy-titles",
+   "name": "60s Spy Title Sequence",
+   "category": "Graphic & Type",
+   "family": "flat-vector",
+   "params": {},
+   "palette": [
+    "#1b1714",
+    "#efe4c9",
+    "#d23a22",
+    "#e2a52a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:flat",
+   "seed": 3251335592
+  },
+  {
+   "source": "lemo",
+   "slug": "art-deco",
+   "name": "Art Deco",
+   "category": "Graphic & Type",
+   "family": "flat-vector",
+   "params": {},
+   "palette": [
+    "#050403",
+    "#000000",
+    "#ffffff",
+    "#ffcf7a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:flat",
+   "seed": 3859483379
+  },
+  {
+   "source": "lemo",
+   "slug": "pictogram-motion",
+   "name": "Pictogram Motion",
+   "category": "Graphic & Type",
+   "family": "flat-vector",
+   "params": {},
+   "palette": [
+    "#8e9ab3",
+    "#f2ba1d",
+    "#000000",
+    "#fbf6ec"
+   ],
+   "palette_src": "spec",
+   "rule": "row:flat",
+   "seed": 1107356264
+  },
+  {
+   "source": "lemo",
+   "slug": "bauhaus-shapes",
+   "name": "Bauhaus Shapes",
+   "category": "Graphic & Type",
+   "family": "flat-vector",
+   "params": {},
+   "palette": [
+    "#f8f7f3",
+    "#f5e8e1",
+    "#f2efe9",
+    "#0e9f7a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:flat",
+   "seed": 2225129123
+  },
+  {
+   "source": "lemo",
+   "slug": "flat-space-explainer",
+   "name": "Scale Zoom Explainer",
+   "category": "Graphic & Type",
+   "family": "flat-vector",
+   "params": {},
+   "palette": [
+    "#1d2052",
+    "#e2c9a6",
+    "#252a63",
+    "#30367c"
+   ],
+   "palette_src": "spec",
+   "rule": "category:Graphic & Type",
+   "seed": 3875039055
+  },
+  {
+   "source": "lemo",
+   "slug": "text-flash-cuts",
+   "name": "Text Flash Cuts",
+   "category": "Graphic & Type",
+   "family": "flat-vector",
+   "params": {},
+   "palette": [
+    "#d4162b",
+    "#0a0a0c",
+    "#f2efe8",
+    "#1b1b1f"
+   ],
+   "palette_src": "spec",
+   "rule": "row:flat",
+   "seed": 3374251354
+  },
+  {
+   "source": "lemo",
+   "slug": "silhouette-rhythm",
+   "name": "Silhouette Rhythm",
+   "category": "Graphic & Type",
+   "family": "silhouette-puppet",
+   "params": {},
+   "palette": [
+    "#fff3e4",
+    "#ffd9a8"
+   ],
+   "palette_src": "spec",
+   "rule": "row:silhouette",
+   "seed": 716851866
+  },
+  {
+   "source": "lemo",
+   "slug": "blueprint",
+   "name": "Blueprint",
+   "category": "Line Diagrams",
+   "family": "blueprint-line",
+   "params": {},
+   "palette": [
+    "#18336b",
+    "#2a58a6",
+    "#eaf1fa"
+   ],
+   "palette_src": "spec",
+   "rule": "row:blueprint",
+   "seed": 2342196986
+  },
+  {
+   "source": "lemo",
+   "slug": "iso-infographic",
+   "name": "Isometric Infographic",
+   "category": "Line Diagrams",
+   "family": "lowpoly-miniature",
+   "params": {},
+   "palette": [
+    "#b3352b",
+    "#3c7fb1",
+    "#d9a53a",
+    "#c9a874"
+   ],
+   "palette_src": "spec",
+   "rule": "row:lowpoly",
+   "seed": 4032937779
+  },
+  {
+   "source": "lemo",
+   "slug": "teardown",
+   "name": "Exploded Teardown",
+   "category": "Line Diagrams",
+   "family": "blueprint-line",
+   "params": {},
+   "palette": [
+    "#ffffff",
+    "#e0582c",
+    "#d9b46a",
+    "#f1efe9"
+   ],
+   "palette_src": "spec",
+   "rule": "row:blueprint",
+   "seed": 3850230255
+  },
+  {
+   "source": "lemo",
+   "slug": "hardcore-info",
+   "name": "Line-Art Cutaway",
+   "category": "Line Diagrams",
+   "family": "blueprint-line",
+   "params": {},
+   "palette": [
+    "#f6f5f0",
+    "#141414",
+    "#5a5955",
+    "#8a8984"
+   ],
+   "palette_src": "spec",
+   "rule": "row:blueprint",
+   "seed": 2212424706
+  },
+  {
+   "source": "lemo",
+   "slug": "precise-mechanism",
+   "name": "Color-Coded Mechanism",
+   "category": "Line Diagrams",
+   "family": "blueprint-line",
+   "params": {},
+   "palette": [
+    "#25282d",
+    "#8c867d",
+    "#5e5a54",
+    "#7a756d"
+   ],
+   "palette_src": "spec",
+   "rule": "row:blueprint",
+   "seed": 3523666918
+  },
+  {
+   "source": "lemo",
+   "slug": "instruction-manual",
+   "name": "Instruction Manual Art",
+   "category": "Line Diagrams",
+   "family": "blueprint-line",
+   "params": {},
+   "palette": [
+    "#ffffff",
+    "#fbf9f4",
+    "#f1eee7",
+    "#e4e0d6"
+   ],
+   "palette_src": "spec",
+   "rule": "row:blueprint",
+   "seed": 2845884244
+  },
+  {
+   "source": "lemo",
+   "slug": "pen-plotter",
+   "name": "Pen Plotter",
+   "category": "Line Diagrams",
+   "family": "ink-line",
+   "params": {},
+   "palette": [
+    "#efe7d6",
+    "#8a7a60",
+    "#0c0a08",
+    "#e8473a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:ink-line",
+   "seed": 3442729557
+  },
+  {
+   "source": "lemo",
+   "slug": "assembly-line-diagram",
+   "name": "Assembly-Line Diagram",
+   "category": "Line Diagrams",
+   "family": "blueprint-line",
+   "params": {},
+   "palette": [
+    "#5a5e70",
+    "#4a4d5c",
+    "#f2ece0",
+    "#c99a5a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:blueprint",
+   "seed": 2504668851
+  },
+  {
+   "source": "lemo",
+   "slug": "rubber-hose",
+   "name": "1930s Rubber Hose Cartoon",
+   "category": "Cartoons",
+   "family": "cel-anime",
+   "params": {},
+   "palette": [
+    "#c4c1b8",
+    "#4a4844",
+    "#3f3e3a",
+    "#f1eee6"
+   ],
+   "palette_src": "spec",
+   "rule": "row:anime",
+   "seed": 2699128414
+  },
+  {
+   "source": "lemo",
+   "slug": "cel-anime-80s",
+   "name": "80s Cel Anime",
+   "category": "Cartoons",
+   "family": "cel-anime",
+   "params": {},
+   "palette": [
+    "#ffffff",
+    "#fff0c0",
+    "#35e7ff",
+    "#000000"
+   ],
+   "palette_src": "spec",
+   "rule": "row:anime",
+   "seed": 2364760477
+  },
+  {
+   "source": "lemo",
+   "slug": "scifi-toon",
+   "name": "Sci-Fi Sitcom Toon",
+   "category": "Cartoons",
+   "family": "cel-anime",
+   "params": {},
+   "palette": [
+    "#ffffff",
+    "#e8f0e0",
+    "#e8392b",
+    "#ff7fd0"
+   ],
+   "palette_src": "spec",
+   "rule": "row:anime",
+   "seed": 2548453716
+  },
+  {
+   "source": "lemo",
+   "slug": "midcentury-toon",
+   "name": "Mid-century Cartoon",
+   "category": "Cartoons",
+   "family": "cel-anime",
+   "params": {},
+   "palette": [
+    "#2b2420",
+    "#ffffff",
+    "#f4ead5",
+    "#e6d8bc"
+   ],
+   "palette_src": "spec",
+   "rule": "row:anime",
+   "seed": 1852236278
+  },
+  {
+   "source": "lemo",
+   "slug": "comic-history",
+   "name": "Comic History Cartoon",
+   "category": "Cartoons",
+   "family": "halftone-comic",
+   "params": {},
+   "palette": [
+    "#fbf6ea",
+    "#5a4a3a",
+    "#7a8390",
+    "#5a80cc"
+   ],
+   "palette_src": "spec",
+   "rule": "row:halftone",
+   "seed": 2721097287
+  },
+  {
+   "source": "lemo",
+   "slug": "manga-panels",
+   "name": "Manga Panels",
+   "category": "Cartoons",
+   "family": "halftone-comic",
+   "params": {},
+   "palette": [
+    "#f03c1e",
+    "#f3f0e8",
+    "#121212",
+    "#d9d5cc"
+   ],
+   "palette_src": "spec",
+   "rule": "row:halftone",
+   "seed": 2981899954
+  },
+  {
+   "source": "lemo",
+   "slug": "pixel-rpg",
+   "name": "16-bit Pixel RPG",
+   "category": "Games",
+   "family": "pixel-art",
+   "params": {
+    "grid": 8
+   },
+   "palette": [
+    "#e43b44",
+    "#2ce8f5",
+    "#3a4466",
+    "#a22633"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pixel",
+   "seed": 2514070030
+  },
+  {
+   "source": "lemo",
+   "slug": "hd-2d",
+   "name": "2.5D Pixel Art",
+   "category": "Games",
+   "family": "pixel-art",
+   "params": {
+    "grid": 6
+   },
+   "palette": [
+    "#ffffff",
+    "#fff0c8",
+    "#ffc070",
+    "#e2c989"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pixel",
+   "seed": 3969489741
+  },
+  {
+   "source": "lemo",
+   "slug": "microgame",
+   "name": "Microgame Frenzy",
+   "category": "Games",
+   "family": "pixel-art",
+   "params": {
+    "grid": 10
+   },
+   "palette": [
+    "#8a1f3a",
+    "#ffffff",
+    "#3d168f",
+    "#0c0420"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pixel",
+   "seed": 2046222395
+  },
+  {
+   "source": "lemo",
+   "slug": "game-show",
+   "name": "Rhythm Game Show",
+   "category": "Games",
+   "family": "pixel-art",
+   "params": {
+    "grid": 8
+   },
+   "palette": [
+    "#5cf2ff",
+    "#2b2f77",
+    "#35b37e",
+    "#e8ecf4"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pixel",
+   "seed": 1307629197
+  },
+  {
+   "source": "lemo",
+   "slug": "ascii-crt",
+   "name": "CRT ASCII Terminal",
+   "category": "Film & Tape",
+   "family": "crt-screen",
+   "params": {},
+   "palette": [
+    "#ff0000",
+    "#00ff00",
+    "#000000"
+   ],
+   "palette_src": "spec",
+   "rule": "row:crt",
+   "seed": 1574711793
+  },
+  {
+   "source": "lemo",
+   "slug": "silent-film",
+   "name": "1920s Silent Film",
+   "category": "Film & Tape",
+   "family": "film-grade",
+   "params": {
+    "variant": "bw",
+    "grain": 8,
+    "scratches": 8
+   },
+   "palette": [
+    "#cfc7b6",
+    "#2a2520",
+    "#ece5d5",
+    "#d97757"
+   ],
+   "palette_src": "spec",
+   "rule": "row:film",
+   "seed": 522320718
+  },
+  {
+   "source": "lemo",
+   "slug": "backrooms",
+   "name": "Liminal Found Footage",
+   "category": "Film & Tape",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false
+   },
+   "palette": [
+    "#3a362d",
+    "#f4f4ee",
+    "#5d5545",
+    "#ffffff"
+   ],
+   "palette_src": "spec",
+   "rule": "row:film",
+   "seed": 2093427093
+  },
+  {
+   "source": "lemo",
+   "slug": "scratch-film",
+   "name": "Scratch Film",
+   "category": "Film & Tape",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false
+   },
+   "palette": [
+    "#d9c9a2",
+    "#fff4dc",
+    "#ffffff",
+    "#3a2a1c"
+   ],
+   "palette_src": "spec",
+   "rule": "row:film",
+   "seed": 3846938864
+  },
+  {
+   "source": "lemo",
+   "slug": "double-exposure",
+   "name": "Double Exposure",
+   "category": "Film & Tape",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false
+   },
+   "palette": [
+    "-"
+   ],
+   "palette_src": "spec",
+   "rule": "row:film",
+   "seed": 1156537710
+  },
+  {
+   "source": "lemo",
+   "slug": "dark-keynote",
+   "name": "Dark Tech Keynote",
+   "category": "Screens & Interfaces",
+   "family": "crt-screen",
+   "params": {},
+   "palette": [
+    "#0a0b0f",
+    "#1a1e28",
+    "#8a90a0",
+    "#6e7890"
+   ],
+   "palette_src": "spec",
+   "rule": "row:crt",
+   "seed": 1132018660
+  },
+  {
+   "source": "lemo",
+   "slug": "living-screencast",
+   "name": "Mascot Screencast",
+   "category": "Screens & Interfaces",
+   "family": "crt-screen",
+   "params": {},
+   "palette": [
+    "#f2c14e",
+    "#d97757",
+    "#fff8f0",
+    "#1f1e1c"
+   ],
+   "palette_src": "spec",
+   "rule": "row:crt",
+   "seed": 2320890100
+  },
+  {
+   "source": "lemo",
+   "slug": "hologram-hud",
+   "name": "Sci-fi Hologram HUD",
+   "category": "Screens & Interfaces",
+   "family": "neon-glow",
+   "params": {},
+   "palette": [
+    "#d97757"
+   ],
+   "palette_src": "spec",
+   "rule": "row:neon",
+   "seed": 1421012593
+  },
+  {
+   "source": "lemo",
+   "slug": "desktop-flythrough",
+   "name": "Tabletop App Flythrough",
+   "category": "Screens & Interfaces",
+   "family": "crt-screen",
+   "params": {},
+   "palette": [
+    "#f2c14e",
+    "#f3efe7",
+    "#fbfbfb",
+    "#aab2c3"
+   ],
+   "palette_src": "spec",
+   "rule": "row:crt",
+   "seed": 51154545
+  },
+  {
+   "source": "lemo",
+   "slug": "spreadsheet",
+   "name": "Spreadsheet Film",
+   "category": "Screens & Interfaces",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false
+   },
+   "palette": [
+    "#ffffff",
+    "#3a3a34",
+    "#b9b8b2",
+    "#9a9a94"
+   ],
+   "palette_src": "spec",
+   "rule": "row:film",
+   "seed": 4104907231
+  },
+  {
+   "source": "lemo",
+   "slug": "one-bit-dither",
+   "name": "1-bit Dither",
+   "category": "Screens & Interfaces",
+   "family": "dither-1bit",
+   "params": {
+    "variant": "bayer"
+   },
+   "palette": [
+    "#c8c8c8",
+    "#0b0b0b",
+    "#3a3a3a",
+    "#6e6e6e"
+   ],
+   "palette_src": "spec",
+   "rule": "row:dither",
+   "seed": 186000985
+  },
+  {
+   "source": "lemo",
+   "slug": "circuit-board",
+   "name": "Circuit Board",
+   "category": "Light & Lines",
+   "family": "blueprint-line",
+   "params": {},
+   "palette": [
+    "#f2eee1",
+    "#4aa977",
+    "#7a5a2a",
+    "#0b1a12"
+   ],
+   "palette_src": "spec",
+   "rule": "row:blueprint",
+   "seed": 3990233490
+  },
+  {
+   "source": "lemo",
+   "slug": "firefly-pointillism",
+   "name": "Firefly Pointillism",
+   "category": "Light & Lines",
+   "family": "neon-glow",
+   "params": {},
+   "palette": [
+    "#050708"
+   ],
+   "palette_src": "spec",
+   "rule": "row:neon",
+   "seed": 1511843131
+  },
+  {
+   "source": "lemo",
+   "slug": "flow-field",
+   "name": "Flow-field Wind Lines",
+   "category": "Light & Lines",
+   "family": "contour-map",
+   "params": {},
+   "palette": [
+    "#3a332c",
+    "#3d4a52",
+    "#26221f",
+    "#b8432a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:contour",
+   "seed": 1219534193
+  },
+  {
+   "source": "lemo",
+   "slug": "oscilloscope-math",
+   "name": "Oscilloscope Math",
+   "category": "Light & Lines",
+   "family": "thermal-instrument",
+   "params": {},
+   "palette": [
+    "#ff0000",
+    "#00ff00",
+    "#0000ff",
+    "#000000"
+   ],
+   "palette_src": "spec",
+   "rule": "row:thermal",
+   "seed": 2837042868
+  },
+  {
+   "source": "lemo",
+   "slug": "neon-tubes",
+   "name": "Neon Tubes",
+   "category": "Light & Lines",
+   "family": "neon-glow",
+   "params": {},
+   "palette": [
+    "#2c4a3c",
+    "#2a2a2e",
+    "#3a3836",
+    "#141414"
+   ],
+   "palette_src": "spec",
+   "rule": "row:neon",
+   "seed": 2437034622
+  },
+  {
+   "source": "lemo",
+   "slug": "brick-toy",
+   "name": "Brick Toy",
+   "category": "3D & Miniature",
+   "family": "lowpoly-miniature",
+   "params": {},
+   "palette": [
+    "#f2cd37",
+    "#0f2036",
+    "#fff6ee",
+    "#ff4b3e"
+   ],
+   "palette_src": "spec",
+   "rule": "row:lowpoly",
+   "seed": 4086492951
+  },
+  {
+   "source": "lemo",
+   "slug": "paper-popup",
+   "name": "Paper Pop-up Book",
+   "category": "3D & Miniature",
+   "family": "paper-cutout",
+   "params": {},
+   "palette": [
+    "#fffaf0",
+    "#ffffff",
+    "#ffd23f",
+    "#e8a33a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:paper",
+   "seed": 3612997185
+  },
+  {
+   "source": "lemo",
+   "slug": "tilt-shift",
+   "name": "Tilt-Shift Miniature",
+   "category": "3D & Miniature",
+   "family": "lowpoly-miniature",
+   "params": {},
+   "palette": [
+    "#ffffff",
+    "#f4f4f0",
+    "#f2b705",
+    "#f4f1ea"
+   ],
+   "palette_src": "spec",
+   "rule": "row:lowpoly",
+   "seed": 3336900123
+  },
+  {
+   "source": "lemo",
+   "slug": "lowpoly-island",
+   "name": "Low-poly Isometric Island",
+   "category": "3D & Miniature",
+   "family": "lowpoly-miniature",
+   "params": {},
+   "palette": [
+    "#ffffff",
+    "#ffc676",
+    "#d9544a",
+    "#f5c2b0"
+   ],
+   "palette_src": "spec",
+   "rule": "row:lowpoly",
+   "seed": 2125490542
+  },
+  {
+   "source": "lemo",
+   "slug": "glass-product",
+   "name": "Glass Product Render",
+   "category": "3D & Miniature",
+   "family": "lowpoly-miniature",
+   "params": {},
+   "palette": [
+    "#ffffff",
+    "#000000",
+    "#62dcff",
+    "#16181b"
+   ],
+   "palette_src": "spec",
+   "rule": "row:lowpoly",
+   "seed": 3026944053
+  },
+  {
+   "source": "lemo",
+   "slug": "memphis-diorama",
+   "name": "Memphis Diorama",
+   "category": "3D & Miniature",
+   "family": "lowpoly-miniature",
+   "params": {},
+   "palette": [
+    "#ffffff",
+    "#ffd234",
+    "#ff5a5f",
+    "#e3eafa"
+   ],
+   "palette_src": "spec",
+   "rule": "row:lowpoly",
+   "seed": 2209767025
+  },
+  {
+   "source": "lemo",
+   "slug": "isometric-picture-book",
+   "name": "Isometric People Scene",
+   "category": "3D & Miniature",
+   "family": "lowpoly-miniature",
+   "params": {},
+   "palette": [
+    "#f2e6d0",
+    "#5e6660",
+    "#e9c46a",
+    "#fff7e6"
+   ],
+   "palette_src": "spec",
+   "rule": "row:lowpoly",
+   "seed": 2078719377
+  },
+  {
+   "source": "lemo",
+   "slug": "crayon-world",
+   "name": "Crayon World 3D",
+   "category": "3D & Miniature",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "crayon"
+   },
+   "palette": [
+    "#2b2f5e",
+    "#2c2f6b",
+    "#8cc3e8",
+    "#ffffff"
+   ],
+   "palette_src": "spec",
+   "rule": "row:pencil",
+   "seed": 1459559576
+  },
+  {
+   "source": "lemo",
+   "slug": "satellite-briefing",
+   "name": "Satellite Briefing",
+   "category": "Instruments & Evidence",
+   "family": "contour-map",
+   "params": {},
+   "palette": [
+    "#3a2e26",
+    "#ffffff",
+    "#f2f5f6",
+    "#ffbe55"
+   ],
+   "palette_src": "spec",
+   "rule": "row:contour",
+   "seed": 1106620275
+  },
+  {
+   "source": "lemo",
+   "slug": "briefing-board",
+   "name": "Engineering Briefing Board",
+   "category": "Instruments & Evidence",
+   "family": "blueprint-line",
+   "params": {},
+   "palette": [
+    "#8f8b83",
+    "#4a4f57",
+    "#f3f1eb",
+    "#b9bcbf"
+   ],
+   "palette_src": "spec",
+   "rule": "row:blueprint",
+   "seed": 2243680584
+  },
+  {
+   "source": "lemo",
+   "slug": "lidar-survey",
+   "name": "LiDAR Survey",
+   "category": "Instruments & Evidence",
+   "family": "contour-map",
+   "params": {},
+   "palette": [
+    "#05080a",
+    "#0a1013",
+    "#1f3f35",
+    "#5c9a7a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:contour",
+   "seed": 1449263303
+  },
+  {
+   "source": "lemo",
+   "slug": "microscope",
+   "name": "Under the Microscope",
+   "category": "Instruments & Evidence",
+   "family": "thermal-instrument",
+   "params": {},
+   "palette": [
+    "#0b0d0f",
+    "#2a3036",
+    "#15191c"
+   ],
+   "palette_src": "spec",
+   "rule": "row:thermal",
+   "seed": 1219752855
+  },
+  {
+   "source": "lemo",
+   "slug": "archive-lighttable",
+   "name": "Archive Light Table",
+   "category": "Instruments & Evidence",
+   "family": "film-grade",
+   "params": {
+    "variant": "sepia",
+    "grain": 7,
+    "scratches": 6
+   },
+   "palette": [
+    "#0d0e10",
+    "#ff5a1f",
+    "#15171a",
+    "#16171a"
+   ],
+   "palette_src": "spec",
+   "rule": "row:film",
+   "seed": 2562552880
+  },
+  {
+   "source": "lemo",
+   "slug": "security-xray",
+   "name": "Security X-ray",
+   "category": "Instruments & Evidence",
+   "family": "thermal-instrument",
+   "params": {},
+   "palette": [
+    "#0c0d10",
+    "#ff8a1a",
+    "#6bdc2e",
+    "#2f7dff"
+   ],
+   "palette_src": "spec",
+   "rule": "row:thermal",
+   "seed": 1720570088
+  },
+  {
+   "source": "lemo",
+   "slug": "dark-documentary",
+   "name": "Radar Sweep Documentary",
+   "category": "Instruments & Evidence",
+   "family": "thermal-instrument",
+   "params": {},
+   "palette": [
+    "#5e5e5e",
+    "#858585",
+    "#a9a9a9",
+    "#cfcfcf"
+   ],
+   "palette_src": "spec",
+   "rule": "row:thermal",
+   "seed": 1535145099
+  },
+  {
+   "source": "lemo",
+   "slug": "thermal-camera",
+   "name": "Thermal Camera",
+   "category": "Instruments & Evidence",
+   "family": "thermal-instrument",
+   "params": {},
+   "palette": [
+    "#c9ffd6",
+    "#05070d",
+    "#0e1220",
+    "#2b2228"
+   ],
+   "palette_src": "spec",
+   "rule": "row:thermal",
+   "seed": 1002744385
+  },
+  {
+   "source": "lemo",
+   "slug": "dataviz",
+   "name": "Data Storytelling",
+   "category": "Data & Maps",
+   "family": "flat-vector",
+   "params": {},
+   "palette": [
+    "#d97757",
+    "#f6f3ec",
+    "#bdb4a5",
+    "#e4ddcf"
+   ],
+   "palette_src": "spec",
+   "rule": "row:flat",
+   "seed": 834073957
+  },
+  {
+   "source": "lemo",
+   "slug": "white-model",
+   "name": "Projection-Mapped Model",
+   "category": "Data & Maps",
+   "family": "lowpoly-miniature",
+   "params": {},
+   "palette": [
+    "#ffffff",
+    "#ffa13d",
+    "#eef1f4",
+    "#f4f5f6"
+   ],
+   "palette_src": "spec",
+   "rule": "row:lowpoly",
+   "seed": 1104311229
+  },
+  {
+   "source": "lemo",
+   "slug": "data-physical",
+   "name": "Data Physicalization",
+   "category": "Data & Maps",
+   "family": "flat-vector",
+   "params": {},
+   "palette": [
+    "#c4beb4",
+    "#fff1dc",
+    "#b9d2ff",
+    "#c6dbff"
+   ],
+   "palette_src": "spec",
+   "rule": "row:flat",
+   "seed": 2836180119
+  },
+  {
+   "source": "lemo",
+   "slug": "transit-map",
+   "name": "Transit Map",
+   "category": "Data & Maps",
+   "family": "contour-map",
+   "params": {},
+   "palette": [
+    "#e3002b",
+    "#3d3a34",
+    "#1b1c1e",
+    "#efe8d8"
+   ],
+   "palette_src": "spec",
+   "rule": "row:contour",
+   "seed": 3592513374
+  },
+  {
+   "source": "lemo",
+   "slug": "map-explainer",
+   "name": "3D Map Explainer",
+   "category": "Data & Maps",
+   "family": "contour-map",
+   "params": {},
+   "palette": [
+    "#ffd08a",
+    "#9fe3ea",
+    "#05080c",
+    "#2b2119"
+   ],
+   "palette_src": "spec",
+   "rule": "row:contour",
+   "seed": 460899204
+  },
+  {
+   "source": "lemo",
+   "slug": "pip-simulation",
+   "name": "Blob Simulation",
+   "category": "Data & Maps",
+   "family": "contour-map",
+   "params": {},
+   "palette": [
+    "#e3ddd1",
+    "#4a6fe3",
+    "#8b67d6",
+    "#e0607e"
+   ],
+   "palette_src": "spec",
+   "rule": "category:Data & Maps",
+   "seed": 3289823130
+  },
+  {
+   "source": "skill",
+   "slug": "3d-explainer",
+   "name": "3D explainer",
+   "category": "Animated videos",
+   "family": "lowpoly-miniature",
+   "params": {
+    "bg": "#fef2e5"
+   },
+   "palette": [
+    "#f77f00",
+    "#52d985",
+    "#468c8a",
+    "#fef2e5"
+   ],
+   "palette_src": "words+derived",
+   "rule": "row:lowpoly",
+   "seed": 3333807132
+  },
+  {
+   "source": "skill",
+   "slug": "aarti-video",
+   "name": "Aarti video",
+   "category": "Animated videos",
+   "family": "ornate-folk",
+   "params": {
+    "bg": "#fdf7ed"
+   },
+   "palette": [
+    "#e9b44c",
+    "#52d99b",
+    "#46828c",
+    "#fdf7ed"
+   ],
+   "palette_src": "words+derived",
+   "rule": "skill-row:folk",
+   "seed": 2815142593
+  },
+  {
+   "source": "skill",
+   "slug": "anime-doodle-lyrics",
+   "name": "Anime doodle lyrics",
+   "category": "Lyric videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#14213d",
+    "#ff6fa5",
+    "#fbe9e9"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:anime",
+   "seed": 677562783
+  },
+  {
+   "source": "skill",
+   "slug": "anime-fight",
+   "name": "Anime fight",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#fef0ec"
+   },
+   "palette": [
+    "#f26a3d",
+    "#d95258",
+    "#8c6d46",
+    "#fef0ec"
+   ],
+   "palette_src": "words+derived",
+   "rule": "skill-row:anime",
+   "seed": 135567047
+  },
+  {
+   "source": "skill",
+   "slug": "anime-reel",
+   "name": "Anime reel",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#fce9ea"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#fce9ea"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:anime",
+   "seed": 3334956075
+  },
+  {
+   "source": "skill",
+   "slug": "baba-pusho",
+   "name": "Baba Pusho",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#f4801f",
+    "#e9b44c",
+    "#ffd23f",
+    "#d9c7a3",
+    "#fbe9e9"
+   ],
+   "palette_src": "words",
+   "rule": "category:Animated videos",
+   "seed": 4102816043
+  },
+  {
+   "source": "skill",
+   "slug": "bairan-style",
+   "name": "Bairan style",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "bg": "#fdf7ed"
+   },
+   "palette": [
+    "#e9b44c",
+    "#2d9d5b",
+    "#2f6fdb",
+    "#d9c7a3",
+    "#8d99ae",
+    "#fdf7ed"
+   ],
+   "palette_src": "words",
+   "rule": "unmatched",
+   "seed": 3921551450
+  },
+  {
+   "source": "skill",
+   "slug": "beat-transition-edit",
+   "name": "Beat transition edit",
+   "category": "Trend edits",
+   "family": "contour-map",
+   "params": {
+    "bg": "#f5fbee"
+   },
+   "palette": [
+    "#9ad952",
+    "#468c4b",
+    "#8f45e6",
+    "#f5fbee"
+   ],
+   "palette_src": "derived",
+   "rule": "row:contour",
+   "seed": 3918484989
+  },
+  {
+   "source": "skill",
+   "slug": "blueprint-explainer",
+   "name": "Blueprint explainer",
+   "category": "Animated videos",
+   "family": "blueprint-line",
+   "params": {
+    "bg": "#eaf1fb"
+   },
+   "palette": [
+    "#2f6fdb",
+    "#ffd23f",
+    "#e3242b",
+    "#ffd400",
+    "#eaf1fb"
+   ],
+   "palette_src": "hex",
+   "rule": "row:blueprint",
+   "seed": 441046952
+  },
+  {
+   "source": "skill",
+   "slug": "breaking-news",
+   "name": "Breaking news",
+   "category": "Looks",
+   "family": "crt-screen",
+   "params": {
+    "variant": "phone",
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#52afd9",
+    "#464c8c",
+    "#fbe9e9"
+   ],
+   "palette_src": "words+derived",
+   "rule": "skill-row:phone",
+   "seed": 3129334716
+  },
+  {
+   "source": "skill",
+   "slug": "breakup-chat-lyrics",
+   "name": "Breakup chat lyrics",
+   "category": "Lyric videos",
+   "family": "crt-screen",
+   "params": {
+    "variant": "phone",
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#ff6fa5",
+    "#8d99ae",
+    "#fbe9e9"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:phone",
+   "seed": 268370655
+  },
+  {
+   "source": "skill",
+   "slug": "business-short-form-reels",
+   "name": "Business short-form reel",
+   "category": "Reel formats",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false,
+    "bg": "#f3fbee"
+   },
+   "palette": [
+    "#84d952",
+    "#468c56",
+    "#aa45e6",
+    "#f3fbee"
+   ],
+   "palette_src": "derived",
+   "rule": "category:Reel formats",
+   "seed": 150719360
+  },
+  {
+   "source": "skill",
+   "slug": "cinema-scope",
+   "name": "Cinema scope",
+   "category": "Looks",
+   "family": "film-grade",
+   "params": {
+    "variant": "tealorange",
+    "grain": 4,
+    "scratches": 0,
+    "bg": "#eefbfa"
+   },
+   "palette": [
+    "#52d9c9",
+    "#466b8c",
+    "#e64558",
+    "#eefbfa"
+   ],
+   "palette_src": "derived",
+   "rule": "row:film",
+   "seed": 3887815913
+  },
+  {
+   "source": "skill",
+   "slug": "comic-halftone",
+   "name": "Comic halftone",
+   "category": "Looks",
+   "family": "halftone-comic",
+   "params": {
+    "bg": "#faeefb"
+   },
+   "palette": [
+    "#c952d9",
+    "#8c466a",
+    "#58e645",
+    "#faeefb"
+   ],
+   "palette_src": "derived",
+   "rule": "row:halftone",
+   "seed": 1097244633
+  },
+  {
+   "source": "skill",
+   "slug": "comic-rap-video",
+   "name": "Comic rap video",
+   "category": "Animated videos",
+   "family": "halftone-comic",
+   "params": {
+    "bg": "#220606"
+   },
+   "palette": [
+    "#d62828",
+    "#f1e3c8",
+    "#ffd23f",
+    "#2d9d5b",
+    "#7b2cbf",
+    "#220606"
+   ],
+   "palette_src": "words",
+   "rule": "row:halftone",
+   "seed": 3245688544
+  },
+  {
+   "source": "skill",
+   "slug": "comic-reel",
+   "name": "Comic book reel",
+   "category": "Animated videos",
+   "family": "halftone-comic",
+   "params": {
+    "bg": "#fce9ea"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#f77f00",
+    "#ffd23f",
+    "#2d9d5b",
+    "#fce9ea"
+   ],
+   "palette_src": "hex",
+   "rule": "row:halftone",
+   "seed": 1846776455
+  },
+  {
+   "source": "skill",
+   "slug": "crayon-carousel",
+   "name": "Crayon carousel",
+   "category": "Trend edits",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "cpencil",
+    "bg": "#fbeef8"
+   },
+   "palette": [
+    "#d952ba",
+    "#8c4652",
+    "#45e669",
+    "#fbeef8"
+   ],
+   "palette_src": "derived",
+   "rule": "skill-row:colored-pencil",
+   "seed": 448130586
+  },
+  {
+   "source": "skill",
+   "slug": "daksh-ai",
+   "name": "Daksh AI (starter edition) \u2014 by Daksh AI",
+   "category": "Animated videos (with engine)",
+   "family": "flat-vector",
+   "params": {
+    "bg": "#eef9fb"
+   },
+   "palette": [
+    "#52c1d9",
+    "#46568c",
+    "#e66145",
+    "#eef9fb"
+   ],
+   "palette_src": "derived",
+   "rule": "unmatched",
+   "seed": 3141113982
+  },
+  {
+   "source": "skill",
+   "slug": "dark-red-timeline-motion-graphics",
+   "name": "Dark red timeline",
+   "category": "Edit styles",
+   "family": "film-grade",
+   "params": {
+    "variant": "gritty",
+    "grain": 9,
+    "scratches": 3,
+    "letterbox": false,
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#d6d952",
+    "#618c46",
+    "#fbe9e9"
+   ],
+   "palette_src": "words+derived",
+   "rule": "skill-row:crime",
+   "seed": 1486912154
+  },
+  {
+   "source": "skill",
+   "slug": "depth-ui-reel",
+   "name": "Depth UI reel",
+   "category": "Reel formats",
+   "family": "crt-screen",
+   "params": {
+    "variant": "phone",
+    "bg": "#eefbf3"
+   },
+   "palette": [
+    "#52d98c",
+    "#468a8c",
+    "#e645a0",
+    "#eefbf3"
+   ],
+   "palette_src": "derived",
+   "rule": "skill-row:phone",
+   "seed": 1872683035
+  },
+  {
+   "source": "skill",
+   "slug": "educational-youtube-editor",
+   "name": "Educational YouTube editor",
+   "category": "Reel formats",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false,
+    "bg": "#eef4fb"
+   },
+   "palette": [
+    "#5293d9",
+    "#4f468c",
+    "#e69945",
+    "#eef4fb"
+   ],
+   "palette_src": "derived",
+   "rule": "category:Reel formats",
+   "seed": 1066956031
+  },
+  {
+   "source": "skill",
+   "slug": "flicker-edit",
+   "name": "Flicker edit",
+   "category": "Trend edits",
+   "family": "flat-vector",
+   "params": {
+    "bg": "#fef0ec"
+   },
+   "palette": [
+    "#f26a3d",
+    "#8fd952",
+    "#468c51",
+    "#fef0ec"
+   ],
+   "palette_src": "words+derived",
+   "rule": "row:flat",
+   "seed": 4009762625
+  },
+  {
+   "source": "skill",
+   "slug": "glass-stat-card",
+   "name": "Glass stat card",
+   "category": "Motion effects",
+   "family": "crt-screen",
+   "params": {
+    "variant": "phone",
+    "bg": "#eefbf1"
+   },
+   "palette": [
+    "#52d974",
+    "#468c82",
+    "#e645bd",
+    "#eefbf1"
+   ],
+   "palette_src": "derived",
+   "rule": "skill-row:phone",
+   "seed": 2290747247
+  },
+  {
+   "source": "skill",
+   "slug": "glass-to-neon-lyrics",
+   "name": "Glass to neon lyrics",
+   "category": "Lyric videos",
+   "family": "neon-glow",
+   "params": {
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#ff6fa5",
+    "#fbe9e9"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:neon",
+   "seed": 4180787238
+  },
+  {
+   "source": "skill",
+   "slug": "glow-lyrics",
+   "name": "Glow lyrics",
+   "category": "Lyric videos",
+   "family": "neon-glow",
+   "params": {
+    "bg": "#fdf7ed"
+   },
+   "palette": [
+    "#e9b44c",
+    "#7b2cbf",
+    "#8e5bd8",
+    "#d6249f",
+    "#ff6fa5",
+    "#fdf7ed"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:neon",
+   "seed": 3357610906
+  },
+  {
+   "source": "skill",
+   "slug": "hindi-lyric-video",
+   "name": "Hindi lyric video",
+   "category": "Animated videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#fce9ea"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#fce9ea"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:lyric",
+   "seed": 2729489391
+  },
+  {
+   "source": "skill",
+   "slug": "hindi-pastel-reel-edit",
+   "name": "Hindi pastel reel",
+   "category": "Edit styles",
+   "family": "flat-vector",
+   "params": {
+    "variant": "pastel",
+    "bg": "#f4fbee"
+   },
+   "palette": [
+    "#8dd952",
+    "#468c52",
+    "#a045e6",
+    "#f4fbee"
+   ],
+   "palette_src": "derived",
+   "rule": "skill-row:kids",
+   "seed": 2279334457
+  },
+  {
+   "source": "skill",
+   "slug": "ink-line-lyrics",
+   "name": "Ink line lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#f6e8e8"
+   },
+   "palette": [
+    "#a4161a",
+    "#e9b44c",
+    "#14213d",
+    "#3f37c9",
+    "#f6e8e8"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:lyric",
+   "seed": 54625006
+  },
+  {
+   "source": "skill",
+   "slug": "instagram-ui-hinglish",
+   "name": "Instagram UI (Hinglish)",
+   "category": "Edit styles",
+   "family": "crt-screen",
+   "params": {
+    "variant": "phone",
+    "bg": "#fbf6ee"
+   },
+   "palette": [
+    "#d9a352",
+    "#7e8c46",
+    "#4585e6",
+    "#fbf6ee"
+   ],
+   "palette_src": "derived",
+   "rule": "skill-row:phone",
+   "seed": 1329727763
+  },
+  {
+   "source": "skill",
+   "slug": "iphone-style-by-daksh-ai",
+   "name": "iPhone style",
+   "category": "Edit styles",
+   "family": "crt-screen",
+   "params": {
+    "variant": "phone",
+    "bg": "#fbeef1"
+   },
+   "palette": [
+    "#d95276",
+    "#8c5e46",
+    "#45e6bb",
+    "#fbeef1"
+   ],
+   "palette_src": "derived",
+   "rule": "skill-row:phone",
+   "seed": 3354108550
+  },
+  {
+   "source": "skill",
+   "slug": "katha-video",
+   "name": "Katha video",
+   "category": "Animated videos",
+   "family": "ornate-folk",
+   "params": {
+    "bg": "#fce9ea"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#e9b44c",
+    "#fce9ea"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:folk",
+   "seed": 171037177
+  },
+  {
+   "source": "skill",
+   "slug": "kids-story",
+   "name": "Kids story",
+   "category": "Animated videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "pastel",
+    "bg": "#eaf5ef"
+   },
+   "palette": [
+    "#2d9d5b",
+    "#d9ad52",
+    "#798c46",
+    "#eaf5ef"
+   ],
+   "palette_src": "words+derived",
+   "rule": "skill-row:kids",
+   "seed": 362660269
+  },
+  {
+   "source": "skill",
+   "slug": "kinetic-lyrics",
+   "name": "Kinetic lyrics",
+   "category": "Animated videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#240607"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#ff6fa5",
+    "#240607"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:lyric",
+   "seed": 3267132216
+  },
+  {
+   "source": "skill",
+   "slug": "kinetic-talking-head-edit",
+   "name": "Kinetic talking head",
+   "category": "Edit styles",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#eaf5ef"
+   },
+   "palette": [
+    "#2d9d5b",
+    "#f1e3c8",
+    "#eaf5ef"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:lyric",
+   "seed": 150655927
+  },
+  {
+   "source": "skill",
+   "slug": "latent-comic",
+   "name": "Latent comic",
+   "category": "Animated videos",
+   "family": "halftone-comic",
+   "params": {
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#2f6fdb",
+    "#fbe9e9"
+   ],
+   "palette_src": "words",
+   "rule": "row:halftone",
+   "seed": 1812741161
+  },
+  {
+   "source": "skill",
+   "slug": "latent-reel",
+   "name": "Latent-style roast reel",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#240607"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#ffd23f",
+    "#240607"
+   ],
+   "palette_src": "hex",
+   "rule": "category:Animated videos",
+   "seed": 1209281383
+  },
+  {
+   "source": "skill",
+   "slug": "led-matrix-text",
+   "name": "LED matrix text",
+   "category": "Motion effects",
+   "family": "pixel-art",
+   "params": {
+    "grid": 12,
+    "bg": "#fbf8ee"
+   },
+   "palette": [
+    "#d9b752",
+    "#748c46",
+    "#456de6",
+    "#fbf8ee"
+   ],
+   "palette_src": "derived",
+   "rule": "row:matrix",
+   "seed": 184854942
+  },
+  {
+   "source": "skill",
+   "slug": "lyric-video",
+   "name": "Crayon lyric video",
+   "category": "Animated videos",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "cpencil",
+    "bg": "#fce9ea"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#14213d",
+    "#fce9ea"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:colored-pencil",
+   "seed": 645491098
+  },
+  {
+   "source": "skill",
+   "slug": "madhubani-kahani",
+   "name": "Madhubani kahani",
+   "category": "Animated videos",
+   "family": "ornate-folk",
+   "params": {
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#ffd23f",
+    "#ffd400",
+    "#2d9d5b",
+    "#3f37c9",
+    "#fbe9e9"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:folk",
+   "seed": 1872667222
+  },
+  {
+   "source": "skill",
+   "slug": "madira-peekar-soo-gaye",
+   "name": "Madira peekar soo gaye",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#eaf5ef"
+   },
+   "palette": [
+    "#2d9d5b",
+    "#7b2cbf",
+    "#eaf5ef"
+   ],
+   "palette_src": "words",
+   "rule": "category:Animated videos",
+   "seed": 3762581480
+  },
+  {
+   "source": "skill",
+   "slug": "magazine-cover",
+   "name": "Magazine cover",
+   "category": "Looks",
+   "family": "riso-screenprint",
+   "params": {
+    "bg": "#f6eefb"
+   },
+   "palette": [
+    "#a652d9",
+    "#8c467c",
+    "#81e645",
+    "#f6eefb"
+   ],
+   "palette_src": "derived",
+   "rule": "row:riso",
+   "seed": 1571783129
+  },
+  {
+   "source": "skill",
+   "slug": "match-cut",
+   "name": "Match cut",
+   "category": "Motion effects",
+   "family": "flat-vector",
+   "params": {
+    "bg": "#eefbee"
+   },
+   "palette": [
+    "#52d953",
+    "#468c71",
+    "#e645e4",
+    "#eefbee"
+   ],
+   "palette_src": "derived",
+   "rule": "row:flat",
+   "seed": 1557271070
+  },
+  {
+   "source": "skill",
+   "slug": "maut-ke-bare-mai-sochte-ho",
+   "name": "Maut ke bare mai sochte ho",
+   "category": "Animated videos",
+   "family": "film-grade",
+   "params": {
+    "variant": "gritty",
+    "grain": 9,
+    "scratches": 3,
+    "letterbox": false,
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#ffd23f",
+    "#2f6fdb",
+    "#fbe9e9"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:crime",
+   "seed": 404914522
+  },
+  {
+   "source": "skill",
+   "slug": "miniature-painting-lyrics",
+   "name": "Miniature painting lyrics",
+   "category": "Lyric videos",
+   "family": "ornate-folk",
+   "params": {
+    "bg": "#081223"
+   },
+   "palette": [
+    "#2f6fdb",
+    "#ff6fa5",
+    "#ffd23f",
+    "#e56b8f",
+    "#f1e3c8",
+    "#081223"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:folk",
+   "seed": 2881659305
+  },
+  {
+   "source": "skill",
+   "slug": "minimal-love-lyrics",
+   "name": "Minimal love lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#f0e8e9"
+   },
+   "palette": [
+    "#6d1a22",
+    "#d952a5",
+    "#8c4647",
+    "#f0e8e9"
+   ],
+   "palette_src": "words+derived",
+   "rule": "skill-row:lyric",
+   "seed": 1381597018
+  },
+  {
+   "source": "skill",
+   "slug": "minimal-lyrics",
+   "name": "Minimal lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#251d0c"
+   },
+   "palette": [
+    "#e9b44c",
+    "#e56b8f",
+    "#8d99ae",
+    "#251d0c"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:lyric",
+   "seed": 1057414514
+  },
+  {
+   "source": "skill",
+   "slug": "mirzapur-video",
+   "name": "Mirzapur video",
+   "category": "Animated videos",
+   "family": "film-grade",
+   "params": {
+    "variant": "gritty",
+    "grain": 9,
+    "scratches": 3,
+    "letterbox": false,
+    "bg": "#07190f"
+   },
+   "palette": [
+    "#2d9d5b",
+    "#2f6fdb",
+    "#7b2cbf",
+    "#f1e3c8",
+    "#07190f"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:crime",
+   "seed": 3922326258
+  },
+  {
+   "source": "skill",
+   "slug": "neon-lyrics",
+   "name": "Neon lyrics",
+   "category": "Lyric videos",
+   "family": "neon-glow",
+   "params": {
+    "bg": "#fffbec"
+   },
+   "palette": [
+    "#ffd23f",
+    "#7b2cbf",
+    "#ff6fa5",
+    "#fffbec"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:neon",
+   "seed": 2779330595
+  },
+  {
+   "source": "skill",
+   "slug": "neon-outline",
+   "name": "Neon outline",
+   "category": "Looks",
+   "family": "neon-glow",
+   "params": {
+    "bg": "#eefbf4"
+   },
+   "palette": [
+    "#52d994",
+    "#46868c",
+    "#e64597",
+    "#eefbf4"
+   ],
+   "palette_src": "derived",
+   "rule": "skill-row:neon",
+   "seed": 4105975375
+  },
+  {
+   "source": "skill",
+   "slug": "news-report",
+   "name": "Tech news report",
+   "category": "Animated videos",
+   "family": "crt-screen",
+   "params": {
+    "variant": "phone",
+    "bg": "#220606"
+   },
+   "palette": [
+    "#d62828",
+    "#242021",
+    "#ffd400",
+    "#f77f00",
+    "#220606"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:phone",
+   "seed": 3159737525
+  },
+  {
+   "source": "skill",
+   "slug": "night-city-lyrics",
+   "name": "Night city lyrics",
+   "category": "Lyric videos",
+   "family": "neon-glow",
+   "params": {
+    "bg": "#27110a"
+   },
+   "palette": [
+    "#f26a3d",
+    "#e9b44c",
+    "#7b2cbf",
+    "#ff6fa5",
+    "#f77f00",
+    "#27110a"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:neon",
+   "seed": 1831626394
+  },
+  {
+   "source": "skill",
+   "slug": "night-glow-lyrics",
+   "name": "Night glow lyrics",
+   "category": "Lyric videos",
+   "family": "neon-glow",
+   "params": {
+    "bg": "#081223"
+   },
+   "palette": [
+    "#2f6fdb",
+    "#8d99ae",
+    "#081223"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:neon",
+   "seed": 2656111035
+  },
+  {
+   "source": "skill",
+   "slug": "one-take-forest-lyrics",
+   "name": "One-take forest lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#fdf7ed"
+   },
+   "palette": [
+    "#e9b44c",
+    "#f1e3c8",
+    "#fdf7ed"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:lyric",
+   "seed": 82196105
+  },
+  {
+   "source": "skill",
+   "slug": "painted-beat-edit",
+   "name": "Painted beat edit",
+   "category": "Trend edits",
+   "family": "watercolor",
+   "params": {
+    "bg": "#eaf1fb"
+   },
+   "palette": [
+    "#2f6fdb",
+    "#d952d4",
+    "#8c4660",
+    "#eaf1fb"
+   ],
+   "palette_src": "words+derived",
+   "rule": "row:watercolor",
+   "seed": 446082232
+  },
+  {
+   "source": "skill",
+   "slug": "paper-cutout",
+   "name": "Paper cutout",
+   "category": "Lyric videos",
+   "family": "paper-cutout",
+   "params": {
+    "bg": "#f7eefb"
+   },
+   "palette": [
+    "#ad52d9",
+    "#8c4679",
+    "#79e645",
+    "#f7eefb"
+   ],
+   "palette_src": "derived",
+   "rule": "row:paper",
+   "seed": 2310726373
+  },
+  {
+   "source": "skill",
+   "slug": "particle-chart",
+   "name": "Particle chart",
+   "category": "Motion effects",
+   "family": "neon-glow",
+   "params": {
+    "bg": "#eefbfb"
+   },
+   "palette": [
+    "#52d9d2",
+    "#46668c",
+    "#e6454d",
+    "#eefbfb"
+   ],
+   "palette_src": "derived",
+   "rule": "row:neon",
+   "seed": 811218049
+  },
+  {
+   "source": "skill",
+   "slug": "particle-text",
+   "name": "Particle text",
+   "category": "Motion effects",
+   "family": "neon-glow",
+   "params": {
+    "bg": "#f2fbee"
+   },
+   "palette": [
+    "#79d952",
+    "#468c5c",
+    "#b745e6",
+    "#f2fbee"
+   ],
+   "palette_src": "derived",
+   "rule": "row:neon",
+   "seed": 818532755
+  },
+  {
+   "source": "skill",
+   "slug": "party-lyrics",
+   "name": "Party lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#fdf7ed"
+   },
+   "palette": [
+    "#e9b44c",
+    "#d62828",
+    "#b9a3e8",
+    "#14865a",
+    "#fdf7ed"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:lyric",
+   "seed": 2946090683
+  },
+  {
+   "source": "skill",
+   "slug": "personal-broll-library",
+   "name": "Personal B-roll library",
+   "category": "Reel formats",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false,
+    "bg": "#220d23"
+   },
+   "palette": [
+    "#d252d9",
+    "#8c4666",
+    "#4de645",
+    "#220d23"
+   ],
+   "palette_src": "derived",
+   "rule": "category:Reel formats",
+   "seed": 2991958374
+  },
+  {
+   "source": "skill",
+   "slug": "personal-explainer",
+   "name": "Personal explainer",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#fce9ea"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#fce9ea"
+   ],
+   "palette_src": "hex",
+   "rule": "category:Animated videos",
+   "seed": 960081975
+  },
+  {
+   "source": "skill",
+   "slug": "personal-short-form-reels",
+   "name": "Personal short-form reel",
+   "category": "Reel formats",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false,
+    "bg": "#f1eefb"
+   },
+   "palette": [
+    "#7252d9",
+    "#81468c",
+    "#bfe645",
+    "#f1eefb"
+   ],
+   "palette_src": "derived",
+   "rule": "category:Reel formats",
+   "seed": 3191002272
+  },
+  {
+   "source": "skill",
+   "slug": "phone-chat-lyrics",
+   "name": "Phone chat lyrics",
+   "category": "Lyric videos",
+   "family": "crt-screen",
+   "params": {
+    "variant": "phone",
+    "bg": "#251d0c"
+   },
+   "palette": [
+    "#e9b44c",
+    "#f26a3d",
+    "#d62828",
+    "#2f6fdb",
+    "#8d99ae",
+    "#251d0c"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:phone",
+   "seed": 2492897
+  },
+  {
+   "source": "skill",
+   "slug": "pink-spotify-clip-lyrics",
+   "name": "Pink Spotify clip lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "duotone",
+    "bg": "#fff1f6"
+   },
+   "palette": [
+    "#ff6fa5",
+    "#e56b8f",
+    "#fff1f6"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:duotone",
+   "seed": 1391722651
+  },
+  {
+   "source": "skill",
+   "slug": "podcast-cartoon",
+   "name": "Podcast cartoon",
+   "category": "Animated videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "pastel",
+    "bg": "#eeeffb"
+   },
+   "palette": [
+    "#525bd9",
+    "#6b468c",
+    "#e6db45",
+    "#eeeffb"
+   ],
+   "palette_src": "derived",
+   "rule": "skill-row:kids",
+   "seed": 2095801921
+  },
+  {
+   "source": "skill",
+   "slug": "podcast-comic",
+   "name": "Podcast comic",
+   "category": "Animated videos",
+   "family": "halftone-comic",
+   "params": {
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#d9a052",
+    "#808c46",
+    "#fbe9e9"
+   ],
+   "palette_src": "words+derived",
+   "rule": "row:halftone",
+   "seed": 2102208758
+  },
+  {
+   "source": "skill",
+   "slug": "podcast-explainer",
+   "name": "Podcast explainer",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#fce9ea"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#ffd23f",
+    "#fce9ea"
+   ],
+   "palette_src": "hex",
+   "rule": "category:Animated videos",
+   "seed": 147329652
+  },
+  {
+   "source": "skill",
+   "slug": "podcast-reel-edit",
+   "name": "Podcast reel edit",
+   "category": "Edit styles",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false,
+    "bg": "#fffbec"
+   },
+   "palette": [
+    "#ffd23f",
+    "#b3d952",
+    "#4e8c46",
+    "#fffbec"
+   ],
+   "palette_src": "words+derived",
+   "rule": "category:Edit styles",
+   "seed": 2563669975
+  },
+  {
+   "source": "skill",
+   "slug": "price-tag-zoom",
+   "name": "Price-tag zoom",
+   "category": "Motion effects",
+   "family": "flat-vector",
+   "params": {
+    "bg": "#fbf4ee"
+   },
+   "palette": [
+    "#d99052",
+    "#888c46",
+    "#459ce6",
+    "#fbf4ee"
+   ],
+   "palette_src": "derived",
+   "rule": "row:flat",
+   "seed": 4168323974
+  },
+  {
+   "source": "skill",
+   "slug": "pusho-reel",
+   "name": "Pusho reel",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#fce9ea"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#f4801f",
+    "#ffd23f",
+    "#f26a3d",
+    "#fce9ea"
+   ],
+   "palette_src": "hex",
+   "rule": "category:Animated videos",
+   "seed": 2671302366
+  },
+  {
+   "source": "skill",
+   "slug": "ranking-format",
+   "name": "Ranking / tier list",
+   "category": "Reel formats",
+   "family": "flat-vector",
+   "params": {
+    "bg": "#eefbee"
+   },
+   "palette": [
+    "#56d952",
+    "#468c6e",
+    "#e145e6",
+    "#eefbee"
+   ],
+   "palette_src": "derived",
+   "rule": "row:flat",
+   "seed": 2232332871
+  },
+  {
+   "source": "skill",
+   "slug": "rap-video",
+   "name": "Rap video",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#220606"
+   },
+   "palette": [
+    "#d62828",
+    "#527ed9",
+    "#59468c",
+    "#220606"
+   ],
+   "palette_src": "words+derived",
+   "rule": "category:Animated videos",
+   "seed": 2493357803
+  },
+  {
+   "source": "skill",
+   "slug": "red-kinetic-collage-edit",
+   "name": "Red kinetic collage",
+   "category": "Edit styles",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#d952bd",
+    "#8c4654",
+    "#fbe9e9"
+   ],
+   "palette_src": "words+derived",
+   "rule": "skill-row:lyric",
+   "seed": 2344164446
+  },
+  {
+   "source": "skill",
+   "slug": "red-rap-lyrics",
+   "name": "Red rap lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#220606"
+   },
+   "palette": [
+    "#d62828",
+    "#8d99ae",
+    "#220606"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:lyric",
+   "seed": 291861870
+  },
+  {
+   "source": "skill",
+   "slug": "red-silhouette-lyrics",
+   "name": "Red silhouette lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#220606"
+   },
+   "palette": [
+    "#d62828",
+    "#2d9d5b",
+    "#f77f00",
+    "#1f2622",
+    "#e0462e",
+    "#220606"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:lyric",
+   "seed": 1000402562
+  },
+  {
+   "source": "skill",
+   "slug": "red-sun-lyrics",
+   "name": "Red sun lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#220606"
+   },
+   "palette": [
+    "#d62828",
+    "#a4161a",
+    "#3f37c9",
+    "#141a78",
+    "#0d1158",
+    "#220606"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:lyric",
+   "seed": 2710345716
+  },
+  {
+   "source": "skill",
+   "slug": "rgb-glitch-live",
+   "name": "RGB glitch live",
+   "category": "Looks",
+   "family": "glitch",
+   "params": {
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#2f6fdb",
+    "#fbe9e9"
+   ],
+   "palette_src": "words",
+   "rule": "row:glitch",
+   "seed": 1881829171
+  },
+  {
+   "source": "skill",
+   "slug": "scribble-edit",
+   "name": "Scribble edit",
+   "category": "Trend edits",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil",
+    "bg": "#fbeeef"
+   },
+   "palette": [
+    "#d9525c",
+    "#8c6b46",
+    "#45e6da",
+    "#fbeeef"
+   ],
+   "palette_src": "derived",
+   "rule": "skill-row:sketch",
+   "seed": 3769787312
+  },
+  {
+   "source": "skill",
+   "slug": "shadow-puppet",
+   "name": "Shadow puppet",
+   "category": "Animated videos",
+   "family": "silhouette-puppet",
+   "params": {
+    "bg": "#fef2e5"
+   },
+   "palette": [
+    "#f77f00",
+    "#d62828",
+    "#fef2e5"
+   ],
+   "palette_src": "words",
+   "rule": "row:silhouette",
+   "seed": 1454688506
+  },
+  {
+   "source": "skill",
+   "slug": "shutter-stack",
+   "name": "Shutter stack",
+   "category": "Motion effects",
+   "family": "flat-vector",
+   "params": {
+    "bg": "#fbeef6"
+   },
+   "palette": [
+    "#d952a3",
+    "#8c4646",
+    "#45e685",
+    "#fbeef6"
+   ],
+   "palette_src": "derived",
+   "rule": "row:flat",
+   "seed": 2066817082
+  },
+  {
+   "source": "skill",
+   "slug": "sketch-doodle-edit",
+   "name": "Sketch doodle edit",
+   "category": "Trend edits",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil",
+    "bg": "#f4fbee"
+   },
+   "palette": [
+    "#95d952",
+    "#468c4e",
+    "#9645e6",
+    "#f4fbee"
+   ],
+   "palette_src": "derived",
+   "rule": "skill-row:sketch",
+   "seed": 494235227
+  },
+  {
+   "source": "skill",
+   "slug": "sketch-music-video",
+   "name": "Sketch music video",
+   "category": "Animated videos",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil",
+    "bg": "#240607"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#8d99ae",
+    "#240607"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:sketch",
+   "seed": 3740689639
+  },
+  {
+   "source": "skill",
+   "slug": "sketch-to-motion",
+   "name": "Sketch to motion graphic",
+   "category": "Animated videos",
+   "family": "pencil-crayon-charcoal",
+   "params": {
+    "variant": "pencil",
+    "bg": "#fce9ea"
+   },
+   "palette": [
+    "#e3242b",
+    "#ffd400",
+    "#fce9ea"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:sketch",
+   "seed": 3822067953
+  },
+  {
+   "source": "skill",
+   "slug": "spotify-particle-lyrics",
+   "name": "Spotify particle lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "duotone",
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#e9b44c",
+    "#6d1a22",
+    "#fbe9e9"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:duotone",
+   "seed": 4243262135
+  },
+  {
+   "source": "skill",
+   "slug": "street-interview",
+   "name": "Street interview",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#170d23"
+   },
+   "palette": [
+    "#8f52d9",
+    "#8c4689",
+    "#9de645",
+    "#170d23"
+   ],
+   "palette_src": "derived",
+   "rule": "category:Animated videos",
+   "seed": 995151150
+  },
+  {
+   "source": "skill",
+   "slug": "talking-head-edit",
+   "name": "Talking-head edit",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#eaf1fb"
+   },
+   "palette": [
+    "#2f6fdb",
+    "#1f3a2c",
+    "#a8ecfc",
+    "#2d9d5b",
+    "#eaf1fb"
+   ],
+   "palette_src": "hex",
+   "rule": "category:Animated videos",
+   "seed": 3943687896
+  },
+  {
+   "source": "skill",
+   "slug": "titan-anime",
+   "name": "Titan anime episode",
+   "category": "Animated videos",
+   "family": "cel-anime",
+   "params": {
+    "bg": "#eaf5ef"
+   },
+   "palette": [
+    "#2d9d5b",
+    "#e3242b",
+    "#ffd400",
+    "#7f5539",
+    "#f26a3d",
+    "#eaf5ef"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:anime",
+   "seed": 468327113
+  },
+  {
+   "source": "skill",
+   "slug": "triptych-timecode",
+   "name": "Triptych timecode",
+   "category": "Looks",
+   "family": "flat-vector",
+   "params": {
+    "bg": "#fbeefa"
+   },
+   "palette": [
+    "#d952cd",
+    "#8c465c",
+    "#45e653",
+    "#fbeefa"
+   ],
+   "palette_src": "derived",
+   "rule": "row:flat",
+   "seed": 3882483592
+  },
+  {
+   "source": "skill",
+   "slug": "watercolor-lyrics",
+   "name": "Watercolor lyrics",
+   "category": "Lyric videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "lyric",
+    "bg": "#f0e8e9"
+   },
+   "palette": [
+    "#6d1a22",
+    "#7f5539",
+    "#f0e8e9"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:lyric",
+   "seed": 891498523
+  },
+  {
+   "source": "skill",
+   "slug": "watercolor-map",
+   "name": "Watercolor map journey",
+   "category": "Animated videos",
+   "family": "watercolor",
+   "params": {
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#d96252",
+    "#8c7946",
+    "#fbe9e9"
+   ],
+   "palette_src": "words+derived",
+   "rule": "row:watercolor",
+   "seed": 396512539
+  },
+  {
+   "source": "skill",
+   "slug": "woof-woof",
+   "name": "Woof woof",
+   "category": "Animated videos",
+   "family": "flat-vector",
+   "params": {
+    "variant": "pastel",
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#7b2cbf",
+    "#fbe9e9"
+   ],
+   "palette_src": "words",
+   "rule": "skill-row:kids",
+   "seed": 2222319678
+  },
+  {
+   "source": "skill",
+   "slug": "youtube-clips",
+   "name": "YouTube clips",
+   "category": "Reel formats",
+   "family": "film-grade",
+   "params": {
+    "variant": "vintage",
+    "grain": 5,
+    "scratches": 4,
+    "letterbox": false,
+    "bg": "#fbe9e9"
+   },
+   "palette": [
+    "#d62828",
+    "#73d952",
+    "#468c5f",
+    "#fbe9e9"
+   ],
+   "palette_src": "words+derived",
+   "rule": "category:Reel formats",
+   "seed": 2461167154
+  },
+  {
+   "source": "own",
+   "slug": "living-painting",
+   "name": "Living Painting",
+   "category": "Own",
+   "family": "oil-impasto",
+   "params": {
+    "bg": "#220606"
+   },
+   "palette": [
+    "#d62828",
+    "#2ec4d6",
+    "#2f6fdb",
+    "#9fd3ff",
+    "#ffd400",
+    "#220606"
+   ],
+   "palette_src": "hex",
+   "rule": "row:oil",
+   "seed": 3944903118
+  },
+  {
+   "source": "own",
+   "slug": "rea-video",
+   "name": "Rea Video",
+   "category": "Own",
+   "family": "flat-vector",
+   "params": {
+    "bg": "#f8fbee"
+   },
+   "palette": [
+    "#b6d952",
+    "#508c46",
+    "#6f45e6",
+    "#f8fbee"
+   ],
+   "palette_src": "derived",
+   "rule": "unmatched",
+   "seed": 376435604
+  },
+  {
+   "source": "own",
+   "slug": "blender-video",
+   "name": "Blender Video",
+   "category": "Own",
+   "family": "lowpoly-miniature",
+   "params": {
+    "bg": "#fbe9f5"
+   },
+   "palette": [
+    "#d6249f",
+    "#d9529a",
+    "#8c4b46",
+    "#fbe9f5"
+   ],
+   "palette_src": "words+derived",
+   "rule": "row:lowpoly",
+   "seed": 1032492705
+  },
+  {
+   "source": "mann",
+   "slug": "ai-cinematic-shorts",
+   "name": "Ai Cinematic Shorts",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "teal-orange",
+    "grain": 5,
+    "fx_all": [
+     "letterbox"
+    ],
+    "tune": {
+     "contrast": 0.048,
+     "sat": 0.045,
+     "lift": 0.0,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#0a3842",
+    "#8c9480",
+    "#fff0bd"
+   ],
+   "palette_src": "grade preset teal-orange",
+   "rule": "mann:always grade-only",
+   "seed": 1368357264
+  },
+  {
+   "source": "mann",
+   "slug": "annotated-explainer",
+   "name": "Annotated Explainer",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "desat-doc",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.08,
+     "sat": -0.063,
+     "lift": -0.14,
+     "tint": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vig": 0.11,
+     "cap": {
+      "pos": "bottom",
+      "size": 0.045,
+      "upper": false,
+      "words": 5
+     }
+    }
+   },
+   "palette": [
+    "#1f1f24",
+    "#808082",
+    "#e0e0e0"
+   ],
+   "palette_src": "grade preset desat-doc",
+   "rule": "mann:always grade-only",
+   "seed": 3090788953
+  },
+  {
+   "source": "mann",
+   "slug": "archival-documentary",
+   "name": "Archival Documentary",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "faded-vintage",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.3,
+     "sat": -0.18,
+     "lift": -0.072,
+     "tint": [
+      0.007,
+      0.0,
+      -0.007
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#3d331f",
+    "#999175",
+    "#f5f0cc"
+   ],
+   "palette_src": "grade preset faded-vintage",
+   "rule": "mann:always grade-only",
+   "seed": 2466802839
+  },
+  {
+   "source": "mann",
+   "slug": "beat-sync-montage",
+   "name": "Beat Sync Montage",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "punchy-social",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.272,
+     "sat": 0.4,
+     "lift": 0.072,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.13
+    }
+   },
+   "palette": [
+    "#1f1f33",
+    "#8f8585",
+    "#ffebd6"
+   ],
+   "palette_src": "grade preset punchy-social",
+   "rule": "mann:always grade-only",
+   "seed": 3226900120
+  },
+  {
+   "source": "mann",
+   "slug": "bold-word-captions",
+   "name": "Bold Word Captions",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "punchy-social",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.144,
+     "sat": 0.18,
+     "lift": -0.14,
+     "tint": [
+      0.029,
+      0.0,
+      -0.029
+     ],
+     "vig": 0.08,
+     "cap": {
+      "pos": "center",
+      "size": 0.075,
+      "upper": true,
+      "words": 2
+     }
+    }
+   },
+   "palette": [
+    "#1f1f33",
+    "#8f8585",
+    "#ffebd6"
+   ],
+   "palette_src": "grade preset punchy-social",
+   "rule": "mann:always grade-only",
+   "seed": 1091079752
+  },
+  {
+   "source": "mann",
+   "slug": "chapter-title-cards",
+   "name": "Chapter Title Cards",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "warm-film",
+    "grain": 5,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.3,
+     "sat": -0.162,
+     "lift": -0.072,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#2e1f0f",
+    "#9c8769",
+    "#fff0c2"
+   ],
+   "palette_src": "grade preset warm-film",
+   "rule": "mann:always grade-only",
+   "seed": 310628842
+  },
+  {
+   "source": "mann",
+   "slug": "cinematic-broll",
+   "name": "Cinematic Broll",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "moody-dark",
+    "grain": 4,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.144,
+     "sat": 0.18,
+     "lift": 0.0,
+     "tint": [
+      -0.007,
+      0.0,
+      0.007
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#142433",
+    "#758291",
+    "#d6e0f0"
+   ],
+   "palette_src": "grade preset moody-dark",
+   "rule": "mann:always grade-only",
+   "seed": 2714125569
+  },
+  {
+   "source": "mann",
+   "slug": "clean-productivity",
+   "name": "Clean Productivity",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "bright-clean",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.112,
+     "sat": -0.09,
+     "lift": -0.14,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.11,
+     "cap": {
+      "pos": "bottom",
+      "size": 0.05,
+      "upper": false,
+      "words": 4
+     }
+    }
+   },
+   "palette": [
+    "#1f242e",
+    "#828a94",
+    "#e5f0fa"
+   ],
+   "palette_src": "grade preset bright-clean",
+   "rule": "mann:always grade-only",
+   "seed": 3763106156
+  },
+  {
+   "source": "mann",
+   "slug": "collage-mixed-media",
+   "name": "Collage Mixed Media",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "faded-vintage",
+    "grain": 6,
+    "fx_all": [
+     "stop_motion"
+    ],
+    "tune": {
+     "contrast": 0.16,
+     "sat": 0.225,
+     "lift": -0.036,
+     "tint": [
+      -0.007,
+      0.0,
+      0.007
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#3d331f",
+    "#999175",
+    "#f5f0cc"
+   ],
+   "palette_src": "grade preset faded-vintage",
+   "rule": "mann:always grade-only",
+   "seed": 3635016214
+  },
+  {
+   "source": "mann",
+   "slug": "countdown-listicle",
+   "name": "Countdown Listicle",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "punchy-social",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.048,
+     "sat": 0.045,
+     "lift": -0.108,
+     "tint": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vig": 0.08,
+     "cap": {
+      "pos": "center",
+      "size": 0.06,
+      "upper": true,
+      "words": 3
+     }
+    }
+   },
+   "palette": [
+    "#1f1f33",
+    "#8f8585",
+    "#ffebd6"
+   ],
+   "palette_src": "grade preset punchy-social",
+   "rule": "mann:always grade-only",
+   "seed": 657589392
+  },
+  {
+   "source": "mann",
+   "slug": "crime-caper-snap",
+   "name": "Crime Caper Snap",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "bleach-bypass",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.224,
+     "sat": 0.4,
+     "lift": -0.036,
+     "tint": [
+      0.036,
+      0.0,
+      -0.036
+     ],
+     "vig": 0.13
+    }
+   },
+   "palette": [
+    "#14141f",
+    "#7a7a80",
+    "#e0e0e0"
+   ],
+   "palette_src": "grade preset bleach-bypass",
+   "rule": "mann:always grade-only",
+   "seed": 3184499608
+  },
+  {
+   "source": "mann",
+   "slug": "daily-vlog-hyperlapse",
+   "name": "Daily Vlog Hyperlapse",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "punchy-social",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.08,
+     "sat": 0.09,
+     "lift": -0.036,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#1f1f33",
+    "#8f8585",
+    "#ffebd6"
+   ],
+   "palette_src": "grade preset punchy-social",
+   "rule": "mann:always grade-only",
+   "seed": 2256400289
+  },
+  {
+   "source": "mann",
+   "slug": "data-story",
+   "name": "Data Story",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "bright-clean",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.048,
+     "sat": -0.045,
+     "lift": -0.14,
+     "tint": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vig": 0.11,
+     "cap": {
+      "pos": "bottom",
+      "size": 0.05,
+      "upper": false,
+      "words": 4
+     }
+    }
+   },
+   "palette": [
+    "#1f242e",
+    "#828a94",
+    "#e5f0fa"
+   ],
+   "palette_src": "grade preset bright-clean",
+   "rule": "mann:always grade-only",
+   "seed": 655789467
+  },
+  {
+   "source": "mann",
+   "slug": "dreamlike-surreal",
+   "name": "Dreamlike Surreal",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "pastel",
+    "grain": null,
+    "fx_all": [
+     "glow"
+    ],
+    "tune": {
+     "contrast": 0.0,
+     "sat": 0.0,
+     "lift": 0.0,
+     "tint": [
+      -0.007,
+      0.0,
+      0.007
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#332e3d",
+    "#918c96",
+    "#f0ebf0"
+   ],
+   "palette_src": "grade preset pastel",
+   "rule": "mann:always grade-only",
+   "seed": 365513000
+  },
+  {
+   "source": "mann",
+   "slug": "fashion-strobe",
+   "name": "Fashion Strobe",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "bright-clean",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.3,
+     "sat": 0.4,
+     "lift": 0.072,
+     "tint": [
+      0.018,
+      0.0,
+      -0.018
+     ],
+     "vig": 0.13
+    }
+   },
+   "palette": [
+    "#1f242e",
+    "#828a94",
+    "#e5f0fa"
+   ],
+   "palette_src": "grade preset bright-clean",
+   "rule": "mann:always grade-only",
+   "seed": 1626247892
+  },
+  {
+   "source": "mann",
+   "slug": "glitch-datamosh",
+   "name": "Glitch Datamosh",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "neon-night",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.224,
+     "sat": 0.4,
+     "lift": 0.036,
+     "tint": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vig": 0.13
+    }
+   },
+   "palette": [
+    "#470a5c",
+    "#ad70b8",
+    "#ffd6ff"
+   ],
+   "palette_src": "grade preset neon-night",
+   "rule": "mann:always grade-only",
+   "seed": 4078901233
+  },
+  {
+   "source": "mann",
+   "slug": "green-screen-commentary",
+   "name": "Green Screen Commentary",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "neutral",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.0,
+     "sat": 0.0,
+     "lift": -0.14,
+     "tint": [
+      0.007,
+      0.0,
+      -0.007
+     ],
+     "vig": 0.11,
+     "cap": {
+      "pos": "center",
+      "size": 0.06,
+      "upper": false,
+      "words": 3
+     }
+    }
+   },
+   "palette": [
+    "#1f1f1f",
+    "#808080",
+    "#e0e0e0"
+   ],
+   "palette_src": "grade preset neutral",
+   "rule": "mann:always grade-only",
+   "seed": 1573564244
+  },
+  {
+   "source": "mann",
+   "slug": "history-short",
+   "name": "History Short",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "warm-film",
+    "grain": 6,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.08,
+     "sat": 0.09,
+     "lift": -0.072,
+     "tint": [
+      0.014,
+      0.0,
+      -0.014
+     ],
+     "vig": 0.08,
+     "cap": {
+      "pos": "center",
+      "size": 0.06,
+      "upper": false,
+      "words": 3
+     }
+    }
+   },
+   "palette": [
+    "#2e1f0f",
+    "#9c8769",
+    "#fff0c2"
+   ],
+   "palette_src": "grade preset warm-film",
+   "rule": "mann:always grade-only",
+   "seed": 184704713
+  },
+  {
+   "source": "mann",
+   "slug": "horror-dread",
+   "name": "Horror Dread",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "cool-night",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.08,
+     "sat": -0.063,
+     "lift": -0.036,
+     "tint": [
+      -0.007,
+      0.0,
+      0.007
+     ],
+     "vig": 0.13
+    }
+   },
+   "palette": [
+    "#051952",
+    "#6b7dad",
+    "#d1e0ff"
+   ],
+   "palette_src": "grade preset cool-night",
+   "rule": "mann:always grade-only",
+   "seed": 2078826607
+  },
+  {
+   "source": "mann",
+   "slug": "interview-broll-doc",
+   "name": "Interview Broll Doc",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "warm-film",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.16,
+     "sat": -0.108,
+     "lift": -0.108,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08,
+     "cap": {
+      "pos": "bottom",
+      "size": 0.045,
+      "upper": false,
+      "words": 5
+     }
+    }
+   },
+   "palette": [
+    "#2e1f0f",
+    "#9c8769",
+    "#fff0c2"
+   ],
+   "palette_src": "grade preset warm-film",
+   "rule": "mann:always grade-only",
+   "seed": 1613012194
+  },
+  {
+   "source": "mann",
+   "slug": "kinetic-comedy-montage",
+   "name": "Kinetic Comedy Montage",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "punchy-social",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.288,
+     "sat": 0.4,
+     "lift": -0.036,
+     "tint": [
+      0.054,
+      0.0,
+      -0.054
+     ],
+     "vig": 0.17
+    }
+   },
+   "palette": [
+    "#1f1f33",
+    "#8f8585",
+    "#ffebd6"
+   ],
+   "palette_src": "grade preset punchy-social",
+   "rule": "mann:always grade-only",
+   "seed": 2358093278
+  },
+  {
+   "source": "mann",
+   "slug": "kinetic-typography",
+   "name": "Kinetic Typography",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "neutral",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.24,
+     "sat": 0.4,
+     "lift": -0.072,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.13,
+     "cap": {
+      "pos": "center",
+      "size": 0.1,
+      "upper": true,
+      "words": 1
+     }
+    }
+   },
+   "palette": [
+    "#1f1f1f",
+    "#808080",
+    "#e0e0e0"
+   ],
+   "palette_src": "grade preset neutral",
+   "rule": "mann:always grade-only",
+   "seed": 1778876522
+  },
+  {
+   "source": "mann",
+   "slug": "map-desk-explainer",
+   "name": "Map Desk Explainer",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "warm-film",
+    "grain": 5,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.0,
+     "sat": 0.0,
+     "lift": -0.14,
+     "tint": [
+      0.018,
+      0.0,
+      -0.018
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#2e1f0f",
+    "#9c8769",
+    "#fff0c2"
+   ],
+   "palette_src": "grade preset warm-film",
+   "rule": "mann:always grade-only",
+   "seed": 1252873883
+  },
+  {
+   "source": "mann",
+   "slug": "masala-hero-entry",
+   "name": "Masala Hero Entry",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "teal-orange",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.192,
+     "sat": 0.315,
+     "lift": 0.036,
+     "tint": [
+      0.018,
+      0.0,
+      -0.018
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#0a3842",
+    "#8c9480",
+    "#fff0bd"
+   ],
+   "palette_src": "grade preset teal-orange",
+   "rule": "mann:always grade-only",
+   "seed": 1332806616
+  },
+  {
+   "source": "mann",
+   "slug": "mass-elevation",
+   "name": "Mass Elevation",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "moody-dark",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.24,
+     "sat": 0.4,
+     "lift": 0.072,
+     "tint": [
+      0.036,
+      0.0,
+      -0.036
+     ],
+     "vig": 0.13
+    }
+   },
+   "palette": [
+    "#142433",
+    "#758291",
+    "#d6e0f0"
+   ],
+   "palette_src": "grade preset moody-dark",
+   "rule": "mann:always grade-only",
+   "seed": 1945727662
+  },
+  {
+   "source": "mann",
+   "slug": "meme-chaos",
+   "name": "Meme Chaos",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "punchy-social",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.256,
+     "sat": 0.4,
+     "lift": -0.072,
+     "tint": [
+      0.09,
+      0.0,
+      -0.09
+     ],
+     "vig": 0.17,
+     "cap": {
+      "pos": "center",
+      "size": 0.08,
+      "upper": true,
+      "words": 2
+     }
+    }
+   },
+   "palette": [
+    "#1f1f33",
+    "#8f8585",
+    "#ffebd6"
+   ],
+   "palette_src": "grade preset punchy-social",
+   "rule": "mann:always grade-only",
+   "seed": 1815328486
+  },
+  {
+   "source": "mann",
+   "slug": "music-video-performance",
+   "name": "Music Video Performance",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "neon-night",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.16,
+     "sat": 0.225,
+     "lift": 0.108,
+     "tint": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#470a5c",
+    "#ad70b8",
+    "#ffd6ff"
+   ],
+   "palette_src": "grade preset neon-night",
+   "rule": "mann:always grade-only",
+   "seed": 915727147
+  },
+  {
+   "source": "mann",
+   "slug": "news-explainer-short",
+   "name": "News Explainer Short",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "punchy-social",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.08,
+     "sat": 0.09,
+     "lift": -0.14,
+     "tint": [
+      0.018,
+      0.0,
+      -0.018
+     ],
+     "vig": 0.08,
+     "cap": {
+      "pos": "center",
+      "size": 0.06,
+      "upper": false,
+      "words": 3
+     }
+    }
+   },
+   "palette": [
+    "#1f1f33",
+    "#8f8585",
+    "#ffebd6"
+   ],
+   "palette_src": "grade preset punchy-social",
+   "rule": "mann:always grade-only",
+   "seed": 2715086602
+  },
+  {
+   "source": "mann",
+   "slug": "noir-voiceover",
+   "name": "Noir Voiceover",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "bw-contrast",
+    "grain": 8,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.16,
+     "sat": -0.108,
+     "lift": -0.072,
+     "tint": [
+      -0.007,
+      0.0,
+      0.007
+     ],
+     "vig": 0.13
+    }
+   },
+   "palette": [
+    "#1f1f1f",
+    "#808080",
+    "#e0e0e0"
+   ],
+   "palette_src": "grade preset bw-contrast",
+   "rule": "mann:always grade-only",
+   "seed": 1368468871
+  },
+  {
+   "source": "mann",
+   "slug": "one-point-dread",
+   "name": "One Point Dread",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "cool-night",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.3,
+     "sat": -0.198,
+     "lift": -0.036,
+     "tint": [
+      0.007,
+      0.0,
+      -0.007
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#051952",
+    "#6b7dad",
+    "#d1e0ff"
+   ],
+   "palette_src": "grade preset cool-night",
+   "rule": "mann:always grade-only",
+   "seed": 4059062201
+  },
+  {
+   "source": "mann",
+   "slug": "one-take-hidden-cuts",
+   "name": "One Take Hidden Cuts",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "neutral",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.3,
+     "sat": -0.252,
+     "lift": -0.036,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#1f1f1f",
+    "#808080",
+    "#e0e0e0"
+   ],
+   "palette_src": "grade preset neutral",
+   "rule": "mann:always grade-only",
+   "seed": 2363000498
+  },
+  {
+   "source": "mann",
+   "slug": "parallel-crosscut",
+   "name": "Parallel Crosscut",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "cool-night",
+    "grain": null,
+    "fx_all": [
+     "letterbox"
+    ],
+    "tune": {
+     "contrast": 0.048,
+     "sat": 0.045,
+     "lift": 0.0,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#051952",
+    "#6b7dad",
+    "#d1e0ff"
+   ],
+   "palette_src": "grade preset cool-night",
+   "rule": "mann:always grade-only",
+   "seed": 1897202755
+  },
+  {
+   "source": "mann",
+   "slug": "podcast-clip",
+   "name": "Podcast Clip",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "warm-film",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.0,
+     "sat": 0.0,
+     "lift": -0.14,
+     "tint": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vig": 0.11,
+     "cap": {
+      "pos": "bottom",
+      "size": 0.055,
+      "upper": false,
+      "words": 4
+     }
+    }
+   },
+   "palette": [
+    "#2e1f0f",
+    "#9c8769",
+    "#fff0c2"
+   ],
+   "palette_src": "grade preset warm-film",
+   "rule": "mann:always grade-only",
+   "seed": 2086975467
+  },
+  {
+   "source": "mann",
+   "slug": "poetic-nature",
+   "name": "Poetic Nature",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "golden-hour",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.112,
+     "sat": -0.09,
+     "lift": 0.0,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#2e190a",
+    "#a68a5c",
+    "#fffaad"
+   ],
+   "palette_src": "grade preset golden-hour",
+   "rule": "mann:always grade-only",
+   "seed": 2357139706
+  },
+  {
+   "source": "mann",
+   "slug": "pov-storytime",
+   "name": "Pov Storytime",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "neutral",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.112,
+     "sat": 0.135,
+     "lift": -0.072,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.14,
+     "cap": {
+      "pos": "top",
+      "size": 0.05,
+      "upper": false,
+      "words": 5
+     }
+    }
+   },
+   "palette": [
+    "#1f1f1f",
+    "#808080",
+    "#e0e0e0"
+   ],
+   "palette_src": "grade preset neutral",
+   "rule": "mann:always grade-only",
+   "seed": 1079985663
+  },
+  {
+   "source": "mann",
+   "slug": "retention-maximalist",
+   "name": "Retention Maximalist",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "bright-clean",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.208,
+     "sat": 0.36,
+     "lift": -0.072,
+     "tint": [
+      0.018,
+      0.0,
+      -0.018
+     ],
+     "vig": 0.08,
+     "cap": {
+      "pos": "center",
+      "size": 0.065,
+      "upper": true,
+      "words": 3
+     }
+    }
+   },
+   "palette": [
+    "#1f242e",
+    "#828a94",
+    "#e5f0fa"
+   ],
+   "palette_src": "grade preset bright-clean",
+   "rule": "mann:always grade-only",
+   "seed": 2661296050
+  },
+  {
+   "source": "mann",
+   "slug": "retro-vhs",
+   "name": "Retro Vhs",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "vhs-retro",
+    "grain": null,
+    "fx_all": [
+     "vhs"
+    ],
+    "tune": {
+     "contrast": 0.0,
+     "sat": 0.0,
+     "lift": -0.072,
+     "tint": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#1f333d",
+    "#918787",
+    "#ffdbd1"
+   ],
+   "palette_src": "grade preset vhs-retro",
+   "rule": "mann:always grade-only",
+   "seed": 1986395032
+  },
+  {
+   "source": "mann",
+   "slug": "screen-tutorial",
+   "name": "Screen Tutorial",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "neutral",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.16,
+     "sat": -0.108,
+     "lift": -0.14,
+     "tint": [
+      0.09,
+      0.0,
+      -0.09
+     ],
+     "vig": 0.15,
+     "cap": {
+      "pos": "bottom",
+      "size": 0.045,
+      "upper": false,
+      "words": 5
+     }
+    }
+   },
+   "palette": [
+    "#1f1f1f",
+    "#808080",
+    "#e0e0e0"
+   ],
+   "palette_src": "grade preset neutral",
+   "rule": "mann:always grade-only",
+   "seed": 526719675
+  },
+  {
+   "source": "mann",
+   "slug": "soft-aesthetic-vlog",
+   "name": "Soft Aesthetic Vlog",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "warm-film",
+    "grain": 6,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.048,
+     "sat": -0.045,
+     "lift": -0.072,
+     "tint": [
+      -0.014,
+      0.0,
+      0.014
+     ],
+     "vig": 0.08,
+     "cap": {
+      "pos": "bottom",
+      "size": 0.04,
+      "upper": false,
+      "words": 6
+     }
+    }
+   },
+   "palette": [
+    "#2e1f0f",
+    "#9c8769",
+    "#fff0c2"
+   ],
+   "palette_src": "grade preset warm-film",
+   "rule": "mann:always grade-only",
+   "seed": 1706656543
+  },
+  {
+   "source": "mann",
+   "slug": "sports-hype",
+   "name": "Sports Hype",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "moody-dark",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.256,
+     "sat": 0.4,
+     "lift": 0.072,
+     "tint": [
+      0.036,
+      0.0,
+      -0.036
+     ],
+     "vig": 0.13
+    }
+   },
+   "palette": [
+    "#142433",
+    "#758291",
+    "#d6e0f0"
+   ],
+   "palette_src": "grade preset moody-dark",
+   "rule": "mann:always grade-only",
+   "seed": 2744504080
+  },
+  {
+   "source": "mann",
+   "slug": "step-print-romance",
+   "name": "Step Print Romance",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "neon-night",
+    "grain": null,
+    "fx_all": [
+     "step_print"
+    ],
+    "tune": {
+     "contrast": -0.048,
+     "sat": -0.045,
+     "lift": 0.0,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#470a5c",
+    "#ad70b8",
+    "#ffd6ff"
+   ],
+   "palette_src": "grade preset neon-night",
+   "rule": "mann:always grade-only",
+   "seed": 1043609638
+  },
+  {
+   "source": "mann",
+   "slug": "symmetry-storybook",
+   "name": "Symmetry Storybook",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "pastel",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.08,
+     "sat": -0.063,
+     "lift": -0.036,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08,
+     "cap": {
+      "pos": "bottom",
+      "size": 0.045,
+      "upper": false,
+      "words": 6
+     }
+    }
+   },
+   "palette": [
+    "#332e3d",
+    "#918c96",
+    "#f0ebf0"
+   ],
+   "palette_src": "grade preset pastel",
+   "rule": "mann:always grade-only",
+   "seed": 3255162998
+  },
+  {
+   "source": "mann",
+   "slug": "trailer-cut",
+   "name": "Trailer Cut",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "teal-orange",
+    "grain": null,
+    "fx_all": [
+     "letterbox"
+    ],
+    "tune": {
+     "contrast": 0.16,
+     "sat": 0.225,
+     "lift": 0.036,
+     "tint": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#0a3842",
+    "#8c9480",
+    "#fff0bd"
+   ],
+   "palette_src": "grade preset teal-orange",
+   "rule": "mann:always grade-only",
+   "seed": 2640127539
+  },
+  {
+   "source": "mann",
+   "slug": "transformation-reveal",
+   "name": "Transformation Reveal",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "punchy-social",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.256,
+     "sat": 0.4,
+     "lift": 0.0,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.13
+    }
+   },
+   "palette": [
+    "#1f1f33",
+    "#8f8585",
+    "#ffebd6"
+   ],
+   "palette_src": "grade preset punchy-social",
+   "rule": "mann:always grade-only",
+   "seed": 1220504713
+  },
+  {
+   "source": "mann",
+   "slug": "travel-transitions",
+   "name": "Travel Transitions",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "teal-orange",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.208,
+     "sat": 0.36,
+     "lift": 0.036,
+     "tint": [
+      0.007,
+      0.0,
+      -0.007
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#0a3842",
+    "#8c9480",
+    "#fff0bd"
+   ],
+   "palette_src": "grade preset teal-orange",
+   "rule": "mann:always grade-only",
+   "seed": 1583194454
+  },
+  {
+   "source": "mann",
+   "slug": "true-crime-series",
+   "name": "True Crime Series",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "desat-doc",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.16,
+     "sat": -0.108,
+     "lift": -0.072,
+     "tint": [
+      -0.007,
+      0.0,
+      0.007
+     ],
+     "vig": 0.13,
+     "cap": {
+      "pos": "bottom",
+      "size": 0.045,
+      "upper": false,
+      "words": 5
+     }
+    }
+   },
+   "palette": [
+    "#1f1f24",
+    "#808082",
+    "#e0e0e0"
+   ],
+   "palette_src": "grade preset desat-doc",
+   "rule": "mann:always grade-only",
+   "seed": 1629133210
+  },
+  {
+   "source": "mann",
+   "slug": "ugc-ad",
+   "name": "Ugc Ad",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "bright-clean",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.16,
+     "sat": 0.225,
+     "lift": -0.108,
+     "tint": [
+      0.018,
+      0.0,
+      -0.018
+     ],
+     "vig": 0.08,
+     "cap": {
+      "pos": "center",
+      "size": 0.06,
+      "upper": false,
+      "words": 3
+     }
+    }
+   },
+   "palette": [
+    "#1f242e",
+    "#828a94",
+    "#e5f0fa"
+   ],
+   "palette_src": "grade preset bright-clean",
+   "rule": "mann:always grade-only",
+   "seed": 621410897
+  },
+  {
+   "source": "mann",
+   "slug": "velocity-edit",
+   "name": "Velocity Edit",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "punchy-social",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.24,
+     "sat": 0.4,
+     "lift": 0.108,
+     "tint": [
+      0.036,
+      0.0,
+      -0.036
+     ],
+     "vig": 0.13
+    }
+   },
+   "palette": [
+    "#1f1f33",
+    "#8f8585",
+    "#ffebd6"
+   ],
+   "palette_src": "grade preset punchy-social",
+   "rule": "mann:always grade-only",
+   "seed": 1725914771
+  },
+  {
+   "source": "mann",
+   "slug": "video-essay",
+   "name": "Video Essay",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "neutral",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": -0.24,
+     "sat": -0.135,
+     "lift": -0.14,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#1f1f1f",
+    "#808080",
+    "#e0e0e0"
+   ],
+   "palette_src": "grade preset neutral",
+   "rule": "mann:always grade-only",
+   "seed": 2329941852
+  },
+  {
+   "source": "mann",
+   "slug": "wedding-cinematic",
+   "name": "Wedding Cinematic",
+   "category": "Mann edit style",
+   "family": "grade-only",
+   "params": {
+    "grade": "golden-hour",
+    "grain": null,
+    "fx_all": [],
+    "tune": {
+     "contrast": 0.0,
+     "sat": 0.0,
+     "lift": 0.036,
+     "tint": [
+      -0.036,
+      0.0,
+      0.036
+     ],
+     "vig": 0.08
+    }
+   },
+   "palette": [
+    "#2e190a",
+    "#a68a5c",
+    "#fffaad"
+   ],
+   "palette_src": "grade preset golden-hour",
+   "rule": "mann:always grade-only",
+   "seed": 1957464291
+  }
+ ]
+}
