@@ -32,6 +32,7 @@
   "writer": {
     "steps": {
       "script": [
+        {"q": "topic lock human script box must explain AI script character location descriptor", "k": 3},
         {"q": "script packet hooks retention open loops cliffhanger A/B hook", "tier": ["R2"], "scope": ["writer", "ai-writer"], "k": 3},
         {"q": "{topic} research angle detail", "film": true, "k": 4},
         {"q": "{topic} format duration aspect", "film": true, "k": 2}
