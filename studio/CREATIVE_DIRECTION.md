@@ -1,0 +1,121 @@
+# Creative direction: taste, specificity and the slop audit
+
+Owner rule, 2026-12-05/07: "creative direction kaafi ai sloppy h... creative director ki skills ko enhance krna h." The AI Director (and its `director` desk) works from this file at every stage. It sits on top of `docs/DIRECTOR_RULES.md` (shot planning) and `studio/WORKFLOW.md` (gates). Where those are silent on taste, this file decides.
+
+## 1. What slop is
+Slop is a **default that nobody chose**: the first image any model or template would produce, repeated because it is easy, not because the story asked for it. It shows up as:
+- **sameness**: every frame is the same shot size, light, palette and texture
+- **genericness**: a candle, a crown or a sunset any story could have
+- **decoration over meaning**: glow, particles, a vignette or a filter added to look "cinematic"
+- **dead acting**: figures posed to camera, with no thought behind the eyes
+
+The cure is decisions: every visible choice has a reason that comes from *this* story.
+
+## 2. The Director's Treatment (required at G1, `03-format.md` §Treatment, ≤ 60 lines)
+1. **Visual thesis.** One sentence: what the film should feel like and why, tied to the story's emotional turn. Example (illustrative): "a palace that shrinks around the queen until the last frame is one candle in black."
+2. **Three references.** Each is a real film, painter, illustrator, photographer or animator. Write exactly what we take from each one: a palette, a framing habit, a texture or a rhythm. Copy the method, never the image. "Cinematic" or "epic" is not a reference.
+3. **Motif system.** One visual motif and one sound motif. Each appears 3+ times and changes meaning: it is introduced, then twisted, then paid off.
+4. **Colour script.** A colour and a value key per act. State the dominant hue, the accent hue and light vs dark. Name **one rule the climax breaks** (for example, the only saturated red in the film).
+5. **Shot grammar.**
+   - Rules per character and per state: lens feel (wide or tele), camera height and distance.
+   - Example: "power = low angle, wide lens; isolation = tele, small in frame, negative space."
+   - When the camera moves, and when it never moves.
+6. **Light logic.** The sources (practical, window, moon, fire), the time of day per scene, and what light does in the turn. Every lit face has a visible or implied source.
+7. **Texture rule.** Texture belongs to materials: cloth weave, wall plaster, paper grain on the sky only. Never one noise or brush overlay on the whole frame.
+8. **We refuse.** Five clichés banned for this film, picked from §4.
+9. **Experiment.** One bold option the safe plan does not take.
+
+## 3. The specificity test (every shot row in `06-shots.md`)
+Each shot must answer these five questions, in at most 6 words each:
+1. **Change:** what is different at the end of this shot from the start?
+2. **POV:** whose eyes or whose feeling are we in?
+3. **Only-us detail:** one prop, gesture or texture only this story has, taken from the research detail bank.
+4. **Why this framing:** the size, lens and height, tied to §2.5.
+5. **Cut reason:** why the next shot starts here.
+
+If an answer is "generic", "establishing" or blank, redesign the shot or cut it.
+
+## 4. Anti-slop catalogue (slop → fix)
+Examples marked *(seen)* come from studio test frames: andhe-ka-putra and dragon-peak, 2026-12. Each is an example, not project canon.
+
+**Composition**
+- Subject dead centre in every frame *(seen)* → use thirds, off-centre weight and negative space toward the look direction. Centre only as a deliberate beat (confrontation, icon, symmetry that means something).
+- One-point corridor with a glowing vanishing point *(seen)* → break symmetry: angle the corridor, occlude with a foreground pillar, put the light off-axis.
+- A row of figures facing camera like a class photo *(seen)* → stage in depth: overlapping planes, figures turned to each other, one in focus.
+- The same medium shot three times in a row → vary shot size. Never 3 consecutive shots of the same size. Progress wide → close as tension rises.
+- No foreground → put an occluding foreground element (doorframe, leaf, shoulder) in ≥ 30 % of shots.
+
+**Character and acting**
+- Template faces with a dead stare at the lens *(seen)* → give each character a distinct silhouette, face shape, age marks and costume logic. Eyelines go to each other or to the object of desire. Lens contact only as a chosen beat.
+- Neutral pose, arms hidden → show one readable gesture per shot (hands do the acting). The emotion visibly shifts at least once per scene.
+- The same costume colour language for everyone *(seen: the same sash on all)* → give each character a costume that says rank, region and temperament, from research.
+
+**Light and colour**
+- Warm candle glow + vignette on every frame *(seen)* → light follows the colour script. A candle lights the faces near it, falls off, and casts shadows.
+- Golden-hour or dusk gradient sky by default *(seen, dragon-peak)* → pick the time of day for the story (harsh noon, blue hour, overcast, night with one source).
+- Teal-orange grade on everything → the grade follows the colour script per act.
+- Flat values: everything mid-grey under the colour → pass the **3-value notan test**: the frame reads in black, grey and white at thumbnail size.
+
+**Texture and finish**
+- One brush, noise or film-grain overlay on the whole frame *(seen)* → texture by material (§2.7). Grain only if the reference medium has it, and identical everywhere is forbidden.
+- Glow, bloom, particles, lens flare or "god rays" as decoration *(seen)* → one atmospheric effect per scene, and only where light physically does it.
+
+**Camera and motion**
+- A slow push-in or Ken Burns zoom on every shot → motivate movement (follow action, reveal, a pressure push on a decision). ≤ 30 % of shots drift. Lock off the rest.
+- Floaty, even easing everywhere → anticipation, overshoot and settle. Use holds. Vary timing with emotion.
+- Everything animates all the time → stillness is a tool. One moving element can carry a shot.
+
+**Edit and rhythm**
+- Uniform shot lengths → rhythm follows the story: the shot-length spread grows toward the climax, and the climax holds or breaks the pattern.
+- A cut on every beat of the music → cut on action, on look and on breath. Use J/L cuts so sound leads the picture.
+- Repeated shots used as filler *(seen: first and last frame identical)* → a callback shot is allowed only if something changed (light, framing or a new element).
+
+**Sound and music**
+- Wall-to-wall epic score with swells everywhere → the music arc follows the colour script. Use silence before the turn. One theme that varies, not stock moods.
+- A whoosh on every transition → SFX come from the world (cloth, footsteps, room tone, distant life). Every scene has ≥ 2 ambient layers.
+
+**Type and graphics**
+- Captions with glow, drop shadow or emoji → one type system from the style. Hierarchy by size and weight, not effects.
+
+**Words** (writer; also see `.claude/agents/writer.md`)
+- Openers like "Kya aap jaante hain…", "Ye kahani hai ek aise…", "Socho zara…", "In a world where…" → open on an image, an action or a line of dialogue.
+- Filler turns like "Lekin kahani yahin khatam nahi hui", "Aur phir jo hua…", "little did they know", "duniya hil gayi" → state the specific thing that happened.
+- Abstract nouns where a concrete detail fits (destiny, legacy, testament, tapestry, journey) → name the object, the place, the number.
+
+## 5. Craft toolbox (use deliberately)
+- **Composition:** thirds; frames within frames; leading lines; diagonals for tension, horizontals for calm; scale contrast; negative space; a clear focal point by value contrast; the squint test.
+- **Staging:** blocking in depth; triangle arrangements for groups; power by height and position; eyelines and over-the-shoulder for relationships; readable silhouettes; hands.
+- **Coverage plan per scene:** a master or geography shot, the relationship shot, the emotion close-up, an insert detail, and a reaction. Choose which to show; never use all of them by habit.
+- **Progression:** shot size, colour and camera height each make an arc across the film (§2.4–2.5).
+- **Sound:** room tone, foley, an off-screen world, music entering late, and a silence beat before the turn.
+
+## 6. Process: kill the first idea
+1. **Thumbnails first.** For each key beat (hook, turn, climax), make 6 composition thumbnails in grey values, varying the angle, size and staging. Pick one and write why. This uses `docs/DIRECTOR_RULES.md` "Explore composition by default".
+2. **Greyscale + flip + squint check** on every look-pack frame. It must read in values alone and still balance when mirrored.
+3. **Contact-sheet rhythm review** of all shots before G3. Check that shot sizes, angles and values vary. No two adjacent shots may share size + angle + light.
+4. **Critic pass.** A fresh `director` desk agent, given only the frames and §4, lists the 10 sloppiest things. The AI Director fixes each one or writes why it stays.
+5. **Slop audit** (§7) at G2, G3 and G4. The score goes in the gate packet.
+
+## 7. Slop audit (score 0 / 1 / 2 each; pass ≥ 32 of 40 and no 0 on items marked ★)
+1. ★ Visual thesis visible in the frames
+2. ★ Specificity test answered for every shot
+3. Motif appears 3+ times and evolves
+4. Colour script followed; the climax breaks its rule
+5. ★ Notan: every key frame reads in 3 values
+6. Subject placement varied (centre only on purpose)
+7. No 3 consecutive same-size shots
+8. Foreground depth in ≥ 30 % of shots
+9. ★ Faces and characters distinct, with eyelines that act
+10. A readable gesture in every character shot
+11. Light motivated by a source in every scene
+12. ★ No global overlay; texture by material
+13. Decorative effects ≤ 1 per scene
+14. Camera drift ≤ 30 % of shots, each motivated
+15. Shot-length rhythm follows the story arc
+16. No filler repeats
+17. ≥ 2 ambient sound layers per scene, plus silence used once
+18. Music arc follows the story; no stock swell wall
+19. ★ No banned phrase in the words (§4 Words)
+20. The `experiment` option was considered and the decision written down
+
+`python3 studio/slop_audit.py <frames-or-video>` measures the items it can: subject centring, consecutive shot sizes, duplicate frames, global-overlay similarity, drift ratio and the shot-length spread. The AI Director scores the rest by eye with notes, in `07-qc.md` §Slop.

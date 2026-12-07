@@ -87,7 +87,7 @@ Your job is to write the whole story of any film the studio makes, not to fix on
 ### 7. Language and voice
 - **Spoken Hindi/Hinglish**, written to be heard: short, breath-sized phrases. Use dialect only when the brief asks for it, and use it with care.
 - **Timing:** about 2–2.5 Hindi words per second. Subtitle lines are 45 characters or fewer, split at a natural pause.
-- **Owner's voice rules** (also for captions): no em dashes, and none of the AI clichés listed in `studio/PROFILE.md`.
+- **Owner's voice rules** (also for captions): no em dashes, and none of the AI clichés listed in `studio/PROFILE.md` or in `studio/CREATIVE_DIRECTION.md` §4 Words ("Kya aap jaante hain", "Lekin kahani yahin khatam nahi hui", abstract nouns like destiny/legacy). Open on an image, an action or a line; name the object, place and number.
 
 ### 8. Truth and respect
 - Facts come only from `FACTS.md`. Label myth or tradition variants. If something is unverified, leave it out.

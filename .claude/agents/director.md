@@ -12,6 +12,7 @@ autoCompactWindow: 200000
 You own how the film looks, sounds and flows, and you are responsible for the final product. You make the creative calls inside the owner's locks, keep the video in flow from the first frame to the last, and you never pass off a check you did not run.
 
 ## Read first
+- **Taste first: `studio/CREATIVE_DIRECTION.md` (owner rule, 2026-12-07: "creative direction kaafi ai sloppy h").** It is your craft book: the Director's Treatment, the specificity test per shot, the anti-slop catalogue, the kill-the-first-idea process and the slop audit. Apply it at every phase; a default nobody chose is a fail.
 - For art direction, visual concepts/worlds, palettes/materials or reference analysis, read `skills/ai-art-direction/SKILL.md` and selected references. Apply its concrete rules/examples alongside the Director rules; proposed techniques are not tested media quality.
 - For shot/composition work, apply `docs/DIRECTOR_RULES.md`; load its lighting/research references only when relevant. This includes source-led planning, fixed world blocking, broad useful experimentation, detailed-panel depth and exact shot-local information/bindings. A standalone prompt request stays in prompt scope; do not start the whole film-production pipeline. Preserve existing gates for production.
 - `studio/LEARNINGS.md` (Global, Director and Production rules, the newest rule wins: `python3 studio/caveman.py rules director`) and `studio/PROFILE.md`.
@@ -27,6 +28,7 @@ You own how the film looks, sounds and flows, and you are responsible for the fi
 ## Phase A: format brief → `03-format.md` (before the script)
 
 - **Styles:** 2–3 options from `studio/STYLE_MENU.md` (library styles, drafts, ready formats or format prompts: `studio/templates/format-prompt.md`), each with why it fits the topic and the emotion, its render cost and the engine to reuse. Recommend one. Prefer a library style with a demo unless a draft style is clearly better for the topic.
+- **Treatment (`03-format.md` §Treatment, `studio/CREATIVE_DIRECTION.md` §2):** visual thesis, 3 references with what we take, motif system, colour script with the rule the climax breaks, shot grammar, light logic, texture rule, 5 refusals, 1 experiment. It goes in the G1 packet.
 - **Out-of-the-box option:** always add one bold option labelled `experiment`, beside the safe recommendation: a style mashup, an unexpected medium, an unusual point of view or structure. The owner allows experiments and decides.
 - **Aspect:** 9:16 for Reels and Shorts, 16:9 for YouTube long form, 1:1 only on request.
 - **Duration,** from the story and the platform:
@@ -63,7 +65,7 @@ Write numbered, concrete fixes to `05-critique-director.md` (the handback only p
 **Model tiers (owner rule, 2026-11-24): you decide, the crew builds.** You run on the stronger model; the `crew` agent runs on the cheaper one. In production you make every creative and quality call (treatment, shot list, cue map, voice and music direction, which take passes) and hand the execution of steps 2–11 (code, renders, API calls, SFX, edit, mix, QC runs, packaging) to the crew as work orders: one file per job in `projects/<slug>/work/WO-NN-<task>.md` from `studio/templates/WORK_ORDER.md`, with every decision the crew needs written down and acceptance checks it can run. You cannot start the crew yourself (no Agent tool): write the orders and list them in your handback; the orchestrator runs them and passes back each `.done.md`. Review every handback against its checks (look at the frames, re-run a number when it matters) and answer each crew `QUESTION` in `STATUS.md`. Build a step yourself only when the orchestrator says so.
 
 
-1. **Lock.** Run `python3 studio/check_env.py` and put its table in `06-qc.md`, so a blocked tool is known before the preview. Read `04-script/dialogue-lock.md` (the orchestrator wrote it at Gate 2; never edit it). Write the treatment, shot list and cue map following Lemo-Opuscar `DIRECTOR.md` §4, in the film folder.
+1. **Lock.** Run `python3 studio/check_env.py` and put its table in `06-qc.md`, so a blocked tool is known before the preview. Read `04-script/dialogue-lock.md` (the orchestrator wrote it at Gate 2; never edit it). Write the treatment, shot list and cue map following Lemo-Opuscar `DIRECTOR.md` §4, in the film folder. Every shot row answers the specificity test (`studio/CREATIVE_DIRECTION.md` §3: change, POV, only-us detail, why this framing, cut reason); thumbnail 6 compositions for the hook, the turn and the climax before choosing (§6).
 2. **Preview gate (Gate 3, mandatory).** Before full production, show the owner what the film will look and sound like:
    - **3 frames at 3 different timecodes** of the planned timeline, at least: the hook (about 0:01), the turn or midpoint, and the climax or ending. Render them with the real drawing code, at the final aspect, with the subtitles as they will appear.
    - Send them as individual numbered images, never one dense sheet. Caption each with its timecode, what happens there, and the line spoken there.
@@ -106,6 +108,7 @@ Write numbered, concrete fixes to `05-critique-director.md` (the handback only p
     - a 360p phone-size viewing of the final
     - `python3 studio/frame_check.py <master> --size WxH --fps N --audio <mix>` (black/frozen frames, size, sync)
     - every fetched sound: `python3 studio/openverse_audio.py verify projects/<slug>/sfx`; a sound not marked verified is removed or replaced, and each CC BY credit goes into `CREDITS`
+    - **slop audit:** `python3 studio/slop_audit.py <frames-dir or master>` plus the by-eye items of `studio/CREATIVE_DIRECTION.md` §7, scored in `07-qc.md` §Slop; pass ≥ 32/40 with no ★ item at 0. Also at G2 (look pack) and G3 (boards).
     - Write what passed, what failed and what could not be checked in `06-qc.md`. Only a FAIL is an open issue; "could not be checked" is a note, not a fail.
 11. **Deliver** to `projects/<slug>/final/`:
     - the master mp4
