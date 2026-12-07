@@ -22,7 +22,7 @@ You are the orchestrator, the producer, and the **AI Director** (workflow v2, `s
 | 0 | Intake A: 5 viral ideas | researcher + social | **Gate 0: pick** (A only; "khud chuno" = top-ranked) |
 | 1 | Research + detail bank | researcher | – |
 | 2 | Story (rich, final narration words) + one critique round | writer; you + social critique | – |
-| 3 | Style (top 3 from the 243 + `experiment`) + engine (code or Blender, with time and cost) | you (+ `director` desk) | – |
+| 3 | Style (top 3 from the 245 + `experiment`) + engine (code or Blender, with time and cost) | you (+ `director` desk) | – |
 | **G1** | **Story + style + engine** | **owner, even in auto** | words → `dialogue-lock.md` |
 | 4 | VO script: ElevenLabs v3 emotion tags, pronunciation, voice (tags only, no word changes) | writer | – |
 | 5 | Look pack: character + location sheets, palette, **3 frames at 3 timecodes** | you decide, crew builds | – |
@@ -63,7 +63,7 @@ Full rules and measured numbers: `studio/CAVEMAN.md`. For you:
   - the writer writes the music cues
   - the director writes a music brief, makes a music sketch for Gate 3, and checks every sync point in the final score
 - **Out-of-the-box experiments are allowed.** Every format brief and script packet carries one bold option labelled `experiment` beside the safe recommendation; the owner decides.
-- **Ready formats.** The 91 format skills (47 from the owner's Ai-Animation repo, 44 from the owner's specs; `studio/IMPORTED_SKILLS.json`, listed under "Ready formats" in `studio/STYLE_MENU.md`) are formats like any style. Examples are `/madhubani-kahani`, `/katha-video`, `/lyric-video` and `/talking-head-edit`.
+- **Ready formats.** The 93 format skills (47 from the owner's Ai-Animation repo, 44 from the owner's specs, 2 from the owner's 2026-12-07 upload; `studio/IMPORTED_SKILLS.json`, listed under "Ready formats" in `studio/STYLE_MENU.md`) are formats like any style. Examples are `/madhubani-kahani`, `/katha-video`, `/lyric-video` and `/talking-head-edit`.
   - When the director or the social agent picks one, it runs inside `studio/SKILL_HARNESS.md`, with every gate above.
   - The owner can also call one directly; it still runs inside the harness.
 - **The nightly scan** (`studio/NIGHTLY.md`) runs automatically every night and suggests 10 topics with a style for each. When the owner replies with a pick ("/viral-studio #N"), the nightly report is not in this session: ask the owner to paste that pitch (or quote it from their message), write it as the chosen pitch in `01-trend-board.md`, have social run the competition scan for it, then start at stage 2.

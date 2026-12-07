@@ -1,7 +1,7 @@
 {
  "generated_by": "studio/style_frame.py recipes",
  "note": "generated; never hand-edit",
- "count": 243,
+ "count": 245,
  "families": [
   "flat-vector",
   "ink-line",
@@ -1924,14 +1924,14 @@
    "category": "Animated videos",
    "family": "blueprint-line",
    "params": {
-    "bg": "#eaf1fb"
+    "bg": "#fce9ea"
    },
    "palette": [
-    "#2f6fdb",
-    "#ffd23f",
     "#e3242b",
     "#ffd400",
-    "#eaf1fb"
+    "#2f6fdb",
+    "#ffd23f",
+    "#fce9ea"
    ],
    "palette_src": "hex",
    "rule": "row:blueprint",
@@ -2268,6 +2268,27 @@
   },
   {
    "source": "skill",
+   "slug": "gta-vi-thumbnails",
+   "name": "GTA VI thumbnails",
+   "category": "Thumbnails",
+   "family": "neon-glow",
+   "params": {
+    "bg": "#260406"
+   },
+   "palette": [
+    "#eb1923",
+    "#ffd23f",
+    "#7b2cbf",
+    "#8d99ae",
+    "#2d9d5b",
+    "#260406"
+   ],
+   "palette_src": "hex",
+   "rule": "skill-row:thumbnail",
+   "seed": 3199943467
+  },
+  {
+   "source": "skill",
    "slug": "hindi-lyric-video",
    "name": "Hindi lyric video",
    "category": "Animated videos",
@@ -2528,15 +2549,15 @@
    "category": "Animated videos",
    "family": "ornate-folk",
    "params": {
-    "bg": "#fbe9e9"
+    "bg": "#fce9ea"
    },
    "palette": [
-    "#d62828",
-    "#ffd23f",
+    "#e3242b",
     "#ffd400",
+    "#ffd23f",
     "#2d9d5b",
     "#3f37c9",
-    "#fbe9e9"
+    "#fce9ea"
    ],
    "palette_src": "hex",
    "rule": "skill-row:folk",
@@ -2578,6 +2599,27 @@
    "palette_src": "derived",
    "rule": "row:riso",
    "seed": 1571783129
+  },
+  {
+   "source": "skill",
+   "slug": "map-story-animation",
+   "name": "Map story animation",
+   "category": "Animated videos",
+   "family": "contour-map",
+   "params": {
+    "bg": "#262624"
+   },
+   "palette": [
+    "#efebe3",
+    "#edbd2e",
+    "#ffd23f",
+    "#d9c7a3",
+    "#e56b8f",
+    "#262624"
+   ],
+   "palette_src": "hex",
+   "rule": "row:contour",
+   "seed": 3869131410
   },
   {
    "source": "skill",
@@ -2752,14 +2794,14 @@
    "family": "crt-screen",
    "params": {
     "variant": "phone",
-    "bg": "#220606"
+    "bg": "#060505"
    },
    "palette": [
-    "#d62828",
     "#242021",
+    "#e3242b",
     "#ffd400",
     "#f77f00",
-    "#220606"
+    "#060505"
    ],
    "palette_src": "hex",
    "rule": "skill-row:phone",
@@ -3231,15 +3273,15 @@
    "family": "flat-vector",
    "params": {
     "variant": "lyric",
-    "bg": "#220606"
+    "bg": "#050605"
    },
    "palette": [
+    "#1f2622",
+    "#e0462e",
     "#d62828",
     "#2d9d5b",
     "#f77f00",
-    "#1f2622",
-    "#e0462e",
-    "#220606"
+    "#050605"
    ],
    "palette_src": "hex",
    "rule": "skill-row:lyric",
@@ -3253,15 +3295,15 @@
    "family": "flat-vector",
    "params": {
     "variant": "lyric",
-    "bg": "#220606"
+    "bg": "#030413"
    },
    "palette": [
-    "#d62828",
-    "#a4161a",
-    "#3f37c9",
     "#141a78",
     "#0d1158",
-    "#220606"
+    "#e5334a",
+    "#d62828",
+    "#a4161a",
+    "#030413"
    ],
    "palette_src": "hex",
    "rule": "skill-row:lyric",
@@ -3447,14 +3489,14 @@
    "category": "Animated videos",
    "family": "cel-anime",
    "params": {
-    "bg": "#eaf1fb"
+    "bg": "#e9ebea"
    },
    "palette": [
-    "#2f6fdb",
     "#1f3a2c",
     "#a8ecfc",
+    "#2f6fdb",
     "#2d9d5b",
-    "#eaf1fb"
+    "#e9ebea"
    ],
    "palette_src": "hex",
    "rule": "category:Animated videos",
@@ -3467,15 +3509,15 @@
    "category": "Animated videos",
    "family": "cel-anime",
    "params": {
-    "bg": "#eaf5ef"
+    "bg": "#fce9ea"
    },
    "palette": [
-    "#2d9d5b",
     "#e3242b",
     "#ffd400",
+    "#2d9d5b",
     "#7f5539",
     "#f26a3d",
-    "#eaf5ef"
+    "#fce9ea"
    ],
    "palette_src": "hex",
    "rule": "skill-row:anime",
@@ -3587,15 +3629,15 @@
    "category": "Own",
    "family": "oil-impasto",
    "params": {
-    "bg": "#220606"
+    "bg": "#192229"
    },
    "palette": [
-    "#d62828",
+    "#9fd3ff",
+    "#e3242b",
+    "#ffd400",
     "#2ec4d6",
     "#2f6fdb",
-    "#9fd3ff",
-    "#ffd400",
-    "#220606"
+    "#192229"
    ],
    "palette_src": "hex",
    "rule": "row:oil",

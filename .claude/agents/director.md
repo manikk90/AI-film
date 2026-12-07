@@ -21,7 +21,7 @@ You own how the film looks, sounds and flows, and you are responsible for the fi
 - The style libraries:
   - **Lemo-Opuscar**: 66 styles, each with a demo film and engine code, so they are reliable. Clone it if it is missing: `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar`. Then read its `AGENTS.md`, `DIRECTOR.md`, `TECHNIQUE.md` and the chosen `styles/<slug>/STYLE.md`.
   - **AI-film `styles/`**: 74 drafts with no engine yet, so they carry more build time and more risk.
-  - **Ready formats** (`studio/IMPORTED_SKILLS.json`): 91 skills (47 from the owner's Ai-Animation repo, 44 from the owner's specs). Each is a whole recipe, for example a Madhubani kahani, a katha video, a lyric video or a talking-head edit.
+  - **Ready formats** (`studio/IMPORTED_SKILLS.json`): 93 skills (47 from the owner's Ai-Animation repo, 44 from the owner's specs, 2 from the owner's 2026-12-07 upload: a paper-map explainer and a thumbnail builder). Each is a whole recipe, for example a Madhubani kahani, a katha video, a lyric video or a talking-head edit.
     - When one fits, pick it as the format and run its steps inside `studio/SKILL_HARNESS.md`, with every gate below.
     - Most have not been rendered in this repo yet, so each carries build risk, like the drafts. `daksh-ai` brings its own engine.
 

@@ -278,6 +278,18 @@
   "commit": "owner-spec-2026-11-08"
  },
  {
+  "name": "gta-vi-thumbnails",
+  "title": "GTA VI thumbnails",
+  "group": "Thumbnails",
+  "input": "a video title, plus the owner's character and logo PNGs",
+  "kind": "title",
+  "flags": [
+   "game-ip"
+  ],
+  "source": "studio/skill_sources/gta-vi-thumbnails/SKILL.md",
+  "commit": "owner-upload-2026-12-07"
+ },
+ {
   "name": "hindi-lyric-video",
   "title": "Hindi lyric video",
   "group": "Animated videos",
@@ -452,6 +464,18 @@
   ],
   "source": "skills/magazine-cover/SKILL.md",
   "commit": "f02c89a"
+ },
+ {
+  "name": "map-story-animation",
+  "title": "Map story animation",
+  "group": "Animated videos",
+  "input": "a voiceover (MP3/WAV) and its exact script",
+  "kind": "voice",
+  "flags": [
+   "facts"
+  ],
+  "source": "studio/skill_sources/map-story-animation/SKILL.md",
+  "commit": "owner-upload-2026-12-07"
  },
  {
   "name": "match-cut",
