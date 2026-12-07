@@ -59,7 +59,10 @@ What made it big:
 | `02-research.md` | 10 | angle, detail bank, sources |
 | `FACTS.md` | 8 | one table row per fact: ID, claim, source, confidence, use |
 | `03-format.md` | 10 | |
-| `04-script/SCRIPT*.md` | 14 | |
+| `04-script/SCRIPT*.md`, `04-script/STORY*.md` | 14 | the spoken words in one box (`SCRIPT_FORMAT.md` §2) |
+| `04-script/TOPIC_LOCK.md` | 4 | |
+| `04-script/AI_SCRIPT*.md` | 48 | full entity + shot specs; descriptors are repeated in prompts on purpose |
+| `05-vo/VO_SCRIPT.md` | 6 | |
 | `04-script/dialogue-lock.md` | 3 | |
 | `05-critique-*.md` | 5 | numbered fixes, one or two lines each |
 | `DIGEST.md` | 4 | the production brief, written at Gate 2 |

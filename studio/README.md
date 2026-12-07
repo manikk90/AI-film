@@ -20,18 +20,19 @@ owner's ask ─► intake A: researcher + social bring 5 viral ideas ─► [Gat
                                                                     │
    researcher: research + FACTS + detail bank (+ social competition scan)
                          │
-   writer (story agent): rich story, final narration words ─► AI Director + social critique ─► vN+1
+   writer: topic lock ─► human script (clear, spoken words alone in one box) ─► AI Director + social critique ─► vN+1
    AI Director: style (top 3 of 245 + experiment) + engine (code | Blender, time + cost)
                          │
    [Gate 1: owner approves story + style + engine]  ◄── always the owner, even in auto; words locked
                          │
-   writer: VO script (ElevenLabs v3 emotion tags)  +  crew: look pack (characters, locations, 3 frames at 3 timecodes)
+   writer: ElevenLabs box (v3 tags)  +  writer/desk: AI script (full character, location, prop + shot specs)
+   crew: look pack from the AI script descriptors (characters, locations, 3 frames at 3 timecodes)
                          │
    [Gate 2: VO script + look pack]                 ◄── bible locked; auto: AI Director
                          │
-   crew: voice + word timing ─► AI Director: shot list ─► crew: storyboard + animatic + music sketch
+   crew: voice + word timing ─► AI script shots retimed ─► crew: storyboard (frame per shot) + animatic + music sketch
                          │
-   [Gate 3: storyboard + animatic]                 ◄── shot list locked; auto: AI Director
+   [Gate 3: storyboard + animatic]                 ◄── always the owner: correct or final; shot list locked
                          │
    crew (work orders): render → animation → VFX → music → SFX → edit → mix → QC per shot
                          │
@@ -81,6 +82,7 @@ The studio has 93 format skills: 47 from the owner's Ai-Animation repo, 44 from 
 - **Before a production:** `python3 studio/check_env.py` shows what works in the session.
 - **Copy and replicate (Daksh + Marich):** `/daksh <target>` runs the structure: request, Marich's breakdown and `REPLICA_SPEC.md`, your approval, the rebuild through the studio agents, Marich's comparison, your approval. Marich follows REA's guide (`third_party/rea/`) and copies the method, never someone else's assets.
 - **Colour (60-30-10):** every visual uses a main colour (~60 %), a second (~30 %) and one loud accent (~10 %) on what the story wants seen; see [`COLOR.md`](COLOR.md). `python3 studio/palette.py frame.png` (or a video with `--every 2`) measures the split.
+- **Scripts:** [`SCRIPT_FORMAT.md`](SCRIPT_FORMAT.md) defines the topic lock, the human script (spoken words alone in one box, every term explained), the ElevenLabs box and the AI script (full character, location, prop and shot specs, nothing left for a model to guess). `python3 studio/script_check.py topic|human|lock|vo|ai <file>` checks them; templates and a synthetic worked example are in `templates/`.
 - **Taste / anti-slop:** [`CREATIVE_DIRECTION.md`](CREATIVE_DIRECTION.md) is the AI Director's craft book (Treatment at G1, specificity test per shot, slop audit at G2/G3/G4). `python3 studio/slop_audit.py <frames-dir | video>` scores the measurable items (centring/symmetry, framing runs, flat values, filler repeats, shared overlay + vignette, push-in drift, shot-length rhythm); exit 1 when one scores 0.
 - **Token diet (caveman mode):** every run follows [`CAVEMAN.md`](CAVEMAN.md). `python3 studio/caveman.py check projects/<slug>` flags files over their size budget, `rules <role>` prints only an agent's learnings, `index` and `section` read big files by section, and `usage` shows the tokens each agent run used.
 - **Rendering:** `node studio/render_canvas.cjs` renders any canvas page locally, and its `--stills` option makes the Gate 3 preview frames. `daksh-ai`'s template rendered end to end with it on 2026-11-02.
@@ -98,13 +100,13 @@ By default every gate above is **mandatory**: the pipeline stops, shows the pack
 
 **Trigger:** the owner says "auto", "auto mode", "auto chalao" or "end to end auto kr do" — at the start of a request, or mid-film.
 **Scope:** that one film or job only. Say "hamesha auto" to make it the standing default across films; say "manual" or "gate pe pucho" any time to turn it off again (for one run or for good).
-**Covers:** `/viral-studio`'s Gate 0, 2, 3 and 4 (never Gate 1, the story) and `/daksh`'s Gate R1–R2 — the gates the orchestrator itself holds by choosing to stop and wait. **Not Mann.** Mann's `approve`, `approve-style` and `lock-script` commands are enforced in code (`aifilm/editor/edl.py`) and refuse to run without the owner's own quoted words; auto mode cannot and does not fabricate those, so a Mann edit always waits for the owner's three decisions regardless of auto mode.
+**Covers:** `/viral-studio`'s Gate 0, 2 and 4 (never Gate 1, the story, or Gate 3, the storyboard; owner rule 2026-12-07) and `/daksh`'s Gate R1–R2 — the gates the orchestrator itself holds by choosing to stop and wait. **Not Mann.** Mann's `approve`, `approve-style` and `lock-script` commands are enforced in code (`aifilm/editor/edl.py`) and refuse to run without the owner's own quoted words; auto mode cannot and does not fabricate those, so a Mann edit always waits for the owner's three decisions regardless of auto mode.
 
-While auto mode is on, the orchestrator does not stop and wait at Gate 0, 2, 3, 4 or R1–R2 (Gate 1, the story, always waits for the owner). In auto mode, the orchestrator's own recorded choice **is** the gate's approval — it satisfies "only after the owner approves" wherever that appears in `viral-studio/SKILL.md`, `writer.md` or `director.md`, so production goes ahead on that choice, never on silence. At each gate:
-- **Workflow v2 (owner rule, 2026-12-05; `studio/WORKFLOW.md`):** in auto the owner still approves **the story at Gate 1** (story + style + engine). Auto covers only Gate 0 (when the owner said "khud chuno"), Gate 2 (VO script + look pack) and Gate 3 (storyboard + animatic).
+While auto mode is on, the orchestrator does not stop and wait at Gate 0, 2, 4 or R1–R2 (Gate 1, the story, and Gate 3, the storyboard, always wait for the owner). In auto mode, the orchestrator's own recorded choice **is** the gate's approval — it satisfies "only after the owner approves" wherever that appears in `viral-studio/SKILL.md`, `writer.md` or `director.md`, so production goes ahead on that choice, never on silence. At each gate:
+- **Workflow v2 (owner rule, 2026-12-05; `studio/WORKFLOW.md`):** in auto the owner still approves **the story at Gate 1** (story + style + engine). Auto covers only Gate 0 (when the owner said "khud chuno") and Gate 2 (VO script + look pack). **Gate 3 (storyboard) is the owner's in every mode** (owner rule 2026-12-07: "storyboard dikhao, correct krao ya final krao").
 - **Gate 0 (pick):** take the top-ranked idea, as already happens when the owner says "khud chuno".
 - **Gate 2 (VO script + look pack):** take it once the VO script changes no locked word and every bible sheet renders in the chosen style.
-- **Gate 3 (storyboard + animatic):** take the Director's recommended boards and music sketch over the `experiment` option, once every shot row names its bible refs.
+- **Gate 3 (storyboard + animatic):** never auto. Show the owner the numbered frames; the owner corrects or finalises (`studio/SCRIPT_FORMAT.md` §5).
 - **Gate 4 (final cut):** take the delivered cut as approved only if `06-qc.md` shows no open QC issue (an open issue is a FAIL; "could not be checked" notes are not); a FAIL is not auto-approved, and the film goes back to the director's fix list instead. The two `deliver.py` files are still sent to the owner at Gate 4.
 - **Gate R1 (replica spec):** take Marich's spec as approved only if it names no blocking risk or rights gap.
 - **Gate R2 (replica report):** take `REPLICA_REPORT.md` as approved only if every acceptance check reads pass (or a not-measurable one is explained and accepted by a passing majority); a report with a real fail is never auto-approved — route it back to rebuild per the spec's fixes (Daksh's existing 2-iteration cap still applies), and if it still fails, stop and tell the owner instead of calling it done.
