@@ -1,0 +1,11 @@
+This is a 10-15 minute documentary, built chapter by chapter. Keep everything in one project folder:
+01_research, 02_script, 03_audio, 04_assets, 05_blender, 06_render, 07_post, 08_final, versions.
+Inside 02_script, 03_audio, 05_blender and 06_render, one subfolder per chapter: ch00_cold_open, ch01, ch02...
+Keep TRACKER.csv up to date: one row per shot with chapter, shot, time, shot type, assets, status (todo / still approved / rendered / final).
+Add WORKFLOW.md and CREDITS.md. After EVERY step, log in WORKFLOW.md: the exact prompt, commands, output paths, time, every mistake and its fix, my feedback word for word with the date.
+Every model, texture, photo, sound and music track goes in CREDITS.md with its link and licence.
+Never save over my .blend files. Work in a new file. Never touch Blender while it renders.
+Every build step is a saved script, so any chapter can be rebuilt from nothing.
+Each revision gets a new file name (_r2, _r3) so an old copy can never run by mistake.
+Never invent a fact, a number or a result. If something fails, log it.
+Preview first (25% size, few samples), show me, wait for my OK, then the full render.

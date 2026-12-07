@@ -21,6 +21,8 @@ For shot/composition work, the Director and phases 2, 5-8 share [Director rules]
 
 ## Viral studio
 
+For a 10–15 minute YouTube documentary in Blender, `/3d-documentary` ([pipeline](../.claude/skills/3d-documentary/SKILL.md)) runs the same gates chapter by chapter, from the owner-shared Kreelux workflow; `studio/longdoc.py` gives the word budget, the render budget and the no-overshoot camera curve.
+
 For trend-led films, `/viral-studio` ([pipeline](../.claude/skills/viral-studio/SKILL.md)) coordinates four project agents in `.claude/agents/`: **social** (trends, virality, publishing kit), **researcher** (unique angle, verified detail), **writer** (hooks, retention, the script packet for [ai-writer](../skills/ai-writer/SKILL.md)'s approval gate) and **director** (style, format, duration, production, QC). The owner's feedback is recorded by `/studio-learn` in [studio/LEARNINGS.md](../studio/LEARNINGS.md). An overview is in [studio/README.md](../studio/README.md).
 
 ## Mann: AI video editor

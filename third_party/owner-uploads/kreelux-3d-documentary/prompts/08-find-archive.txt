@@ -1,0 +1,6 @@
+Find real archive for every shot in TRACKER.csv: newspapers, photos, documents, money, maps from [PLACE, YEARS].
+Search Wikimedia Commons, Library of Congress and museum open-content collections from Blender's Python.
+Only public domain or CC0. Read the licence on each file's page, never guess it.
+Download the highest resolution there is (4,000 px+ for anything shot in macro) into 04_assets/archive/.
+Log every file in CREDITS.md with its link and licence, and the shots that use it in TRACKER.csv.
+If a document doesn't survive, make a recreation and label it on screen ("Shown: recreation").

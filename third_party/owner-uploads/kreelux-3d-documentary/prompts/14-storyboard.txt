@@ -1,0 +1,4 @@
+Storyboard chapter [N] against its voice (03_audio/ch[N]/words.json).
+Plan it as ONE long take with hidden cuts: for each moment give the time range, the voice line, shot type and reference frame, camera (move + lens), light, sound, and the cover that hides each change of place.
+Then build an animatic page for the chapter: drawn frames in the final palette, a camera move per moment, flashes on the word times, captions highlighted word by word, a scrubbable timeline, my voice.
+Add it to the film's animatic page so I can play every finished chapter in a row on my phone.

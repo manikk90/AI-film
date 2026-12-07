@@ -1,0 +1,8 @@
+Research [YOUR STORY] for a 10-15 minute documentary and build a facts table in 01_research/facts.md.
+Cover the whole story: the people, the dates, the places, the numbers, what happened before and after.
+Every fact needs 2+ independent sources, with links.
+Mark each fact: ✅ sources agree / ⚠️ sources disagree (show me the disagreement) / ❌ don't use.
+Add a "don't use" list for popular claims the sources don't support.
+For any ⚠️ number, suggest wording that stays true ("around", "reportedly").
+Then list 10 moments in the story that would make a strong scene, and the archive that probably exists for each.
+Save the final source list as 01_research/sources.md: it goes in the video description.

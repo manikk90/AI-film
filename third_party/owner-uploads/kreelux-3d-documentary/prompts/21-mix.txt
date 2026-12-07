@@ -1,0 +1,5 @@
+Write mix.py (numpy + ffmpeg, 48 kHz) and mix chapter [N]. A put(stem, sound, time, gain, start, length, fades, align) helper that can line up a sound's loudest moment (not its start) with the event time.
+Four stems: voice, music, beds, hits. Take the strike and cut times straight from the animation script.
+Duck everything under the voice: music -7 dB, beds -5 dB, long tails -3 dB, 80 ms attack, 400 ms release, driven by the voice's own level.
+Use the same balance in every chapter. Crossfade music and beds across chapter joins so nothing stops dead.
+Save the stems next to the mix so I can rebalance. Print the loudness of each stem.

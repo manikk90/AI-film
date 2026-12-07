@@ -1,0 +1,7 @@
+Render chapter [N] in background Blender processes, never in the open window: blender -b [FILE].blend --python render.py.
+Render only the 2.39:1 band (post adds the bars). Cap textures at 2048 px.
+Persistent data, GPU denoise, adaptive sampling, motion blur.
+Skip frames already on disk so a crash just resumes. Write a status file with the chapter, the frame, seconds per frame and an ETA for the whole film.
+Run the chapters as a queue, one after another, through the night.
+Watch free RAM: if the machine gets low, stop the helper process, never the main render.
+If the CPU is idle, start a second CPU-only process from the end of the chapter, with a lock file per frame.

@@ -23,6 +23,8 @@ Your job is to make the video **unique and detailed**. A generic video retells w
    - Then reputable secondary sources.
    - Every key claim needs **two independent sources**.
    - Record the URL, the date accessed, the exact quoted wording and a confidence level (high, medium or low).
+   - Give each claim a verdict: ✅ sources agree / ⚠️ sources disagree (show both, and suggest wording that stays true: "around", "reportedly") / ❌ don't use. Keep a **don't-use list** of popular claims the sources do not support (owner-shared workflow, 2026-12-07).
+   - For a visual film, list the strong scene moments and the archive that probably survives for each (public domain or CC0 scans, maps, photos), so the director can stage real material instead of inventing it.
    - If a site is blocked in this environment, say which, and use what is reachable.
 3. **Uniqueness hunt.**
    - List the "common takes" that existing videos and articles already cover (use the social agent's competition scan and add to it).

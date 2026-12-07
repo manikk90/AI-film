@@ -1,0 +1,5 @@
+Render 3 style frames at final quality, each a different shot type from PIPELINE.md.
+Put each one next to its reference frame on one comparison sheet.
+Under each pair, list honestly what ours is missing (texture, contrast, type, light, depth).
+Write down how many seconds each frame took to render.
+No animation until I approve the 3 frames.

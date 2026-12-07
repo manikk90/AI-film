@@ -1,0 +1,5 @@
+Build the map from Natural Earth (coastlines, rivers; no modern borders if the story is historical).
+Build relief from AWS Terrain Tiles (Terrarium PNGs: height = R·256 + G + B/256 − 32768 m), cached as a height grid. Low zoom for a continent map, high zoom for a landscape the camera flies through.
+Texture landscapes from Poly Haven (grass, rock, snow) by slope and altitude.
+Draw routes as glowing curves in the accent colour. Say on screen if a route is approximate.
+Save it as one map set we come back to in every chapter that travels.

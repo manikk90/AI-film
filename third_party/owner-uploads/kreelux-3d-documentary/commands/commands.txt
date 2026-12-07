@@ -1,0 +1,15 @@
+ADD A PAUSE TO A CHAPTER'S VOICE (an action moment with no words)
+Replace [T] with the time to cut at (seconds) and [PAUSE] with the length of silence.
+ffmpeg -i vo.mp3 -filter_complex "[0:a]atrim=0:[T],asetpts=N/SR/TB[a];anullsrc=r=44100:cl=mono,atrim=0:[PAUSE][s];[0:a]atrim=start=[T],asetpts=N/SR/TB[b];[a][s][b]concat=n=3:v=0:a=1[o]" -map "[o]" -c:a libmp3lame -q:a 2 vo_paused.mp3
+
+RENDER A CHAPTER IN THE BACKGROUND
+blender -b [FILE].blend --python render.py
+
+PUT A CHAPTER'S PICTURE AND MIX TOGETHER
+ffmpeg -i ch01_silent.mp4 -i ch01_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest ch01.mp4
+
+JOIN THE CHAPTERS (list them in chapters.txt, one per line: file 'ch00.mp4')
+ffmpeg -f concat -safe 0 -i chapters.txt -c copy film_joined.mp4
+
+MEASURE THE LOUDNESS OF THE WHOLE FILM
+ffmpeg -i film.mp4 -af loudnorm=print_format=summary -f null -

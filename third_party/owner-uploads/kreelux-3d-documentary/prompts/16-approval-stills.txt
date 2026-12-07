@@ -1,0 +1,4 @@
+Before rendering chapter [N], render one still at every moment (50% size, final samples), run them through the same post as the film, and put them on one numbered sheet with a label under each.
+Under each, say honestly what isn't working yet.
+Add the seconds per frame of each still.
+Wait for my OK. Fix only what I name, re-render only those stills, send a new sheet. Mark approved shots in TRACKER.csv.

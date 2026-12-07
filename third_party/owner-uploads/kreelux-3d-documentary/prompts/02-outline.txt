@@ -1,0 +1,8 @@
+Using only the ✅ facts, plan a [LENGTH]-minute documentary at about 140 spoken words a minute ([N] words in total).
+Structure:
+- Cold open (30-60 s): a moment → the stakes → a choice → stop before the answer. Then the title.
+- [5-8] chapters. Each chapter opens its own question in the first 10 seconds and answers the previous one.
+- One re-hook around the 2-minute mark and one in the middle ("but that's not the strangest part").
+- The answer to the cold open lands in the last chapter, then one closing line.
+Give it as a table: chapter, title, the question it opens, the question it answers, length, word budget, main places, fact numbers.
+Then 3 title options for the video and a chapter list with timestamps.
