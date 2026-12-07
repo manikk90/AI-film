@@ -13,7 +13,7 @@ The cure is decisions: every visible choice has a reason that comes from *this* 
 
 ## 2. The Director's Treatment (required at G1, `03-format.md` §Treatment, ≤ 60 lines)
 1. **Visual thesis.** One sentence: what the film should feel like and why, tied to the story's emotional turn. Example (illustrative): "a palace that shrinks around the queen until the last frame is one candle in black."
-2. **Three references.** Each is a real film, painter, illustrator, photographer or animator. Write exactly what we take from each one: a palette, a framing habit, a texture or a rhythm. Copy the method, never the image. "Cinematic" or "epic" is not a reference.
+2. **Three references.** At least one comes from the owner's reference reel (`studio/REFERENCE_REEL.md`, the visual bar). Each is a real film, painter, illustrator, photographer, animator or a reel clip. Write exactly what we take from each one: a palette, a framing habit, a texture or a rhythm. Copy the method, never the image. "Cinematic" or "epic" is not a reference.
 3. **Motif system.** One visual motif and one sound motif. Each appears 3+ times and changes meaning: it is introduced, then twisted, then paid off.
 4. **Colour script.** A colour and a value key per act. State the dominant hue, the accent hue and light vs dark. Name **one rule the climax breaks** (for example, the only saturated red in the film).
 5. **Shot grammar.**
@@ -119,3 +119,17 @@ Examples marked *(seen)* come from studio test frames: andhe-ka-putra and dragon
 20. The `experiment` option was considered and the decision written down
 
 `python3 studio/slop_audit.py <frames-or-video>` measures the items it can: subject centring, consecutive shot sizes, duplicate frames, global-overlay similarity, drift ratio and the shot-length spread. The AI Director scores the rest by eye with notes, in `07-qc.md` §Slop.
+
+## 8. The owner's visual bar (reference reel, owner rule 2026-12-07)
+The owner showed 8 code/Blender clips as the bar (`studio/REFERENCE_REEL.md`, per-clip notes). What the Director learned from them, applied to every film:
+1. **Real 3D, not flat 2D.** A lit 3D world (three.js or Blender) with real materials (gold, paper, wet wood, rubber, translucent tissue), real shadows, depth of field and atmosphere (fog, mist, rain, particles). A flat vector canvas with a drop shadow is below the bar.
+2. **Every light has a source.** Lanterns, lightning, a lamp, a glowing core, sun shafts through trees. Default key: warm practicals (amber/gold) against a cool ambient (teal/indigo). Bloom only on real emitters.
+3. **The camera travels, slowly and continuously.** Few cuts (the refs: 1-8 detected cuts in 12-71 s). The story runs as one move: along a track, a dive through scales, an orbit. This is motivated travel, not the aimless drift §7.14 caps: every move has a destination.
+4. **Explain with a miniature world.** A pop-up book, a toy train set, a cross-section of the ground. Each point is one object with one label, revealed when the camera arrives.
+5. **Type lives in the world or stays quiet.** Printed on the page, painted on a placard, or a small numbered chapter label lower-left with an italic serif line. Big centred word-by-word captions only for VO-led explainers. No floating glow text.
+6. **A designed ending.** A recap card that belongs to the world (a book page, a signboard) or one emotional line ("37 trillion cells. / One you."). The last frame works as the cover.
+7. **Spectacle still needs one subject and one event.** Ref 1 (same prompt, maximal vs restrained): however many effects, the frame has one subject and one clear event. Restraint holds tension longer. Default to restraint with one big event; offer the maximal version as the `experiment` until the owner picks.
+
+**Engine:** three.js or Blender first (`blender-video`, `3d-explainer`, `lemo`). Flat canvas only when the format is truly 2D (lyrics, comic), and even then with light, depth layers and material texture.
+
+**Frame check (G2, G3, G4; scored in `07-qc.md` §Slop next to §7):** (1) real depth: foreground, subject, background, atmosphere? (2) every bright thing has a source? (3) the camera moves with a reason and stays continuous where it can? (4) information sits on an object in the world, or the text is quiet and consistent? (5) holds next to refs 3, 5, 6 or 8 at phone size? A "no" on 1 or 2 fails the frame; fix it before the owner sees it.
