@@ -91,6 +91,19 @@ def write_srt(segments, path, max_words=None):
 _WHISPER = {}
 
 
+def pcm16k(media_path):
+    """Decode any media file to 16 kHz mono float32 with FFmpeg. faster-whisper's own decoder (PyAV) breaks
+    when PyAV is newer than it expects (faster-whisper 1.2.1 + PyAV 19: open() got 'metadata_errors'),
+    so it gets the decoded array instead (verified 2026-12-07)."""
+    import numpy as np
+    require(shutil.which("ffmpeg") is not None, "FFmpeg is not installed; run editor/install.sh")
+    out = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(media_path), "-f", "f32le", "-ac", "1",
+                          "-ar", "16000", "-"], capture_output=True)
+    if out.returncode != 0:
+        raise ProductionError("FFmpeg could not decode {}: {}".format(media_path, out.stderr.decode(errors="replace")[-300:]))
+    return np.frombuffer(out.stdout, dtype=np.float32)
+
+
 def whisper_segments(media_path, model="small", language=None, vad=True):
     """Run Whisper on one file and return (engine, language, segments with word timings).
     faster-whisper is preferred; its model is loaded once per process (`takes` calls this per island)."""
@@ -101,7 +114,7 @@ def whisper_segments(media_path, model="small", language=None, vad=True):
             engine = "faster-whisper"
             if ("fw", model) not in _WHISPER:
                 _WHISPER[("fw", model)] = WhisperModel(model, device="auto", compute_type="int8")
-            segs, info = _WHISPER[("fw", model)].transcribe(str(media_path), language=language, word_timestamps=True, vad_filter=vad)
+            segs, info = _WHISPER[("fw", model)].transcribe(pcm16k(media_path), language=language, word_timestamps=True, vad_filter=vad)
             for s in segs:
                 segments.append({"start": s.start, "end": s.end, "text": s.text,
                                  "words": [{"start": w.start, "end": w.end, "word": w.word} for w in (s.words or [])]})

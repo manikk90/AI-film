@@ -1,0 +1,166 @@
+{
+  "_about": "The 18 open-source video tools the owner asked for on 2026-12-07 (the list in x.com/0xnicc0/status/2129576707933749582). One row per tool: what it does, licence (read from the repo's own LICENSE file, 2026-12-07), how to install it, whether it runs in a cloud session, and what was verified here. `python3 studio/video_tools.py` reads this file; `.claude/skills/video-tools/SKILL.md` says when to use which. Licence `use`: ok = commercial use allowed; agpl = outputs are ours, never ship modified tool code; nc = non-commercial only, needs the owner's recorded words per project (`video_tools.py allow`).",
+  "checked": "2026-12-07",
+  "cache": "~/.cache/aifilm",
+  "tools": [
+    {
+      "id": "yt-dlp", "repo": "yt-dlp/yt-dlp", "licence": "Unlicense", "use": "ok",
+      "stage": "download", "job": "Download a video or audio in full quality from a link (reference study, owner's own uploads).",
+      "install": {"kind": "pip", "spec": ["yt-dlp"]},
+      "check": {"cmd": "yt-dlp"},
+      "hook": "aifilm/editor/tools.py fetch (`python3 -m aifilm.editor fetch`)",
+      "verified": "2026-12-07: 2026.12.06 installed; no download tried (sites depend on the network policy)",
+      "rules": "The owner is responsible for rights to what is downloaded; references are for study, never re-published."
+    },
+    {
+      "id": "pyscenedetect", "repo": "Breakthrough/PySceneDetect", "licence": "BSD-3-Clause", "use": "ok",
+      "stage": "cut", "job": "Find every cut (scene change) in a video, with timecodes.",
+      "install": {"kind": "pip", "spec": ["scenedetect", "click", "platformdirs", "tqdm"], "no_deps": ["scenedetect"]},
+      "check": {"cmd": "scenedetect"},
+      "verified": "2026-12-07: 0.7.4, synthetic 3-colour clip: cuts found at 2.000 s and 4.000 s, both exact",
+      "notes": "Installed --no-deps so it does not pull opencv-python over MediaPipe's opencv-contrib (two OpenCV wheels overwrite each other's cv2/). Usage: scenedetect -i in.mp4 detect-adaptive list-scenes."
+    },
+    {
+      "id": "auto-editor", "repo": "WyattBlue/auto-editor", "licence": "Unlicense", "use": "ok",
+      "stage": "cut", "job": "Cut out silent or dead sections automatically.",
+      "install": {"kind": "pip", "spec": ["auto-editor"]},
+      "check": {"cmd": "auto-editor"},
+      "verified": "2026-12-07: 31.11.0, synthetic clip with 2 s silences each side: 9.39 s -> 5.36 s",
+      "notes": "Rough pass only. Mann's `takes` (retakes, fillers, word pads) stays the edit; auto-editor output never replaces the EDL or skips the storyboard gate. Usage: auto-editor in.mp4 -o out.mp4 --no-open [--margin 0.2s]."
+    },
+    {
+      "id": "ai-shorts-generator", "repo": "Anil-matcha/AI-Youtube-Shorts-Generator", "licence": "MIT", "use": "ok",
+      "stage": "cut", "job": "Find the most viral moments of a long video and cut them into shorts.",
+      "install": {"kind": "repo", "url": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator", "requirements": ["requirements.txt", "requirements-local.txt"]},
+      "check": {"repo": "ai-shorts-generator"},
+      "needs_key": "MUAPI_API_KEY (api mode) or OPENAI_API_KEY / GEMINI_API_KEY (local mode); the studio has none",
+      "verified": "2026-12-07: not run here: every mode needs a paid LLM or MuAPI key",
+      "notes": "Same job, no key: Mann's `clips <edit> candidates.json` (Whisper transcript + Claude's own pick of moments, ranked and snapped). Use this repo only if the owner adds a key."
+    },
+    {
+      "id": "whisperx", "repo": "m-bain/whisperX", "licence": "BSD-2-Clause", "use": "ok",
+      "stage": "captions", "job": "Transcribe and force-align every word (tight word-level caption timing), optional speaker labels.",
+      "install": {"kind": "venv", "python": "3.12", "torch": ["torch~=2.8.0", "torchaudio~=2.8.0", "torchvision~=0.23.0"], "spec": ["whisperx"]},
+      "check": {"venv": "whisperx", "module": "whisperx"},
+      "drop": ["triton"],
+      "nltk": ["punkt_tab"],
+      "verified": "2026-12-07: 3.8.6 in its venv (torch 2.8.0+cpu), tiny model + wav2vec2 English aligner on a synthetic espeak line: 13 words aligned",
+      "notes": "Own venv: it pins torch 2.8 and the studio's Python has torch 2.15. Speaker labels need a Hugging Face token for pyannote (gated); ask the owner via request_credential. For Hindi the studio's own aligner (word_timing / mms_align) is already verified; WhisperX is the alternative for English and as a cross-check. The installer drops triton (about 1 GB, GPU-only) and fetches NLTK punkt_tab, which its aligner needs; behind this session's proxy NLTK refuses the download unless NLTK_ALLOW_PROXIED_URLOPEN=1. Run with NLTK_DATA=~/.cache/aifilm/venvs/whisperx/nltk_data."
+    },
+    {
+      "id": "faster-whisper", "repo": "SYSTRAN/faster-whisper", "licence": "MIT", "use": "ok",
+      "stage": "captions", "job": "Transcripts with word timings, about 4x faster than openai-whisper on CPU.",
+      "install": {"kind": "pip", "spec": ["faster-whisper"]},
+      "check": {"module": "faster_whisper"},
+      "hook": "aifilm/editor/tools.py whisper_segments (preferred engine of `transcribe` and `takes`)",
+      "verified": "2026-12-07: 1.2.1, tiny model on a synthetic espeak line: 2 segments with word timings",
+      "notes": "faster-whisper 1.2.1 cannot open files with PyAV 19 (open() got 'metadata_errors'); the studio decodes with FFmpeg first (tools.pcm16k) and passes the array."
+    },
+    {
+      "id": "mediapipe", "repo": "google-ai-edge/mediapipe", "licence": "Apache-2.0", "use": "ok",
+      "stage": "reframe", "job": "Face, pose and person segmentation: keep the face in frame, matte the person.",
+      "install": {"kind": "pip", "spec": ["mediapipe"]},
+      "check": {"module": "mediapipe"},
+      "hook": "studio/person_matte.py; aifilm/editor/reframe.py (OpenCV face tracking for reframe: auto)",
+      "verified": "2026-12-07: 1.2.2, person_matte.py on a 2 s street clip: 10 frames matted"
+    },
+    {
+      "id": "yolo", "repo": "ultralytics/ultralytics", "licence": "AGPL-3.0", "use": "agpl",
+      "stage": "track", "job": "Detect and track every person or object on screen, with stable IDs.",
+      "install": {"kind": "pip", "spec": ["ultralytics", "ultralytics-thop", "polars", "psutil", "torchvision"], "no_deps": ["ultralytics", "ultralytics-thop"], "index": {"torchvision": "https://download.pytorch.org/whl/cpu"}},
+      "check": {"module": "ultralytics"},
+      "weights": [{"name": "yolo11n.pt", "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt", "mb": 5.4}],
+      "verified": "2026-12-07: 8.4.229 + yolo11n, 2 s street clip: tracked 20 frames, 3 person IDs",
+      "notes": "AGPL-3.0: running it on our footage is fine and the video is ours; never copy its code into the studio or ship a modified copy. --no-deps keeps MediaPipe's OpenCV."
+    },
+    {
+      "id": "sam2", "repo": "facebookresearch/sam2", "licence": "Apache-2.0", "use": "ok",
+      "stage": "matte", "job": "Cut out any person or object from one click, and follow it through the video.",
+      "install": {"kind": "pip", "spec": ["sam2", "hydra-core", "iopath"], "no_deps": ["sam2"], "env": {"SAM2_BUILD_CUDA": "0"}, "no_build_isolation": true},
+      "check": {"module": "sam2"},
+      "weights": [{"name": "sam2.1_hiera_tiny.pt", "url": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt", "mb": 156}],
+      "verified": "2026-12-07: 1.1.0 + hiera tiny on CPU, synthetic circle, one positive click: mask IoU 1.000 in 3.3 s",
+      "notes": "CPU: tiny model, short clips. Bigger models and long video want the owner's Mac (MPS) or a GPU."
+    },
+    {
+      "id": "propainter", "repo": "sczhou/ProPainter", "licence": "S-Lab-1.0 (non-commercial)", "use": "nc",
+      "stage": "cleanup", "job": "Erase an object, logo or person from a shot (video inpainting).",
+      "install": {"kind": "repo", "url": "https://github.com/sczhou/ProPainter", "requirements": ["requirements.txt"]},
+      "check": {"repo": "propainter"},
+      "weights": [{"name": "ProPainter.pth", "url": "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/ProPainter.pth", "repo_subdir": "weights"},
+                  {"name": "recurrent_flow_completion.pth", "url": "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/recurrent_flow_completion.pth", "repo_subdir": "weights"},
+                  {"name": "raft-things.pth", "url": "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/raft-things.pth", "repo_subdir": "weights"}],
+      "verified": "2026-12-07: not run here: non-commercial licence, and its README sizes it for a CUDA GPU",
+      "notes": "Non-commercial: a monetised channel needs a licence from S-Lab, or a commercial-safe route (cover, crop, re-shoot, or FFmpeg delogo for a small static mark). Never auto-approved."
+    },
+    {
+      "id": "codeformer", "repo": "sczhou/CodeFormer", "licence": "S-Lab-1.0 (non-commercial)", "use": "nc",
+      "stage": "restore", "job": "Restore blurry or low-quality faces.",
+      "install": {"kind": "repo", "url": "https://github.com/sczhou/CodeFormer", "requirements": ["requirements.txt"]},
+      "check": {"repo": "codeformer"},
+      "weights": [{"name": "codeformer.pth", "url": "https://github.com/sczhou/CodeFormer/releases/download/v0.1.0/codeformer.pth", "repo_subdir": "weights/CodeFormer"}],
+      "verified": "2026-12-07: not run here: non-commercial licence",
+      "notes": "Non-commercial: same gate as propainter. Commercial-safe first step: Real-ESRGAN on the whole frame. Never use it to change who a face is."
+    },
+    {
+      "id": "real-esrgan", "repo": "xinntao/Real-ESRGAN", "licence": "BSD-3-Clause", "use": "ok",
+      "stage": "upscale", "job": "Upscale frames or clips (x2/x4, up to 4K) and clean compression blur.",
+      "install": {"kind": "pip", "spec": ["spandrel"]},
+      "check": {"module": "spandrel"},
+      "weights": [{"name": "realesr-general-x4v3.pth", "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth", "mb": 4.9},
+                  {"name": "RealESRGAN_x4plus.pth", "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth", "mb": 64}],
+      "verified": "2026-12-07: realesr-general-x4v3 loaded with spandrel 0.4 on CPU: 216x160 -> 864x640 in 0.3 s",
+      "notes": "The official `realesrgan` package needs basicsr 1.4.2, which breaks on current torchvision; spandrel (MIT) loads the same official weights. Real-ESRGAN's own weights are BSD-3."
+    },
+    {
+      "id": "rife", "repo": "hzwer/ECCV2022-RIFE", "licence": "MIT", "use": "ok",
+      "stage": "motion", "job": "Frame interpolation: smooth slow motion, 30 -> 60/120 fps.",
+      "install": {"kind": "repo", "url": "https://github.com/hzwer/ECCV2022-RIFE", "requirements": []},
+      "check": {"repo": "rife", "file": "train_log/flownet.pkl"},
+      "weights": [{"name": "RIFE HD v3 (train_log zip)", "url": "https://drive.usercontent.google.com/download?id=1APIzVeI-4ZZCEuIRE1m6WYfSCaOsi_7_&export=download&confirm=t", "mb": 11.3, "unzip_to_repo": true}],
+      "verified": "2026-12-07: HD v3 model on CPU, two synthetic frames (circle at x 200 and 280): middle frame centre x 240.1",
+      "notes": "Run from its folder: python3 inference_video.py --exp=1 --video in.mp4 (2x), --exp=2 (4x). CPU is slow on long HD clips; fallback FFmpeg minterpolate. Its requirements.txt pins old versions: the studio's torch, numpy and OpenCV already cover it."
+    },
+    {
+      "id": "demucs", "repo": "facebookresearch/demucs", "licence": "MIT", "use": "ok",
+      "stage": "audio", "job": "Split voice and music (stems).",
+      "install": {"kind": "pip", "spec": ["demucs"]},
+      "check": {"module": "demucs"},
+      "hook": "studio/separate_vocals.py",
+      "verified": "2026-12-07: htdemucs, separate_vocals.py on a 5.9 s voice + tone mix: vocals.wav and no_vocals.wav"
+    },
+    {
+      "id": "deepfilternet", "repo": "Rikorose/DeepFilterNet", "licence": "MIT OR Apache-2.0", "use": "ok",
+      "stage": "audio", "job": "Remove room noise and hum from a voice (studio voice from a noisy room).",
+      "install": {"kind": "venv", "python": "3.12", "torch": ["torch==2.5.1", "torchaudio==2.5.1"], "spec": ["deepfilternet", "numpy<2", "soundfile"]},
+      "check": {"venv": "deepfilternet", "module": "df"},
+      "weights": [{"name": "DeepFilterNet3.zip", "url": "https://raw.githubusercontent.com/Rikorose/DeepFilterNet/main/models/DeepFilterNet3.zip", "mb": 8, "dest": "~/.cache/DeepFilterNet", "unzip": true}],
+      "verified": "2026-12-07: DeepFilterNet3 in its venv, voice + pink noise at 48 kHz: noise-only tail -24 dB, RT factor 0.03",
+      "notes": "Own venv: it needs numpy < 2, which has no wheel for the studio's Python 3.13. Its built-in model download uses github.com/raw, which this network refuses; the installer fetches the zip from raw.githubusercontent.com. Run: ~/.cache/aifilm/venvs/deepfilternet/bin/deepFilter -m ~/.cache/DeepFilterNet/DeepFilterNet3 in.wav -o outdir (48 kHz)."
+    },
+    {
+      "id": "chatterbox", "repo": "resemble-ai/chatterbox", "licence": "MIT", "use": "ok",
+      "stage": "voice", "job": "Local text-to-speech voiceover with emotion control and voice cloning from a short sample.",
+      "install": {"kind": "venv", "python": "3.12", "torch": ["torch==2.6.0", "torchaudio==2.6.0"], "spec": ["chatterbox-tts"]},
+      "check": {"venv": "chatterbox", "module": "chatterbox"},
+      "verified": "2026-12-07: not run here: about 3 GB of weights from huggingface.co (ResembleAI/chatterbox) do not fit this session's disk",
+      "notes": "ElevenLabs stays the studio's voice (workflow stage 6); Chatterbox is the free/offline fallback or scratch VO for animatics. Clone only the owner's own voice or a voice with written consent; never a real person's voice without it. Its outputs carry Resemble's PerTh watermark."
+    },
+    {
+      "id": "opencut", "repo": "OpenCut-app/OpenCut", "licence": "MIT", "use": "ok",
+      "stage": "edit", "job": "Free timeline editor for the owner's own hand edits (web, desktop).",
+      "install": {"kind": "app", "url": "https://opencut.app", "steps": "Being rewritten (README, 2026-12-07); the usable version is github.com/opencut-app/opencut-classic or the web app at opencut.app. Dev setup: proto use, then moon run web:dev."},
+      "check": {"app": true},
+      "verified": "2026-12-07: not installed here: a human-facing editor; its MCP server and headless mode are listed as coming, not shipped",
+      "notes": "Agents do not drive it. The owner's finishing editor stays Editroom (Mann writes a .room for every approved render); OpenCut is an option on his own machine."
+    },
+    {
+      "id": "ffmpeg", "repo": "FFmpeg/FFmpeg", "licence": "LGPL-2.1+ (GPL parts optional)", "use": "ok",
+      "stage": "render", "job": "Cut, convert, grade, mix and render the final MP4.",
+      "install": {"kind": "system", "apt": "ffmpeg", "brew": "ffmpeg"},
+      "check": {"cmd": "ffmpeg"},
+      "hook": "the whole of aifilm/editor (render, mix, master, QC)",
+      "verified": "2026-12-07: 6.1.1 (system), used by every render"
+    }
+  ]
+}

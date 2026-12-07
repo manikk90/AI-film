@@ -52,5 +52,8 @@ python3 -m aifilm.editor fonts-install --pairing poppins-hind || echo "Font inst
 say "Whisper model (first transcription downloads it; needs huggingface.co)"
 echo "Pre-download with: python3 -c \"from faster_whisper import WhisperModel; WhisperModel('small')\""
 
+say "More tools (scene cuts, tracking, cut-outs, upscale, slow-mo, denoise ...)"
+echo "python3 studio/video_tools.py doctor   # then: python3 studio/video_tools.py install <id>  (see /video-tools)"
+
 say "Check"
 python3 -m aifilm.editor doctor
