@@ -13,7 +13,7 @@ The cure is decisions: every visible choice has a reason that comes from *this* 
 
 ## 2. The Director's Treatment (required at G1, `03-format.md` §Treatment, ≤ 60 lines)
 1. **Visual thesis.** One sentence: what the film should feel like and why, tied to the story's emotional turn. Example (illustrative): "a palace that shrinks around the queen until the last frame is one candle in black."
-2. **Three references.** Each is a real film, painter, illustrator, photographer or animator. Write exactly what we take from each one: a palette, a framing habit, a texture or a rhythm. Copy the method, never the image. "Cinematic" or "epic" is not a reference.
+2. **Three references.** At least one comes from the owner's reference reel (`studio/REFERENCE_REEL.md`, the visual bar). Each is a real film, painter, illustrator, photographer, animator or a reel clip. Write exactly what we take from each one: a palette, a framing habit, a texture or a rhythm. Copy the method, never the image. "Cinematic" or "epic" is not a reference.
 3. **Motif system.** One visual motif and one sound motif. Each appears 3+ times and changes meaning: it is introduced, then twisted, then paid off.
 4. **Colour script.** A colour and a value key per act. State the dominant hue, the accent hue and light vs dark. Name **one rule the climax breaks** (for example, the only saturated red in the film).
 5. **Shot grammar.**
