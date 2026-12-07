@@ -25,6 +25,7 @@ Measured: duration, size (ffprobe). Observed: one look at 24 evenly spaced frame
 | 8 | @Y0urDumble, "17 skills" toy train | 1080×1350 · 30 s | three.js | Toy railway diorama at night: each station is a soft clay-like prop (laptop, easel, robot, bulb, traffic light) with a numbered placard; camera tracks along the rails; string lights and warm lamps. Ends on a top-down of the whole loop + a signboard recap |
 
 ## How the Director uses it
+The learnings and the frame check are also in the craft book, `studio/CREATIVE_DIRECTION.md` §8.
 - **G1 Treatment:** at least one of the three references names a clip here and what we take (light key, camera grammar, diorama idea or type rule). Pick the engine for real depth: three.js or Blender (`blender-video`, `3d-explainer`, `lemo`) before flat canvas; canvas is allowed when the format is truly 2D (lyrics, comic) and still needs light, depth layers and material texture.
 - **G2 look pack / G3 boards:** each frame passes this check, scored in `07-qc.md` §Slop next to the slop audit:
   1. Is there real depth (foreground, subject, background, atmosphere)?
