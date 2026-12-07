@@ -2,6 +2,8 @@
 
 Synced 2026-11-22 from the owner's saved Director corrections of 2026-11-18 and the current research discussion. Apply across films. Project identities, exact tags, layouts and dialogue stay in the project's approved records. These instructions guide the assistant; they do not add a model API, background sync service or automatic semantic validator.
 
+Taste and anti-slop rules (the Treatment, the specificity test, the slop audit) live in `studio/CREATIVE_DIRECTION.md`; apply them with these shot rules.
+
 ## Planning before camera
 
 Read the requested scene/beat and approved changes. Resolve purpose, character objective, obstacle, subtext, audience knowledge, reveal timing and emotional entry/exit. Establish world geometry, positions, facing, attention, entrances, contacts and prop ownership before selecting cameras. Give each shot an information, emotional or editing purpose. Check dialogue/action time and adjacent-shot continuity. Keep this planning internal when only executable prompts are requested.

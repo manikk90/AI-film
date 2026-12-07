@@ -41,10 +41,11 @@ At each gate show one compact packet (≤ 30 lines in chat; the full packet stay
 - the story (logline, beats, full narration)
 - 3 hooks
 - the style options with frames from `projects/*/frames` where they exist
+- the Director's Treatment (`studio/CREATIVE_DIRECTION.md` §2): visual thesis, 3 references, motif, colour script, 5 refusals
 - the engine options with time and cost
 - the risks
 
-On approval write `dialogue-lock.md` and `DIGEST.md` (≤ 4 KB). On notes, send them to the writer or the desk, make version N+1 with a change list, and show it again.
+The G2, G3 and G4 packets carry the slop audit score (`studio/CREATIVE_DIRECTION.md` §7); auto mode never approves a gate that fails it. On approval write `dialogue-lock.md` and `DIGEST.md` (≤ 4 KB). On notes, send them to the writer or the desk, make version N+1 with a change list, and show it again.
 
 ## Caveman mode (owner rule, 2026-11-07: minimum tokens)
 Full rules and measured numbers: `studio/CAVEMAN.md`. For you:
