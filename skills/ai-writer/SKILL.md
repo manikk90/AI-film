@@ -39,6 +39,8 @@ Keep three lists apart: approved canon, proposed alternatives and rejected ideas
 
 ## The script packet (what the owner approves)
 
+**Owner rule, 2026-12-07:** the packet follows `studio/SCRIPT_FORMAT.md` §2: a locked topic first, then the spoken words alone in one `text` box under `## Script` (no tags, directions, tables or numbering inside), every term the viewer may not know explained at its first mention. After approval the writer adds the ElevenLabs box and the AI script (§3–4). `studio/script_check.py` checks each. The list below is the older shape; where they differ, `SCRIPT_FORMAT.md` wins.
+
 Save it where the caller says. In a `/viral-studio` run that is `04-script/SCRIPT_v<N>.md`; standalone, also use `04-script/` in the project folder. Show it in chat:
 
 1. **Logline** (one sentence), **theme**, **audience**, **length**, **language**, **voice** (who is speaking, and how).
