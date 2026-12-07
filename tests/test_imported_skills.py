@@ -14,7 +14,7 @@ SKILLS = REPO / ".claude" / "skills"
 REGISTRY = json.loads((REPO / "studio" / "IMPORTED_SKILLS.json").read_text(encoding="utf-8"))
 MARK = "<!-- studio-harness:"
 SECRET = re.compile(r"\b[0-9a-f]{40,}\b|sk_[A-Za-z0-9]{16,}|xi-api-key\s*[:=]\s*\S{8,}", re.I)
-KINDS = {"voice", "script", "song", "third-party-audio", "written", "visual", "clip", "assets"}
+KINDS = {"voice", "script", "song", "third-party-audio", "written", "visual", "clip", "assets", "title"}
 sys.path.insert(0, str(REPO / "studio"))
 import import_skills as IS  # noqa: E402
 
@@ -23,7 +23,8 @@ class ImportedSkillsTest(unittest.TestCase):
     def test_registry_matches_the_skill_folders(self):
         names = [e["name"] for e in REGISTRY]
         local = list((REPO / "studio" / "skill_sources").glob("*/SKILL.md"))
-        self.assertEqual(len(local), 44)
+        self.assertEqual(len(local), 44 + len(IS.UPLOAD))  # 2026-11-08 specs + the 2026-12-07 upload
+        self.assertTrue(IS.UPLOAD <= {p.parent.name for p in local})
         self.assertEqual(len(names), 47 + len(local))
         self.assertEqual(len(set(names)), len(names))
         on_disk = {p.name for p in SKILLS.iterdir() if (p / "SKILL.md").exists()}
@@ -46,16 +47,19 @@ class ImportedSkillsTest(unittest.TestCase):
             self.assertEqual(text.count(MARK), 1, e["name"])
             head = text.split("\n## ", 1)[0]
             still = e["name"] in IS.NO_VIDEO  # slides, not a video: first-slide preview, zip delivery
-            for needle in ["studio/SKILL_HARNESS.md", "studio/LEARNINGS.md", "third_party/ai-animation/LICENSE",
+            upload = e["name"] in IS.UPLOAD  # no licence stated: the owner-uploads note instead of MIT
+            licence = "third_party/owner-uploads/README.md" if upload else "third_party/ai-animation/LICENSE"
+            self.assertEqual(e["commit"] == IS.UPLOAD_COMMIT, upload, e["name"])
+            for needle in ["studio/SKILL_HARNESS.md", "studio/LEARNINGS.md", licence,
                            IS.WORDS[e["kind"]], "studio/check_env.py"] + (
-                    ["first finished slide"] if still else
+                    ["first finished"] if still else
                     ["3 numbered frames at 3 timecodes", "studio/deliver.py", "studio/render_canvas.cjs", "hook,mid,end"]):
                 self.assertIn(needle, head, e["name"])
             for flag in e["flags"]:
                 self.assertIn(IS.FLAG_LINES[flag], head, e["name"])
-            if e["kind"] != "visual":
+            if e["kind"] not in ("visual", "title"):
                 self.assertIn("studio/word_timing.py", head, e["name"])
-            if e["name"] != IS.ENGINE:
+            if e["name"] != IS.ENGINE and not upload:
                 self.assertIn("From [aanshai.vercel.app/skills]", text, e["name"])  # the original text is kept
             self.assertFalse(SECRET.search(text), e["name"])
 
@@ -65,7 +69,8 @@ class ImportedSkillsTest(unittest.TestCase):
                 continue
             text = (SKILLS / e["name"] / "SKILL.md").read_text(encoding="utf-8")
             self.assertEqual(text.count("## Render settings (studio)"), 1, e["name"])
-            self.assertLess(text.index("## Render settings (studio)"), text.index("From [aanshai.vercel.app/skills]"))
+            if e["name"] not in IS.UPLOAD:
+                self.assertLess(text.index("## Render settings (studio)"), text.index("From [aanshai.vercel.app/skills]"))
             for tool in set(re.findall(r"studio/[a-z_]+\.(?:py|cjs)", text)):
                 self.assertTrue((REPO / tool).exists(), (e["name"], tool))
             for script in re.findall(r"scripts/[A-Za-z0-9_]+\.py", text):
@@ -75,8 +80,14 @@ class ImportedSkillsTest(unittest.TestCase):
         for src in (REPO / "studio" / "skill_sources").glob("*/SKILL.md"):
             name = src.parent.name
             body = IS.parse(src.read_text(encoding="utf-8"), src)[1]
-            steps = body.split("## Steps", 1)[1].split("\n---\nFrom [", 1)[0].split("## Helper scripts")[0].strip()
-            self.assertIn(steps, (SKILLS / name / "SKILL.md").read_text(encoding="utf-8"), name)
+            copy = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+            if name in IS.UPLOAD:  # its own format: everything after the title is kept word for word
+                self.assertIn(body.split("\n", 2)[2].strip(), copy, name)
+                steps = None
+            else:
+                steps = body.split("## Steps", 1)[1].split("\n---\nFrom [", 1)[0].split("## Helper scripts")[0].strip()
+            if steps is not None:
+                self.assertIn(steps, copy, name)
             for f in (src.parent / "scripts").glob("*") if (src.parent / "scripts").is_dir() else []:
                 if f.is_file():
                     self.assertEqual(f.read_bytes(), (SKILLS / name / "scripts" / f.name).read_bytes(), (name, f.name))
@@ -96,6 +107,10 @@ class ImportedSkillsTest(unittest.TestCase):
             self.assertIn("original-characters", by[name]["flags"], name)
         self.assertIn("generated-media", by["miniature-painting-lyrics"]["flags"])
         self.assertEqual(by["phone-chat-lyrics"]["kind"], "song")
+        self.assertEqual(by["map-story-animation"]["kind"], "voice")
+        self.assertIn("facts", by["map-story-animation"]["flags"])
+        self.assertEqual((by["gta-vi-thumbnails"]["kind"], by["gta-vi-thumbnails"]["flags"]), ("title", ["game-ip"]))
+        self.assertIn("gta-vi-thumbnails", IS.NO_VIDEO)
 
     def test_generator_keeps_the_original_text(self):
         md = ('---\nname: demo-skill\ndescription: "Synthetic fixture skill. Use when testing."\n---\n\n# Demo\n\n'
@@ -114,6 +129,10 @@ class ImportedSkillsTest(unittest.TestCase):
         lic = (REPO / "third_party" / "ai-animation" / "LICENSE").read_text(encoding="utf-8")
         self.assertIn("MIT License", lic)
         self.assertIn("aansh.ai", lic)
+        note = (REPO / "third_party" / "owner-uploads" / "README.md").read_text(encoding="utf-8")
+        for name in IS.UPLOAD:
+            self.assertIn(f"`{name}`", note)
+        self.assertIn("no licence", note)
         menu = (REPO / "studio" / "STYLE_MENU.md").read_text(encoding="utf-8")
         for e in REGISTRY:
             self.assertIn(f"`/{e['name']}`", menu)

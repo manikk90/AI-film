@@ -21,7 +21,7 @@ owner's ask ─► intake A: researcher + social bring 5 viral ideas ─► [Gat
    researcher: research + FACTS + detail bank (+ social competition scan)
                          │
    writer (story agent): rich story, final narration words ─► AI Director + social critique ─► vN+1
-   AI Director: style (top 3 of 243 + experiment) + engine (code | Blender, time + cost)
+   AI Director: style (top 3 of 245 + experiment) + engine (code | Blender, time + cost)
                          │
    [Gate 1: owner approves story + style + engine]  ◄── always the owner, even in auto; words locked
                          │
@@ -68,7 +68,7 @@ Every finished film comes with `final/editor/`, a timeline the owner opens in **
 
 ## Ready formats (imported skills)
 
-The studio has 91 format skills: 47 from the owner's Ai-Animation repo and 44 from the owner's specs (2026-11-08), listed in `studio/IMPORTED_SKILLS.json` and under "Ready formats" in `STYLE_MENU.md`. They include `/madhubani-kahani`, `/katha-video`, `/lyric-video`, `/hindi-lyric-video`, `/anime-reel`, `/talking-head-edit`, many reel edits, lyric videos, effects and looks, and `daksh-ai` with its own engine.
+The studio has 93 format skills: 47 from the owner's Ai-Animation repo, 44 from the owner's specs (2026-11-08) and 2 from the owner's upload (2026-12-07: `/map-story-animation`, `/gta-vi-thumbnails`), listed in `studio/IMPORTED_SKILLS.json` and under "Ready formats" in `STYLE_MENU.md`. They include `/madhubani-kahani`, `/katha-video`, `/lyric-video`, `/hindi-lyric-video`, `/anime-reel`, `/talking-head-edit`, many reel edits, lyric videos, effects and looks, and `daksh-ai` with its own engine.
 
 - **Calling them:** call one directly ("`/madhubani-kahani kahani.mp3`"), or let the director pick one as the format.
 - **Running them:** every one runs inside [`SKILL_HARNESS.md`](SKILL_HARNESS.md):

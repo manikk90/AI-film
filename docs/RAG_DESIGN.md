@@ -19,7 +19,7 @@ The director alone averaged 283k tokens per request.
 
 The studio's knowledge has outgrown "read the file". In the repo (measured 2026-11-22) it is 257 markdown files and
 1.7 MB:
-- 91 format skills, 6 agents
+- 93 format skills, 6 agents
 - 150 style sheets in `styles/` and `editor/styles/`
 - the harness and `LEARNINGS.md`, plus docs
 
@@ -222,7 +222,7 @@ CI runs the BM25-only eval on the repo, since the model is not in CI.
 
 **Differences from the plan above:**
 - `docs/DIRECTOR_RULES.md` is ranked as R2 (procedure), not R3: AGENTS.md makes it a rule source.
-- The 91 format skills repeat the generated harness block; it is blanked before chunking (line numbers kept), so the
+- The 93 format skills repeat the generated harness block; it is blanked before chunking (line numbers kept), so the
   harness is retrieved once, from `studio/SKILL_HARNESS.md`.
 - Without dense vectors, "same topic" between two current owner rules is word overlap (Jaccard ≥ 0.3 in one
   LEARNINGS section). The older one is labelled `older: a newer related rule (<date>, line N) wins on conflict`, not

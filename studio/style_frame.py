@@ -1636,7 +1636,9 @@ def skill_palette(slug):
         if n:
             cnt[h] += n
             how = "hex" if hcnt else "words"
-    cols = [h for h, _ in cnt.most_common() if not _near_bw(hx(h))]
+    # hex colours first (the docstring's rule), then colour words; each group by frequency
+    cols = [h for h, _ in sorted(cnt.most_common(), key=lambda kv: (kv[0] not in hcnt, -kv[1]))
+            if not _near_bw(hx(h))]
     uniq = []
     for h in cols:
         if all(np.linalg.norm(hx(h) - hx(u)) > .12 for u in uniq):
@@ -1726,6 +1728,7 @@ SKILL_ROWS = [
     ("folk", r"katha|aarti|madhubani|miniature|mythic", "ornate-folk", {}),  # ornate folk ornament
     ("crime", r"mirzapur|crime|dark|maut", "film-grade", {"variant": "gritty", "grain": 9, "scratches": 3, "letterbox": False}),
     ("kids", r"kids|pastel|cartoon|woof", "flat-vector", {"variant": "pastel"}),  # pastel flat, thick round outline
+    ("thumbnail", r"thumbnail|\bgta\b", "neon-glow", {}),  # dark neon night street behind a hero cut-out
     ("neon", r"neon|glow|night", "neon-glow", {}),  # emissive, hue from the palette
     ("phone", r"chat|phone|\bui\b|iphone|instagram|news|glass|card", "crt-screen", {"variant": "phone"}),  # device frame + glass
     ("duotone", r"spotify|pink", "flat-vector", {"variant": "duotone"}),  # two-colour map
