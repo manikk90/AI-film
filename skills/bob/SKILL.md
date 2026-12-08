@@ -29,3 +29,7 @@ At completion record scoped corrections and actual test outcomes using `referenc
 
 ## Repository synchronization
 Read `references/repo-sync.md` and the learning ledger before work. At task completion, capture verified reusable lessons and synchronize only Bob-owned changes through the guarded PR workflow. Never bypass production approval gates.
+
+
+## Mandatory visual quality gate (owner correction, 2026-12-08)
+V1 primitive scenes are blocking-only, not cinematic completion. Before scaling an action scene, prove one suitable licensed/refined mesh, actual articulated motion, measured rest bounds, correct contact, lighting and three distinct camera compositions against the supplied bottom Blender reference. Keep technical and visual acceptance separate. If Blender, appropriate assets or independent review are unavailable, state the blocker and label the artifact a benchmark or blockout. Do not substitute primitive actors and declare cinematic success. A locally tested V2 mesh-first prototype exists; implementation import to the repository and Blender execution are pending. Read the latest learning ledger for verified evidence and limits.

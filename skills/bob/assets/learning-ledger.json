@@ -50,6 +50,16 @@
       "evidence": "Reference bottom render shows recognizable continuous creature forms, clear interaction poses, dense skyline and visible fire/smoke/debris. Actual generated samples show faceted disconnected primitives and repetitive street views. Manifest has zero mesh entities, 46 boxes, 24 groups, 8 spheres; 3 actor groups use [1,1,1] master_size.",
       "status": "Owner rejection confirmed; corrective architecture proposed, not implemented or tested.",
       "pending": "One licensed mesh + rig + cinematic lighting proof, verified render backend, contact and actual geometry bounds, reference-based visual review."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V2 mesh-first benchmark",
+      "type": "observed_test",
+      "issue": "Owner rejected V1 primitive scene against reference Blender render.",
+      "change": "Local V2 package uses licensed embedded glTF Fox asset, actual skeletal deformation baked into mesh clips, software depth-buffer rendering, native VTK/EGL PNG renderer and reusable browser/FFmpeg preview export. Apply mandatory reference-matched visual gate before scaling a cinematic scene; V1 only for blockouts.",
+      "evidence": "Local benchmark: 1728 vertices, 576 triangles, 24 joints, Walk/Run/Survey. Tested camera changes, object edits, differing mesh vertex poses, scale drift/restore, clean PNG label equality, saved HTML reopening, handoff and six frame-grid-aligned references. Native VTK/EGL PNG and 5s 800x450 12fps 60-frame MP4 exported. Blender unavailable; network blocked.",
+      "status": "Local mesh proof of concept verified; reference-level visual quality not achieved. New implementation packaged locally, not yet imported to GitHub.",
+      "pending": "Import full V2 code to repo, test Blender adapter, licensed action-specific assets, native rig and contact, animation blending, cinematic rendering, independent model QC."
     }
   ],
   "next_entry_fields": [
