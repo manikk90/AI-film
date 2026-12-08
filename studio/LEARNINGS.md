@@ -121,4 +121,11 @@ Format: `- YYYY-MM-DD · kind · rule. Why: … Source: "<owner's words>" (proje
 - 2026-11-01 · observed · A file sent to the owner from a cloud session can be at most 400 MiB. For a long editor package, build it with `--crf 18` (still visually lossless) or send the picture separately. Why: the 2-minute Ramayana package zipped to 433 MiB at CRF 16 and could not be sent; at CRF 18 it was 321 MiB. (ramayana)
 - 2026-11-01 · owner · Use ElevenLabs for voice and SFX when it is reachable. The key lives only in the environment variable `ELEVENLABS_API_KEY`, never in chat or files. Source: "isko use krke sound or voice over banaya kro" (all)
 
-- 2026-11-08 · owner · ElevenLabs covers music generation too, not only voice/SFX, when the account and the host are reachable (studio already prefers ElevenLabs for voice/SFX). Source: "voiceover or music elevenlabs se bnana" (Nani ki Aakhri Kahani)
+- 2026-11-08 · owner · ElevenLabs covers music generation too, not only voice/SFX, when the account and the host are reachable (studio already prefers ElevenLabs for voice/SFX). Source: "voiceover or music elevenlabs se bnana" (Nani ki Aakhri Kahani)- 2026-12-08 · owner · Install the `cinematic-film` skill (github.com/Moh4696/cinematic-skill, MIT) as a studio skill. It is a Skia engine for narrated films: one camera over a board of archive photos, documents, maps, cards and numbers, timed to the voice. Use it for documentary, history and explainer films that need real photos or documents. The studio's gates, voice and rights rules apply on top; see the Studio notes in its `SKILL.md`. Source: "https://github.com/Moh4696/cinematic-skill.git install this skills"
+- 2026-12-08 · observed · cinematic-film, checked in the cloud session:
+  - The template film ran from start to finish: a 24.9 s 720p draft with voice, effects and mix.
+  - On-screen Devanagari breaks, because type is drawn one character at a time. Keep typed labels in Latin and make Hindi captions with Mann.
+  - 9:16 needs its own layout.
+  - `render.py` hangs if `prep_assets.py` has not run.
+  - Wikimedia gave HTTP 429.
+  - `build_sfx.py` synthesises its effects. Per the owner's sound rule, use them only for scratch; final effects are recorded samples or ElevenLabs placed on its cue list.
