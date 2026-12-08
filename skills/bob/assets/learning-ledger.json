@@ -21,6 +21,24 @@
       "sample_count": 5,
       "status": "Observed local test; timing alignment fix proposed, not implemented",
       "pending": "Native WebGL, full motion/rig/contact, frame-aligned export change and independent model QC."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob browser renderer v1 / third action-scene regression",
+      "type": "observed_regression",
+      "issue": "Initial city-scale scene had two obstructed cameras and long road polygons incorrectly painted over actors in Canvas fallback.",
+      "change": "Move camera stations into clear street volume; use the single ground surface for the road and segment long sidewalk geometry. Use frame-aligned shot boundaries. Export silent motion reference by deterministic browser rendering and FFmpeg encoding.",
+      "evidence": "Five corrected shot samples inspected; browser camera, orbit, clean label export equality, scale drift/restore, object edit JSON and handoff tests passed. Encoded 144 frames at 640x360, 12 fps, verified duration 12 seconds by ffprobe.",
+      "sample_count": 5,
+      "metrics": {
+        "entities": 78,
+        "shots": 5,
+        "preview_frames": 144,
+        "preview_fps": 12,
+        "preview_seconds": 12
+      },
+      "status": "Observed local Canvas fallback test; scene-specific fixes and offline MP4 export demonstrated, not integrated as a reusable exporter.",
+      "pending": "Native WebGL, physics-based destruction, rigged creatures, independent visual QC, calibrated structural passes and reusable video exporter."
     }
   ],
   "next_entry_fields": [
