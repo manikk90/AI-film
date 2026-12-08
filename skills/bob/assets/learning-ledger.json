@@ -143,6 +143,25 @@
       "evidence": "Seven declaration regression tests passed. Native VTK 800x450 matched samples at 1.50, 3.50, 5.25s; same actor meshes, rig, positions, motion, props, geometry, duration and cuts. Camera and lighting changed together. First low-angle lighting trial obscured faces and was rejected. Revised direction and fill improve sample face and hand readability; lower wide and tighter two-shot/OTS bring attention to exchange. Generic setting, low-poly faces and gestures remain.",
       "status": "Workflow and validator implemented; sampled frame comparison self-reviewed, not independent creative acceptance. No full-sequence or audience test performed.",
       "pending": "Production-design and palette/material refinement on approved assets; observable performance and editorial timing test; native Blender, reference-level output and owner review."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob portable HTML delivery and compact rig-backed playback",
+      "type": "owner_delivery_feedback_and_observed_regression",
+      "source": "Accessible Bob task delivery corrections and fresh local Chromium regression against two scene export variants; no private scene assets included.",
+      "issue": "User needed an actual scene-specific HTML rather than a scene plan, and repeatedly asked whether it opened. A successful in-page render does not prove the delivered attachment opens on the user's device. Full per-vertex baked clips made a portable scene unnecessarily large.",
+      "change": "Deliver an actual verified artifact for scene-build requests unless only planning is requested. For large skinned scenes, consider retaining bind geometry, joint/skin matrix samples and rig weights instead of duplicating baked vertex arrays when the browser can reconstruct them. Retain baked clips for unsupported rigs. Before adopting compact storage in the shared engine, compare vertex poses at representative frames against the full baseline, validate edits and actual saved-HTML reopening, measure payload and startup cost, and separately test the intended delivery/opening path. Do not report chat preview, downloaded file or device opening as passed from an in-page harness alone.",
+      "evidence": "Fresh local Chromium document-content tests loaded both variants with zero page errors, same scene and non-clip assets, and unchanged joint and skin samples. Five sampled frames across three skinned actors had maximum absolute vertex-coordinate error 1.1920928955078125e-7. Compact joint-offset edit changed vertices and persisted after HTML download and fresh document-content reopening. Direct file navigation for both variants returned ERR_BLOCKED_BY_ADMINISTRATOR. Single-run initialization timings include document load and first ready state, not a controlled throughput benchmark.",
+      "sample_count": 5,
+      "metrics": {
+        "full_html_bytes": 46512043,
+        "compact_html_bytes": 3133539,
+        "full_ready_seconds": 19.41,
+        "compact_ready_seconds": 0.81,
+        "max_vertex_absolute_error": 1.1920928955078125e-7
+      },
+      "status": "Scene-export-specific compact storage and fresh content-harness regression verified. Reusable shared-engine implementation not imported or certified. Delivery-path distinction is a required reporting gate.",
+      "pending": "Synthetic compact-storage regression in shared builder/browser and offline consumers; long playback performance, additional rigs, full sequence visual equivalence, actual chat attachment/user-device opening, native Blender and owner visual acceptance."
     }
   ],
   "next_entry_fields": [
