@@ -124,6 +124,25 @@
       "evidence": "15 invalid mutations rejected; Chromium workspace regression passed; 5-second 1080p 60-frame H264, 1-second AAC mux, native VTK PNG, 30-second retime sampled at 13 timestamps, structural packet with 24 joints per actor. Actual Blender unavailable; external DNS blocked.",
       "status": "Local technical improvements verified; visual gates pending; full reusable source files hash-verified for GitHub import, CI/merge pending.",
       "pending": "Approved human and temple assets, native Blender run, skeleton editing/IK/contact, advanced VFX/materials, independent model routing and reference-quality test."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "V4 synthetic human rig and scene benchmark",
+      "type": "observed_test",
+      "change": "Two original skinned humanoids, analytic baked gestures, shared Python/browser additive joint deformation, point attachment, supported GLB loading, compiler cache, native smooth shading and evaluated Blender transfer job.",
+      "evidence": "Three V4 tests and prior V3/V3.1 tests pass. 17 joints per actor, 9 assets, 12 instances; zero-offset equivalence, browser/Python 3e-6 match, edited HTML reopen. 72-frame H264 exact 6s, 1280x720 native PNG; 144-frame transfer cache; 9/9 cache hits.",
+      "status": "Technical human benchmark verified; visual quality not reference-level; no native Blender runtime.",
+      "pending": "Approved character/location assets, actual native Blender execution, full rig editing/retargeting, contact, expressions, physics and VFX, independent QC."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V5 art direction and shot-purpose correction",
+      "type": "owner_feedback_and_observed_test",
+      "issue": "Owner identified average art direction and direction despite functional V4; generic synthetic courtyard, weak attention and mechanically staged performance.",
+      "change": "Added creative-direction workflow, existing specialist skill coordination, shot-level intent contract, scene-digest audit and same-assets comparison. No changes to V4 renderer or interface.",
+      "evidence": "Seven declaration regression tests passed. Native VTK 800x450 matched samples at 1.50, 3.50, 5.25s; same actor meshes, rig, positions, motion, props, geometry, duration and cuts. Camera and lighting changed together. First low-angle lighting trial obscured faces and was rejected. Revised direction and fill improve sample face and hand readability; lower wide and tighter two-shot/OTS bring attention to exchange. Generic setting, low-poly faces and gestures remain.",
+      "status": "Workflow and validator implemented; sampled frame comparison self-reviewed, not independent creative acceptance. No full-sequence or audience test performed.",
+      "pending": "Production-design and palette/material refinement on approved assets; observable performance and editorial timing test; native Blender, reference-level output and owner review."
     }
   ],
   "next_entry_fields": [

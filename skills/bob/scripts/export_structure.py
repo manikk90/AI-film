@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
+from rig_runtime import state, transform, motion_position
 
 def packet(html,out,frame,width=800,height=450):
     out=Path(out);out.mkdir(parents=True,exist_ok=True);payload=json.JSONDecoder().raw_decode(Path(html).read_text().split('const DATA=/*BOB_V2*/',1)[1])[0];s=payload['scene'];assets=payload['assets'];total=round(s['duration']*s['fps'])
@@ -25,9 +26,7 @@ def packet(html,out,frame,width=800,height=450):
     for e in s['entities']:
         a=assets[e['asset_id']]
         if e['kind']!='actor' or not a.get('joint_names'):continue
-        stopped='Survey' in a['clips'] and t>=e.get('stop',1e9);clip=a['clips']['Survey' if stopped else e['clip']];tt=t-e['stop'] if stopped else t;f=(tt%clip['duration'])/clip['duration']*(clip['count']-1);i=int(f);k=min(i+1,clip['count']-1);raw=np.frombuffer(base64.b64decode(clip['joint_frames']),dtype='<f4').reshape(clip['count'],-1,3);v=(raw[i]*(1-f+i)+raw[k]*(f-i))*e['scale'];angle=math.radians(e['yaw']);rot=np.array([[math.cos(angle),0,math.sin(angle)],[0,1,0],[-math.sin(angle),0,math.cos(angle)]]);pos=e['position'];ks=e.get('motion',[])
-        if ks:pos=[np.interp(t,[k['time'] for k in ks],[k['position'][j] for k in ks]) for j in range(3)]
-        v=v@rot.T+np.array(pos);cam=q['camera'];basis=q['basis'];rel=v-np.array(cam['position']);xyz=rel@np.array([basis['right'],basis['up'],basis['forward']]).T;projected=[]
+        _,v=state(a,e,t,False);v=transform(v,e,motion_position(e,t));cam=q['camera'];basis=q['basis'];rel=v-np.array(cam['position']);xyz=rel@np.array([basis['right'],basis['up'],basis['forward']]).T;projected=[]
         for x,y,zv in xyz:projected.append([basis['principal'][0]+x*basis['focal_px']/zv,basis['principal'][1]-y*basis['focal_px']/zv] if zv>=.06 else None)
         joints.append({'entity':e['id'],'joint_names':a['joint_names'],'world_m':v.tolist(),'projected_px':projected})
     q['joints']=joints;q['limitations']=['Depth is camera-forward metres from the actual software z-buffer; sky is NaN, approximate shadow-plane geometry affects depth.','Instance ID 0 is background/ground/unassigned; no semantic segmentation guarantee.','Joint coordinates are baked source-rig samples, not OpenPose or solved performance. No occlusion labels.','Do not assume target AI model supports these formats.'];(out/'calibration.json').write_text(json.dumps(q,indent=2,allow_nan=False));return q

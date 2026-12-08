@@ -4,7 +4,8 @@ import argparse, base64, json, math, tempfile
 from pathlib import Path
 import numpy as np
 import vtk
-from render_native import position, poly_actor, rgb
+from render_native import poly_actor, rgb
+from rig_runtime import position, state
 
 def render(html,out,t,width=960,height=540):
     text=Path(html).read_text(); payload=json.JSONDecoder().raw_decode(text.split('const DATA=/*BOB_V2*/',1)[1])[0]; s=payload['scene']; assets=payload['assets']; r=vtk.vtkRenderer(); r.SetBackground(*[v/255 for v in s['lighting']['sky_bottom']]);r.SetBackground2(*[v/255 for v in s['lighting']['sky_top']]);r.GradientBackgroundOn();r.AutomaticLightCreationOff();w=vtk.vtkRenderWindow();w.SetOffScreenRendering(1);w.SetSize(width,height);w.SetMultiSamples(4);w.AddRenderer(r)
@@ -22,12 +23,12 @@ def render(html,out,t,width=960,height=540):
             if m['kind']!='skinned':continue
             path=Path(tmp)/(id+'.png');path.write_bytes(base64.b64decode(m['texture'].split(',',1)[1]));reader=vtk.vtkPNGReader();reader.SetFileName(str(path));reader.Update();readers.append(reader);tex=vtk.vtkTexture();tex.SetInputConnection(reader.GetOutputPort());tex.InterpolateOn();textures[id]=tex
         for e in s['entities']:
-            m=assets[e['asset_id']];p=position(e,t);k=e['scale'];ang=math.radians(e['yaw']);rot=np.array([[math.cos(ang),0,math.sin(ang)],[0,1,0],[-math.sin(ang),0,math.cos(ang)]])
+            m=assets[e['asset_id']];p=position(e,t,s,assets);k=e['scale'];ang=math.radians(e['yaw']);rot=np.array([[math.cos(ang),0,math.sin(ang)],[0,1,0],[-math.sin(ang),0,math.cos(ang)]])
             def world(v):return np.asarray(v).reshape(-1,3)*k@rot.T+p
             if m['kind']=='static':
                 for part in m['parts']:mat(poly_actor(world(part['vertices']),part['indices']),tuple(a*b for a,b in zip(rgb(part['color']),rgb(e['color']))))
             else:
-                stop=e.get('stop',1e9);name='Survey' if t>=stop and 'Survey' in m['clips'] else e['clip'];tt=t-stop if t>=stop else t;c=m['clips'][name];f=tt%c['duration']/c['duration']*(c['count']-1);a=int(f);b=min(a+1,c['count']-1);v=np.frombuffer(base64.b64decode(c['frames']),dtype='<f4').reshape(c['count'],-1,3);uv=np.array(m['uv']).reshape(-1,2);uv[:,1]=1-uv[:,1];obj=poly_actor(world(v[a]*(1-f+a)+v[b]*(f-a)),m['indices'],uv);obj.SetTexture(textures[e['asset_id']]);mat(obj,rgb(e['color']))
+                v,_=state(m,e,t);uv=np.array(m['uv']).reshape(-1,2);uv[:,1]=1-uv[:,1];obj=poly_actor(world(v),m['indices'],uv,smooth=True);obj.SetTexture(textures[e['asset_id']]);mat(obj,rgb(e['color']))
         for loc,intensity,color in [(np.array(s['lighting']['direction'])*20,s['lighting']['intensity']*1.6,(1,.91,.78)),([4,8,-6],.35,(.77,.87,1))]:
             light=vtk.vtkLight();light.SetLightTypeToSceneLight();light.SetPosition(*loc);light.SetFocalPoint(0,0,0);light.SetColor(*color);light.SetIntensity(intensity);light.SetPositional(False);r.AddLight(light)
         sh=next((v for v in s['shots'] if v['start']<=t<v['end']),s['shots'][-1]);
