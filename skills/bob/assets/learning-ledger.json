@@ -115,6 +115,15 @@
       "change": "Proposed priority: robust scene schema and validator with negative tests, actual master-scale policy, camera basis/near-plane handling, configurable world, correct asset-specific metadata and versioned handoff; then approved character/location asset and native Blender benchmark with contact/acting. Keep verified V3 controls as regression baseline.",
       "status": "Audit completed; fixes proposed, not implemented.",
       "pending": "Full V3 source sync, visual benchmark, Blender execution, independent QC, longer-scene testing, PR merge."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V3.1 local audit repair",
+      "type": "observed_test",
+      "change": "Strict scene validation, adaptive camera basis, near-plane clipping, data-driven world, bounded undo/redo, pick buffer, retime/cut editing, animated camera path, local asset registration, native-resolution offline export and audio mux, structural depth/instance/joint reference packet.",
+      "evidence": "15 invalid mutations rejected; Chromium workspace regression passed; 5-second 1080p 60-frame H264, 1-second AAC mux, native VTK PNG, 30-second retime sampled at 13 timestamps, structural packet with 24 joints per actor. Actual Blender unavailable; external DNS blocked.",
+      "status": "Local technical improvements verified; visual gates pending; full reusable source files hash-verified for GitHub import, CI/merge pending.",
+      "pending": "Approved human and temple assets, native Blender run, skeleton editing/IK/contact, advanced VFX/materials, independent model routing and reference-quality test."
     }
   ],
   "next_entry_fields": [
