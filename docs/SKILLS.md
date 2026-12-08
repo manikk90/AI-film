@@ -26,3 +26,6 @@ For trend-led films, `/viral-studio` ([pipeline](../.claude/skills/viral-studio/
 ## Mann: AI video editor
 
 For the owner's own raw footage, the **mann** agent ([definition](../.claude/agents/mann.md)) edits with FFmpeg, Whisper, yt-dlp and Hyperframes. `/mann-edit` ([skill](../.claude/skills/mann-edit/SKILL.md)) runs ingest → cut plan → **storyboard approval** → render → QC → delivery as 2 files (`studio/deliver.py`); there is no separate final-cut approval round. `/mann-style-lab` ([skill](../.claude/skills/mann-style-lab/SKILL.md)) turns reference videos into style sheets in [editor/styles/](../editor/styles/README.md). Corrections are recorded by `/studio-learn` in the Editor section of the ledger and, when measurable, in [editor/rules.json](../editor/rules.json). Commands and the EDL format: [editor/README.md](../editor/README.md).
+
+## Shared knowledge engine
+Use the [Daksh Filmmaking Knowledge Engine](FILMMAKING_KNOWLEDGE_ENGINE.md) for idea-to-release knowledge, role routing, creative decision intelligence, editorial and anti-slop checks, cross-department handoffs and evidence-backed learning. Existing specialists retain ownership; uncovered functions are roles, not installed agents.
