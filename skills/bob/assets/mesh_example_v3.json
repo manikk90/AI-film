@@ -1,0 +1,440 @@
+{
+  "schema": "bob.meshscene/3",
+  "title": "Forest Crossing | V3 Asset Benchmark",
+  "source": "Synthetic V3 technical benchmark, not Laddu Gopal or reference-level acceptance.",
+  "duration": 5,
+  "fps": 24,
+  "entities": [
+    {
+      "id": "fox_a",
+      "name": "Fox A",
+      "kind": "actor",
+      "position": [
+        -3.1,
+        0,
+        0.25
+      ],
+      "yaw": 90,
+      "scale": 0.85,
+      "master_scale": 0.85,
+      "color": "#ffffff",
+      "clip": "Walk",
+      "motion": [
+        {
+          "time": 0,
+          "position": [
+            -3.1,
+            0,
+            0.25
+          ]
+        },
+        {
+          "time": 2.5,
+          "position": [
+            -1.15,
+            0,
+            0.25
+          ]
+        },
+        {
+          "time": 5,
+          "position": [
+            -1.15,
+            0,
+            0.25
+          ]
+        }
+      ],
+      "stop": 2.5,
+      "asset_id": "fox",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "fox_b",
+      "name": "Fox B",
+      "kind": "actor",
+      "position": [
+        3.3,
+        0,
+        -0.35
+      ],
+      "yaw": -90,
+      "scale": 1.05,
+      "master_scale": 1.05,
+      "color": "#f0d6ba",
+      "clip": "Walk",
+      "motion": [
+        {
+          "time": 0,
+          "position": [
+            3.3,
+            0,
+            -0.35
+          ]
+        },
+        {
+          "time": 2.5,
+          "position": [
+            1.2,
+            0,
+            -0.35
+          ]
+        },
+        {
+          "time": 5,
+          "position": [
+            1.2,
+            0,
+            -0.35
+          ]
+        }
+      ],
+      "stop": 2.5,
+      "asset_id": "fox",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "stone",
+      "name": "Trail stone",
+      "kind": "prop",
+      "position": [
+        -2.7,
+        0,
+        -2.1
+      ],
+      "yaw": 20,
+      "scale": 1,
+      "color": "#ffffff",
+      "asset_id": "rocks",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "tree1",
+      "name": "Pine foreground",
+      "kind": "environment",
+      "position": [
+        -5.2,
+        0,
+        2.4
+      ],
+      "yaw": 15,
+      "scale": 1.45,
+      "color": "#ffffff",
+      "asset_id": "tree",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "tree2",
+      "name": "Pine right",
+      "kind": "environment",
+      "position": [
+        5.3,
+        0,
+        1.6
+      ],
+      "yaw": 0,
+      "scale": 1.5,
+      "color": "#ffffff",
+      "asset_id": "tree",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "tree3",
+      "name": "Pine rear A",
+      "kind": "environment",
+      "position": [
+        -4,
+        0,
+        -4.7
+      ],
+      "yaw": 0,
+      "scale": 1.6,
+      "color": "#ffffff",
+      "asset_id": "tree",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "tree4",
+      "name": "Pine rear B",
+      "kind": "environment",
+      "position": [
+        1.2,
+        0,
+        -5.2
+      ],
+      "yaw": 0,
+      "scale": 1.8,
+      "color": "#ffffff",
+      "asset_id": "tree",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "tree5",
+      "name": "Pine rear C",
+      "kind": "environment",
+      "position": [
+        5,
+        0,
+        -5.7
+      ],
+      "yaw": 0,
+      "scale": 1.6,
+      "color": "#ffffff",
+      "asset_id": "tree",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "tree6",
+      "name": "Pine far",
+      "kind": "environment",
+      "position": [
+        -0.8,
+        0,
+        -8.5
+      ],
+      "yaw": 0,
+      "scale": 2.1,
+      "color": "#ffffff",
+      "asset_id": "tree",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "rock2",
+      "name": "Path boulder",
+      "kind": "prop",
+      "position": [
+        3.8,
+        0,
+        -2.1
+      ],
+      "yaw": 45,
+      "scale": 1.5,
+      "color": "#ffffff",
+      "asset_id": "rocks",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "rock3",
+      "name": "Foreground boulder",
+      "kind": "prop",
+      "position": [
+        -3.9,
+        0,
+        2.1
+      ],
+      "yaw": 15,
+      "scale": 0.85,
+      "color": "#ffffff",
+      "asset_id": "rocks",
+      "asset_version": "1.0.0"
+    },
+    {
+      "id": "fern0",
+      "name": "Fern 1",
+      "kind": "environment",
+      "asset_id": "fern",
+      "asset_version": "1.0.0",
+      "position": [
+        -5.5,
+        0,
+        2.0
+      ],
+      "yaw": 0,
+      "scale": 0.75,
+      "color": "#ffffff"
+    },
+    {
+      "id": "fern1",
+      "name": "Fern 2",
+      "kind": "environment",
+      "asset_id": "fern",
+      "asset_version": "1.0.0",
+      "position": [
+        -3.9,
+        0,
+        -2.0
+      ],
+      "yaw": 23,
+      "scale": 0.75,
+      "color": "#ffffff"
+    },
+    {
+      "id": "fern2",
+      "name": "Fern 3",
+      "kind": "environment",
+      "asset_id": "fern",
+      "asset_version": "1.0.0",
+      "position": [
+        -2.3,
+        0,
+        2.0
+      ],
+      "yaw": 46,
+      "scale": 0.75,
+      "color": "#ffffff"
+    },
+    {
+      "id": "fern3",
+      "name": "Fern 4",
+      "kind": "environment",
+      "asset_id": "fern",
+      "asset_version": "1.0.0",
+      "position": [
+        -0.6999999999999993,
+        0,
+        -2.0
+      ],
+      "yaw": 69,
+      "scale": 0.75,
+      "color": "#ffffff"
+    },
+    {
+      "id": "fern4",
+      "name": "Fern 5",
+      "kind": "environment",
+      "asset_id": "fern",
+      "asset_version": "1.0.0",
+      "position": [
+        0.9000000000000004,
+        0,
+        2.0
+      ],
+      "yaw": 92,
+      "scale": 0.75,
+      "color": "#ffffff"
+    },
+    {
+      "id": "fern5",
+      "name": "Fern 6",
+      "kind": "environment",
+      "asset_id": "fern",
+      "asset_version": "1.0.0",
+      "position": [
+        2.5,
+        0,
+        -2.0
+      ],
+      "yaw": 115,
+      "scale": 0.75,
+      "color": "#ffffff"
+    },
+    {
+      "id": "fern6",
+      "name": "Fern 7",
+      "kind": "environment",
+      "asset_id": "fern",
+      "asset_version": "1.0.0",
+      "position": [
+        4.100000000000001,
+        0,
+        2.0
+      ],
+      "yaw": 138,
+      "scale": 0.75,
+      "color": "#ffffff"
+    },
+    {
+      "id": "fern7",
+      "name": "Fern 8",
+      "kind": "environment",
+      "asset_id": "fern",
+      "asset_version": "1.0.0",
+      "position": [
+        5.700000000000001,
+        0,
+        -2.0
+      ],
+      "yaw": 161,
+      "scale": 0.75,
+      "color": "#ffffff"
+    }
+  ],
+  "shots": [
+    {
+      "id": "01",
+      "name": "Wide establish",
+      "start": 0,
+      "end": 1.5,
+      "position": [
+        6.2,
+        3.5,
+        7.8
+      ],
+      "target": [
+        0,
+        0.55,
+        0
+      ],
+      "lens": 31
+    },
+    {
+      "id": "02",
+      "name": "Low tracking",
+      "start": 1.5,
+      "end": 3,
+      "position": [
+        -2.1,
+        1.05,
+        5.3
+      ],
+      "target": [
+        0,
+        0.65,
+        0
+      ],
+      "lens": 37
+    },
+    {
+      "id": "03",
+      "name": "Reverse medium",
+      "start": 3,
+      "end": 5,
+      "position": [
+        0.9,
+        1.65,
+        -5.5
+      ],
+      "target": [
+        0,
+        0.65,
+        0
+      ],
+      "lens": 38
+    }
+  ],
+  "lighting": {
+    "direction": [
+      0.4,
+      1,
+      0.65
+    ],
+    "ambient": 0.56,
+    "intensity": 0.6,
+    "sky_top": [
+      133,
+      159,
+      171
+    ],
+    "sky_bottom": [
+      217,
+      207,
+      174
+    ]
+  },
+  "constraints": [
+    "Actual glTF skin animation sampled from Walk and Survey, not translation-only proxies.",
+    "Lock rest height from imported mesh bounds; pose changes visible height naturally.",
+    "No physical contact claimed; clip transition is a cut between animation clips, not blended."
+  ],
+  "assumptions": [
+    "Licensed fox rig reused; environment GLBs are original synthetic assets. No approved human likeness, no production location, no reference acceptance."
+  ],
+  "scene_mode": "actor_scene",
+  "world": {
+    "enabled": true,
+    "extent": 22,
+    "path_width": 3.1,
+    "ground_color": "#516c4f",
+    "path_color": "#9d845e"
+  }
+}
