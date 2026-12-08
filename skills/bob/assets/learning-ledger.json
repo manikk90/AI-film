@@ -1,7 +1,151 @@
 {
   "schema": "bob.learning/1",
   "entries": [
-    {"date":"2026-12-08","scope":"Bob browser renderer v1","type":"observed_regression","issue":"WebGL unavailable in test browser; initial software painter drew large ground polygons over actors.","change":"Add Canvas software fallback; draw ground before other geometry in fallback.","evidence":"Browser rendering and inspected wide-frame screenshot after patch; UI/export regression passed.","status":"tested in software fallback only","pending":"Native WebGL rendering, complex occlusion, production character likeness and real model comparison."}
+    {
+      "date": "2026-12-08",
+      "scope": "Bob browser renderer v1",
+      "type": "observed_regression",
+      "issue": "WebGL unavailable in test browser; initial software painter drew large ground polygons over actors.",
+      "change": "Add Canvas software fallback; draw ground before other geometry in fallback.",
+      "evidence": "Browser rendering and inspected wide-frame screenshot after patch; UI/export regression passed.",
+      "status": "tested in software fallback only",
+      "pending": "Native WebGL rendering, complex occlusion, production character likeness and real model comparison."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob browser renderer v1 / second scene regression",
+      "type": "observed_regression",
+      "source": "Local browser test of a newly assembled 21-entity, 5-shot, 10-second proxy scene",
+      "change": "Record clean-export equality check, fresh browser context for saved-HTML reload, and frame-grid rounding as a handoff limitation. Proposed next improvement: align shot boundaries to integer frames and record actual sampled reference times.",
+      "evidence": "Canvas fallback: five cameras sampled, label-on/off PNGs byte-identical, orbit, injected dimension drift and restore, object edit and saved HTML reopen, and handoff export passed. At 24fps, planned 2.10/3.20s boundaries snapped to approximately 2.0833/3.2083s. Five frames visually inspected; adjacent reaction shots similar and proxy contact/acting not validated.",
+      "sample_count": 5,
+      "status": "Observed local test; timing alignment fix proposed, not implemented",
+      "pending": "Native WebGL, full motion/rig/contact, frame-aligned export change and independent model QC."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob browser renderer v1 / third action-scene regression",
+      "type": "observed_regression",
+      "issue": "Initial city-scale scene had two obstructed cameras and long road polygons incorrectly painted over actors in Canvas fallback.",
+      "change": "Move camera stations into clear street volume; use the single ground surface for the road and segment long sidewalk geometry. Use frame-aligned shot boundaries. Export silent motion reference by deterministic browser rendering and FFmpeg encoding.",
+      "evidence": "Five corrected shot samples inspected; browser camera, orbit, clean label export equality, scale drift/restore, object edit JSON and handoff tests passed. Encoded 144 frames at 640x360, 12 fps, verified duration 12 seconds by ffprobe.",
+      "sample_count": 5,
+      "metrics": {
+        "entities": 78,
+        "shots": 5,
+        "preview_frames": 144,
+        "preview_fps": 12,
+        "preview_seconds": 12
+      },
+      "status": "Observed local Canvas fallback test; scene-specific fixes and offline MP4 export demonstrated, not integrated as a reusable exporter.",
+      "pending": "Native WebGL, physics-based destruction, rigged creatures, independent visual QC, calibrated structural passes and reusable video exporter."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob visual acceptance / action previs",
+      "type": "owner_rejection_and_source_audit",
+      "source": "Owner rejected visual fidelity against supplied Blender previs reference; inspected generated HTML manifest, renderer, five storyboard samples and reference samples.",
+      "issue": "Functional UI and export passes were mistaken for sufficient cinematic progress. Scene uses 78 top-level primitive/group entities, no imported mesh, separate linearly keyed limb proxies, no skeletal animation or physics; group master size is a unit transform rather than actual anatomical bounds. Single-direction/ambient lighting and Canvas depth sorting do not reproduce the reference's lighting, contact and layered effects.",
+      "change": "Proposed corrective gate: require reference-matched visual asset and action test before scaling the scene; use actual licensed/refined mesh assets and native 3D render/animation pipeline; treat HTML as editable director workspace, not proof of Blender quality. Evaluate visual quality separately from functional tests.",
+      "evidence": "Reference bottom render shows recognizable continuous creature forms, clear interaction poses, dense skyline and visible fire/smoke/debris. Actual generated samples show faceted disconnected primitives and repetitive street views. Manifest has zero mesh entities, 46 boxes, 24 groups, 8 spheres; 3 actor groups use [1,1,1] master_size.",
+      "status": "Owner rejection confirmed; corrective architecture proposed, not implemented or tested.",
+      "pending": "One licensed mesh + rig + cinematic lighting proof, verified render backend, contact and actual geometry bounds, reference-based visual review."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V2 mesh-first benchmark",
+      "type": "observed_test",
+      "issue": "Owner rejected V1 primitive scene against reference Blender render.",
+      "change": "Local V2 package uses licensed embedded glTF Fox asset, actual skeletal deformation baked into mesh clips, software depth-buffer rendering, native VTK/EGL PNG renderer and reusable browser/FFmpeg preview export. Apply mandatory reference-matched visual gate before scaling a cinematic scene; V1 only for blockouts.",
+      "evidence": "Local benchmark: 1728 vertices, 576 triangles, 24 joints, Walk/Run/Survey. Tested camera changes, object edits, differing mesh vertex poses, scale drift/restore, clean PNG label equality, saved HTML reopening, handoff and six frame-grid-aligned references. Native VTK/EGL PNG and 5s 800x450 12fps 60-frame MP4 exported. Blender unavailable; network blocked.",
+      "status": "Local mesh proof of concept verified; reference-level visual quality not achieved. New implementation packaged locally, not yet imported to GitHub.",
+      "pending": "Import full V2 code to repo, test Blender adapter, licensed action-specific assets, native rig and contact, animation blending, cinematic rendering, independent model QC."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V2.1 workspace UI",
+      "type": "owner_preference_and_observed_test",
+      "change": "Premium graphite/amber workspace, grouped searchable scene outliner, collapsible inspector, active shot and motion track, independent composition guides, camera reset, expand view and keyboard transport. Preserve original render engine and scene.",
+      "evidence": "Local Chromium: 1440x900 desktop fit, 390px mobile no horizontal overflow; camera switch, orbit, lens, guide/name overlay clean PNG equality, search, height restore, expand, timeline, four exports and saved HTML reopening tested. V2 vs V2.1 clean canvas byte identical at frame 60.",
+      "status": "Local UI implementation tested. Rendering quality unchanged.",
+      "pending": "Full V2/V2.1 source import into repository and native Blender rendering."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V2.2 keyboard and multi-frame review",
+      "type": "owner_preference_and_observed_test",
+      "change": "Keyboard shortcuts and help; 2/4/6/9 camera or timeline snapshot boards, exact frame/camera reopen, individual PNG and labeled contact-sheet export, stale warning and refresh. Keep rendering unchanged.",
+      "evidence": "Local Chromium: V2.1/V2.2 frame 60 canvas byte-identical; 4/9 camera and sequence boards, exact frame reopening, keyboard input exclusion, PNG and contact sheet export, save/reopen and mobile overflow tests passed. Desktop grid crop corrected and screenshot visually inspected.",
+      "status": "Local implementation and skill package validated. Snapshot review, not live multi-camera playback.",
+      "pending": "Full V2.2 code import to repository, native Blender and reference-quality visual benchmark."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V2.3 precision parameter scrubbing",
+      "type": "owner_preference_and_observed_test",
+      "change": "Cmd/Ctrl horizontal drag, wheel and arrows for all 12 numeric inspector fields. Shift 10x coarse, Option/Alt 0.1x fine. Pause playback, preserve master scale lock, update actual scene/camera state, reject degenerate camera direction, invalidate multi-frame review.",
+      "evidence": "Chromium fixed-frame pixel equality against V2.2; Meta/Ctrl arrows, coarse/fine, pointer drag, wheel, 12 fields, scale lock/restore, normal typing, transport, stale board refresh, save/reopen and mobile width tests passed.",
+      "status": "Local implementation tested; physical Mac hardware not tested.",
+      "pending": "Full V2.3 source import and native Blender benchmark."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V2.4 preview and browser recording",
+      "type": "owner_preference_and_observed_test",
+      "change": "Dedicated Edit/Storyboard/Preview & Render tabs, draft/native canvas, variable-speed playback, bounded loop, fixed/sequence camera, local reference comparison, browser codec detection and video render/playback/download.",
+      "evidence": "Local Chromium: storyboard 4 frames, native fixed-frame equality after draft preview, selected-shot playback at 2x, custom one-second and full five-second MP4, cancellation, saved HTML reopening, reference loading and mobile width. Full MP4 verified ffprobe H.264 800x450 60 decoded frames duration 4.932s vs 5s source. Real-time browser recording is not frame-exact; use offline FFmpeg path for exact delivery.",
+      "status": "Local implementation and skill ZIP validated; no production-render fidelity increase.",
+      "pending": "Full V2.4 source import and merge, physical Mac and other browser testing, 720p/1080p and longer render benchmarking, native Blender."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V3 asset-first technical benchmark",
+      "type": "owner_approved_direction_and_observed_test",
+      "change": "Local V3 adds versioned hash-checked registry, static GLB geometry and base colors, per-instance asset IDs, editable sun/ambient/sky controls, distinct technical and visual quality gates, separate native VTK EGL render.",
+      "evidence": "Four source assets (one licensed animated fox and three original synthetic static GLBs), 19 instances, three shot cameras. Local compiler pass plus negative tests for unresolved asset, wrong version and wrong hash. Chromium tested lighting pixel changes, add/delete instance, four-frame review and saved HTML pixel-equivalent reopen. FFmpeg H.264 800x450 12fps 60 frames exact 5.000s; native VTK sample inspected; corrected coplanar ground issue.",
+      "status": "Local V3 technical benchmark packaged and tested. Cinematic gates remain pending. Full V3 source not yet imported to repository.",
+      "pending": "Approved humanoid and temple assets, arbitrary skinned GLB/FBX, Blender execution, rig retargeting/IK and contact, actual same-scene visual comparison, independent model QC and full source sync."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V3 overall compiler and production audit",
+      "type": "observed_regression_and_source_audit",
+      "issue": "Compiler technical pass does not guarantee valid motion, camera, lighting or character scale. Six negative mutations were accepted: locked actor scale 0.85 to 3.0, reversed motion keys, duplicate shot IDs, zero actor instances despite skinned registry, vertical camera with degenerate basis, and missing lighting. Zero actors is allowed only for an intentional actor-free scene, not proof of animated character validation.",
+      "evidence": "Local build_v3.py negative tests; existing registry regression still passes. Chromium opened the 19-entity fixture without page errors; 12 setFrame calls took about 430 ms in one headless run. FFprobe confirms 5s, 60 frames, 800x450 H264. Reviewed actual native/browser samples and source: ground/path hardcoded, actor shadows approximated, camera projection discards near-plane crossing triangles, manual camera fields bypass shortcut direction guard, animation uses baked clips and position keys. Native VTK and browser have different lighting and ground implementation. All seven visual gates remain pending.",
+      "change": "Proposed priority: robust scene schema and validator with negative tests, actual master-scale policy, camera basis/near-plane handling, configurable world, correct asset-specific metadata and versioned handoff; then approved character/location asset and native Blender benchmark with contact/acting. Keep verified V3 controls as regression baseline.",
+      "status": "Audit completed; fixes proposed, not implemented.",
+      "pending": "Full V3 source sync, visual benchmark, Blender execution, independent QC, longer-scene testing, PR merge."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V3.1 local audit repair",
+      "type": "observed_test",
+      "change": "Strict scene validation, adaptive camera basis, near-plane clipping, data-driven world, bounded undo/redo, pick buffer, retime/cut editing, animated camera path, local asset registration, native-resolution offline export and audio mux, structural depth/instance/joint reference packet.",
+      "evidence": "15 invalid mutations rejected; Chromium workspace regression passed; 5-second 1080p 60-frame H264, 1-second AAC mux, native VTK PNG, 30-second retime sampled at 13 timestamps, structural packet with 24 joints per actor. Actual Blender unavailable; external DNS blocked.",
+      "status": "Local technical improvements verified; visual gates pending; full reusable source files hash-verified for GitHub import, CI/merge pending.",
+      "pending": "Approved human and temple assets, native Blender run, skeleton editing/IK/contact, advanced VFX/materials, independent model routing and reference-quality test."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "V4 synthetic human rig and scene benchmark",
+      "type": "observed_test",
+      "change": "Two original skinned humanoids, analytic baked gestures, shared Python/browser additive joint deformation, point attachment, supported GLB loading, compiler cache, native smooth shading and evaluated Blender transfer job.",
+      "evidence": "Three V4 tests and prior V3/V3.1 tests pass. 17 joints per actor, 9 assets, 12 instances; zero-offset equivalence, browser/Python 3e-6 match, edited HTML reopen. 72-frame H264 exact 6s, 1280x720 native PNG; 144-frame transfer cache; 9/9 cache hits.",
+      "status": "Technical human benchmark verified; visual quality not reference-level; no native Blender runtime.",
+      "pending": "Approved character/location assets, actual native Blender execution, full rig editing/retargeting, contact, expressions, physics and VFX, independent QC."
+    }
   ],
-  "next_entry_fields":["date","scope","source","type","baseline","change","evidence","sample_count","metrics","status","pending"]
+  "next_entry_fields": [
+    "date",
+    "scope",
+    "source",
+    "type",
+    "baseline",
+    "change",
+    "evidence",
+    "sample_count",
+    "metrics",
+    "status",
+    "pending"
+  ]
 }
