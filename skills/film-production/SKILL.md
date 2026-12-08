@@ -26,3 +26,6 @@ Use the specialist skills as phases (ai-writer first when there is no screenplay
 ## Deliver
 
 Return project location, creative decisions needing attention, asset/shot counts, exported versus generated versus accepted counts, and exact outstanding blockers. Link actual artifacts. Declare completion only when `audit` is complete and the underlying reviews were actually performed.
+
+## Shared filmmaking knowledge
+For broad film lifecycle, creative alternatives, production handoffs, editorial/anti-slop review, sound, delivery or learning requests, load the [Daksh Filmmaking Knowledge Engine](../../docs/FILMMAKING_KNOWLEDGE_ENGINE.md) selectively and route to the existing specialist. Its instruction-level contracts supplement, never replace, the CLI contracts and existing approval gates. Do not claim runtime integration or actual media QC from documentation.
