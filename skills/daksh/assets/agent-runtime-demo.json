@@ -1,0 +1,9 @@
+{
+  "objective": "Plan a 15-second fictional railway platform scene as a text-only independent-agent pilot.",
+  "source": "A father holds a folded paper ticket on an empty platform at dusk. A train passes. He waits, then folds the ticket again. No spoken dialogue.",
+  "locks": ["Preserve every described action", "No new characters or plot events", "No generation, posting, purchase, or media inspection"],
+  "workers": [
+    {"id": "director", "goal": "Propose story-led coverage and action timing; respect the empty platform and no dialogue."},
+    {"id": "editor", "goal": "Independently propose cut rhythm, essential action coverage and sound perspective; identify editability risks."}
+  ]
+}

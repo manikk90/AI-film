@@ -31,3 +31,7 @@ For the owner's own raw footage, the **mann** agent ([definition](../.claude/age
 
 ## Shared knowledge engine
 Use the [Daksh Filmmaking Knowledge Engine](FILMMAKING_KNOWLEDGE_ENGINE.md) for idea-to-release knowledge, role routing, creative decision intelligence, editorial and anti-slop checks, cross-department handoffs and evidence-backed learning. Existing specialists retain ownership; uncovered functions are roles, not installed agents.
+
+## Daksh master-agent execution
+
+The [portable Daksh controller](../skills/daksh/SKILL.md) adds task-scoped dynamic capability discovery, the 23-route [registry](../skills/daksh/assets/agent-registry.json), and an optional [independent text execution runtime](../skills/daksh/references/independent-execution.md) with no-network dry runs, parallel API workers and hosted mode. Native `/daksh` continues to route copy/replicate tasks to Marich; it routes other coordination tasks to the portable controller. The [verification receipt](../skills/daksh/references/repository-sync-verification.md) distinguishes local tests from live API execution. No credentials or private Brain state are included.
