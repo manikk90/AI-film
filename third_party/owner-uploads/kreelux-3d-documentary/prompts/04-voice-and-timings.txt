@@ -1,0 +1,4 @@
+I've generated the voice for chapter [N] in ElevenLabs and saved it as 03_audio/ch[N]/vo.mp3.
+Transcribe it with faster-whisper (base.en, word_timestamps=True): decode with ffmpeg to 16 kHz mono WAV first and pass the samples as a numpy array.
+Save every word with its start and end time to 03_audio/ch[N]/words.json and check it matches the script word for word. List every word that doesn't.
+Measure its loudness and tell me if it's louder or quieter than the chapters before it.

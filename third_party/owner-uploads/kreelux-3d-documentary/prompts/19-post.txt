@@ -1,0 +1,4 @@
+Write post.py and run it on each chapter's frames: black and white except the accent colour, a split tone (cool shadows, faintly warm highlights), vignette, highlight bloom, slight lens fringing at the edges, gate weave, film grain in the shadows, 2.39:1 bars.
+Add the white and black frames at the cut times, the type cards and chapter cards (one clean modern font, soft shadow, no glow), and labels at the 3D pins' screen positions exported by the render.
+The grade must be identical in every chapter: same settings file, no per-chapter tweaks.
+Check each finished chapter every 0.25 s on contact sheets before you send it.

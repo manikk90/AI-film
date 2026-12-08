@@ -1,0 +1,6 @@
+Read chapter [N]'s animation script and list every event with its time: each strike, each cut, each change of place, each object that moves on screen.
+From that, write the sound list: one bed per place, one hit per event, foley for every object touched.
+Reuse sounds already in 03_audio/sfx/ for places and events that came before, so the film sounds like one world.
+Pick music for the chapter: [one track for the whole film / one per chapter], with its build on the chapter's turning point.
+Search [Freesound CC0 / Pixabay / your library] for anything new, show me the list with links and durations, and wait for my OK before downloading.
+Log each file in CREDITS.md.

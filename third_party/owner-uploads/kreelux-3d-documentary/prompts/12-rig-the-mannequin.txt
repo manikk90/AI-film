@@ -1,0 +1,5 @@
+My mannequin has no skeleton. Build a 16-bone armature from the mesh's own measurements (hips, spine, neck, head, shoulders, elbows, wrists, legs, knees), parent with automatic weights, and pose the arms down.
+Find which local axis is its front and write a face() helper that turns a figure toward any point. Check it with a test render.
+Give me pose presets: standing, walking, looking down, hands folded, pointing, seated (thighs forward, shins down, hands on knees), head turned.
+Set poses by bone directions in armature space, so they work in background Blender too.
+Give each main character one detail that stays the same in every chapter (a red tie, a hat), and list them in CAST.md.

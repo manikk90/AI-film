@@ -1,0 +1,6 @@
+Build one shared look kit as a Python file (look_kit.py) and make every chapter load it.
+One LOOK dict: the accent colour, key light colour and direction, floor, grid strength, font, samples.
+Helpers: new_scene (Cycles GPU, Standard view, slightly negative exposure, black world, bloom), paper, floor (near-black, grid, distance fade), glowing line and ring, 3D title, chapter card, light, camera (large clip end), render.
+Black and white happens inside every material, so the accent colour keeps its colour.
+All surfaces matte and slightly imperfect: rough, uneven roughness, a fine surface bump, almost no lacquer.
+Then make a lookbook: one still per chapter, all from this kit, side by side on one sheet, and show me. They must look like the same film.

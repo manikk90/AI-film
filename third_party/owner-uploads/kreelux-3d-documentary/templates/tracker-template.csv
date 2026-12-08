@@ -1,0 +1,4 @@
+chapter,shot,start_s,end_s,voice_line,shot_type,place,assets,status
+ch00,1,0.0,3.4,"Paris, 1925.",D,Eiffel Tower set,eiffel (Sketchfab),todo
+ch00,2,3.4,7.9,"This man is about to sell the Eiffel Tower.",E,Hotel room,mannequin; window set,todo
+ch01,1,0.0,5.2,"[LINE]",A,Desk,newspaper scan,todo

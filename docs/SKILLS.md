@@ -21,8 +21,13 @@ For shot/composition work, the Director and phases 2, 5-8 share [Director rules]
 
 ## Viral studio
 
+For a 10–15 minute YouTube documentary in Blender, `/3d-documentary` ([pipeline](../.claude/skills/3d-documentary/SKILL.md)) runs the same gates chapter by chapter, from the owner-shared Kreelux workflow; `studio/longdoc.py` gives the word budget, the render budget and the no-overshoot camera curve.
+
 For trend-led films, `/viral-studio` ([pipeline](../.claude/skills/viral-studio/SKILL.md)) coordinates four project agents in `.claude/agents/`: **social** (trends, virality, publishing kit), **researcher** (unique angle, verified detail), **writer** (hooks, retention, the script packet for [ai-writer](../skills/ai-writer/SKILL.md)'s approval gate) and **director** (style, format, duration, production, QC). The owner's feedback is recorded by `/studio-learn` in [studio/LEARNINGS.md](../studio/LEARNINGS.md). An overview is in [studio/README.md](../studio/README.md).
 
 ## Mann: AI video editor
 
 For the owner's own raw footage, the **mann** agent ([definition](../.claude/agents/mann.md)) edits with FFmpeg, Whisper, yt-dlp and Hyperframes. `/mann-edit` ([skill](../.claude/skills/mann-edit/SKILL.md)) runs ingest → cut plan → **storyboard approval** → render → QC → delivery as 2 files (`studio/deliver.py`); there is no separate final-cut approval round. `/mann-style-lab` ([skill](../.claude/skills/mann-style-lab/SKILL.md)) turns reference videos into style sheets in [editor/styles/](../editor/styles/README.md). Corrections are recorded by `/studio-learn` in the Editor section of the ledger and, when measurable, in [editor/rules.json](../editor/rules.json). Commands and the EDL format: [editor/README.md](../editor/README.md).
+
+## Shared knowledge engine
+Use the [Daksh Filmmaking Knowledge Engine](FILMMAKING_KNOWLEDGE_ENGINE.md) for idea-to-release knowledge, role routing, creative decision intelligence, editorial and anti-slop checks, cross-department handoffs and evidence-backed learning. Existing specialists retain ownership; uncovered functions are roles, not installed agents.

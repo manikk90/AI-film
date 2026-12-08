@@ -1,0 +1,5 @@
+Write chapter [N] of the outline in 02_script/ch[N]/script.md, about [WORDS] words.
+Rules: short sentences that are easy to say out loud, one idea per sentence, exact numbers from facts.md (no number that isn't there), the chapter's open question in the first 10 seconds.
+Then the shot table: time, shot, voice line, shot type (from PIPELINE.md), place, assets, fact numbers.
+A new picture at least every 6-8 seconds. Reuse places and assets from earlier chapters wherever you can.
+Add every shot to TRACKER.csv.

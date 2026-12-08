@@ -1,0 +1,5 @@
+Make a render budget for the whole film in 06_render/BUDGET.md.
+For every chapter: number of frames at 24 fps, measured seconds per frame from the approval stills, total hours.
+Add it up and tell me how many nights it is on my machine.
+If it's more than [N] nights, propose cuts until it fits, cheapest first: EEVEE instead of Cycles for simple shots, fewer samples + denoise, lower volume quality, 2D pans over real photos instead of 3D for some shots, holding on a still longer, reusing an already-rendered shot.
+Show me the plan before you change anything.

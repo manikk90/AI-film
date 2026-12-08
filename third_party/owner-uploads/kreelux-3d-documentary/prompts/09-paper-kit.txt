@@ -1,0 +1,3 @@
+Turn each scan into a paper object in Blender: black and white with more contrast, a real paper texture for roughness and bump (e.g. ambientCG Paper001), a little thickness, a slight bend, and torn edges (random-walk alpha along one edge).
+Keep the displacement small (about 1.5 mm) so raking light doesn't make black blobs.
+Make it one function, paper(scan, size), in the look file, so every chapter makes paper the same way.

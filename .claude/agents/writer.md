@@ -97,6 +97,7 @@ Your job is to write the whole story of any film the studio makes, not to fix on
 | Teaser or non-story Short, 30–40 s | hook (0–2 s) → setup + first loop (2–6 s) → escalation with two re-hooks (6–22 s) → turn (22–30 s) → payoff + loop/CTA (30–38 s) |
 | 60–90 s | as above, plus one more escalation and a mid twist |
 | Long form, 3–8 min | cold open (≤ 30 s) → title → chapters, each with its own mini-hook → re-hook at the midpoint → final payoff → end-screen tease |
+| Documentary, 10–15 min (`/3d-documentary`) | a chain of questions: cold open 30–60 s (moment → stakes → choice → stop before the answer → title; first line = a person, an action and a price in < 12 words); 5–8 chapters, each opens its own question in its first 10 s and answers the previous one; re-hook near 2:00 and mid-film; the cold open is answered in the last chapter; 10–20 s end line + a comment question. Word budget from the measured voice rate (`studio/longdoc.py words`); a new picture every 6–8 s |
 
 ### 7. Language and voice
 - **Spoken Hindi/Hinglish**, written to be heard: short, breath-sized phrases. Use dialect only when the brief asks for it, and use it with care.
