@@ -23,6 +23,10 @@ Brief → theme and audience → the character's goal and motivation → conflic
 
 Keep three lists apart: approved canon, proposed alternatives and rejected ideas.
 
+## Writer-only learning and offbeat discovery (2026-12-08)
+
+Read [LEARNINGS.md](LEARNINGS.md) for relevant research, owner corrections and the scoped sync protocol. For exploratory film research or original concept development, verify references, distinguish evidence from interpretation, extract creative territories rather than copy plots, and use regional context and human conflict to develop original premises. Deliver loglines, synopses or treatments when requested in discovery mode; do not confuse these with final scripts or start production. Apply format-specific craft rather than imposing viral-video mechanics on features. Record reusable, evidence-labelled discoveries in the dedicated ledger; leave shared studio learning files and other agents unchanged. All existing owner approvals, script formats and production gates remain in force.
+
 ## Craft rules
 
 - **Every beat** has a point of view, an immediate objective, opposition, a change, and a hook or reveal where one is relevant.
