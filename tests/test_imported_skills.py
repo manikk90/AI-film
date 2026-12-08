@@ -23,8 +23,8 @@ class ImportedSkillsTest(unittest.TestCase):
     def test_registry_matches_the_skill_folders(self):
         names = [e["name"] for e in REGISTRY]
         local = list((REPO / "studio" / "skill_sources").glob("*/SKILL.md"))
-        self.assertEqual(len(local), 44 + len(IS.UPLOAD))  # 2026-11-08 specs + the 2026-12-07 upload
-        self.assertTrue(IS.UPLOAD <= {p.parent.name for p in local})
+        self.assertEqual(len(local), 44 + len(IS.UPLOAD) + len(IS.UPLOAD2))  # 2026-11-08 specs + the 2026-12-07 and 12-08 uploads
+        self.assertTrue(IS.UPLOAD | IS.UPLOAD2 <= {p.parent.name for p in local})
         self.assertEqual(len(names), 47 + len(local))
         self.assertEqual(len(set(names)), len(names))
         on_disk = {p.name for p in SKILLS.iterdir() if (p / "SKILL.md").exists()}
@@ -47,9 +47,9 @@ class ImportedSkillsTest(unittest.TestCase):
             self.assertEqual(text.count(MARK), 1, e["name"])
             head = text.split("\n## ", 1)[0]
             still = e["name"] in IS.NO_VIDEO  # slides, not a video: first-slide preview, zip delivery
-            upload = e["name"] in IS.UPLOAD  # no licence stated: the owner-uploads note instead of MIT
+            upload = e["name"] in IS.UPLOAD | IS.UPLOAD2  # no licence stated: the owner-uploads note instead of MIT
             licence = "third_party/owner-uploads/README.md" if upload else "third_party/ai-animation/LICENSE"
-            self.assertEqual(e["commit"] == IS.UPLOAD_COMMIT, upload, e["name"])
+            self.assertEqual(e["commit"] in IS.UPLOAD_FILES, upload, e["name"])
             for needle in ["studio/SKILL_HARNESS.md", "studio/LEARNINGS.md", licence,
                            IS.WORDS[e["kind"]], "studio/check_env.py"] + (
                     ["first finished"] if still else
@@ -69,7 +69,7 @@ class ImportedSkillsTest(unittest.TestCase):
                 continue
             text = (SKILLS / e["name"] / "SKILL.md").read_text(encoding="utf-8")
             self.assertEqual(text.count("## Render settings (studio)"), 1, e["name"])
-            if e["name"] not in IS.UPLOAD:
+            if e["name"] not in IS.UPLOAD | IS.UPLOAD2:
                 self.assertLess(text.index("## Render settings (studio)"), text.index("From [aanshai.vercel.app/skills]"))
             for tool in set(re.findall(r"studio/[a-z_]+\.(?:py|cjs)", text)):
                 self.assertTrue((REPO / tool).exists(), (e["name"], tool))
@@ -81,7 +81,7 @@ class ImportedSkillsTest(unittest.TestCase):
             name = src.parent.name
             body = IS.parse(src.read_text(encoding="utf-8"), src)[1]
             copy = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
-            if name in IS.UPLOAD:  # its own format: everything after the title is kept word for word
+            if name in IS.UPLOAD | IS.UPLOAD2:  # its own format: everything after the title is kept word for word
                 self.assertIn(body.split("\n", 2)[2].strip(), copy, name)
                 steps = None
             else:
@@ -130,7 +130,7 @@ class ImportedSkillsTest(unittest.TestCase):
         self.assertIn("MIT License", lic)
         self.assertIn("aansh.ai", lic)
         note = (REPO / "third_party" / "owner-uploads" / "README.md").read_text(encoding="utf-8")
-        for name in IS.UPLOAD:
+        for name in sorted(IS.UPLOAD | IS.UPLOAD2):
             self.assertIn(f"`{name}`", note)
         self.assertIn("no licence", note)
         menu = (REPO / "studio" / "STYLE_MENU.md").read_text(encoding="utf-8")

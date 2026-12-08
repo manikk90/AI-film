@@ -1,0 +1,210 @@
+{
+  "schema": "bob.scene/1",
+  "title": "Synthetic blocking regression",
+  "source": {
+    "title": "Synthetic fixture",
+    "text": "An actor approaches a stationary prop.",
+    "status": "synthetic; no production material"
+  },
+  "duration": 4,
+  "fps": 24,
+  "entities": [
+    {
+      "id": "ground",
+      "name": "Ground",
+      "kind": "location",
+      "shape": "box",
+      "position": [
+        0,
+        -0.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "size": [
+        10,
+        0.2,
+        10
+      ],
+      "color": "#68756c",
+      "visible": true
+    },
+    {
+      "id": "actor",
+      "name": "Actor A",
+      "kind": "actor",
+      "shape": "actor",
+      "position": [
+        -2,
+        0,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "size": [
+        0.45,
+        1.7,
+        0.3
+      ],
+      "color": "#ccaa77",
+      "visible": true,
+      "locked": true,
+      "master_scale": [
+        1,
+        1,
+        1
+      ],
+      "master_size": [
+        0.45,
+        1.7,
+        0.3
+      ],
+      "pose": "standing",
+      "walk": true,
+      "keyframes": [
+        {
+          "time": 0,
+          "position": [
+            -2,
+            0,
+            1
+          ],
+          "rotation": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "time": 4,
+          "position": [
+            0,
+            0,
+            1
+          ],
+          "rotation": [
+            0,
+            90,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prop",
+      "name": "Marker",
+      "kind": "prop",
+      "shape": "box",
+      "position": [
+        1,
+        0.5,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "size": [
+        0.5,
+        1,
+        0.5
+      ],
+      "color": "#846e57",
+      "visible": true
+    }
+  ],
+  "shots": [
+    {
+      "id": "01",
+      "name": "Wide",
+      "start": 0,
+      "end": 2,
+      "camera": {
+        "position": [
+          5,
+          3,
+          7
+        ],
+        "target": [
+          0,
+          0.9,
+          0
+        ],
+        "lens": 35
+      },
+      "beat": "Establish."
+    },
+    {
+      "id": "02",
+      "name": "Medium",
+      "start": 2,
+      "end": 4,
+      "camera": {
+        "position": [
+          3,
+          1.7,
+          4
+        ],
+        "target": [
+          0,
+          1,
+          1
+        ],
+        "lens": 50
+      },
+      "beat": "Approach."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 4,
+      "action": "Actor approaches marker."
+    }
+  ],
+  "assumptions": [
+    "Synthetic proxy only."
+  ],
+  "constraints": [
+    "Preserve master height."
+  ],
+  "lighting": {
+    "direction": [
+      -1,
+      2,
+      1
+    ],
+    "intensity": 0.9,
+    "ambient": 0.4
+  },
+  "assets": [
+    {
+      "id": "primitive-fixture",
+      "source": "procedural primitives",
+      "license": "no third-party assets",
+      "proxy": true
+    }
+  ]
+}

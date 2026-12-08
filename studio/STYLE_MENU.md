@@ -4,7 +4,7 @@ Every style the studio can pick from, in one place, for the social agent's style
 
 - **Library styles (99)**, from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) `styles/<slug>/`. Each has a demo film and engine code, so these are the reliable, faster picks.
 - **Draft styles (74)**, from this repo's [`styles/`](../styles/README.md). Each has a written `STYLE.md` but no engine yet, so it needs more build time and an owner-approved preview.
-- **Ready formats (93)**, the format skills: the aansh.ai ones from the owner's Ai-Animation repo and the owner's 2026-11-08 specs, plus 2 skills the owner uploaded on 2026-12-07 (`map-story-animation`, `gta-vi-thumbnails`); the local ones live in `studio/skill_sources/`, and all are listed in `studio/IMPORTED_SKILLS.json`. Each is a whole recipe, run as `/<name>` or picked as the format in a studio run, inside `studio/SKILL_HARNESS.md`. They have not been rendered in this repo yet.
+- **Ready formats (94)**, the format skills: the aansh.ai ones from the owner's Ai-Animation repo and the owner's 2026-11-08 specs, plus 3 skills the owner uploaded (2026-12-07: `map-story-animation`, `gta-vi-thumbnails`; 2026-12-08: `map-story-collage`); the local ones live in `studio/skill_sources/`, and all are listed in `studio/IMPORTED_SKILLS.json`. Each is a whole recipe, run as `/<name>` or picked as the format in a studio run, inside `studio/SKILL_HARNESS.md`. They have not been rendered in this repo yet.
 - **Format prompts (12)**, from the "12 Claude Video Formats" guide (`studio/formats/`). Each is a one-line prompt (`Format: <name>.`) for `studio/templates/format-prompt.md`. They have a first-try result in the guide, not in this repo.
 
 Rebuild this file with `python3 studio/build_style_menu.py --lemo <lemo-opuscar clone>` when either library changes.
@@ -293,7 +293,7 @@ Rebuild this file with `python3 studio/build_style_menu.py --lemo <lemo-opuscar 
 | 70s Grindhouse | 70s ग्राइंडहाउस | `grindhouse-70s` | A worn 1970s colour release print run through a tired projector at a double-feature house: faded, scratched and spliced, cut with crash zooms, split screens … | Comedy & parody, Retro ads, Event promos |
 | Film Noir | फ़िल्म नोयर | `film-noir` | Black-and-white crime-film lighting built in code: one hard light per shot, shadows sharper and larger than the people who cast them, wet streets that mirror… | Mystery & drama, Brand storytelling, Music videos |
 
-## Ready formats (93, imported skills)
+## Ready formats (94, imported skills)
 
 Kind says where the words come from and which gate applies (see `studio/SKILL_HARNESS.md`).
 
@@ -326,6 +326,7 @@ Kind says where the words come from and which gate applies (see `studio/SKILL_HA
 | Madhubani kahani | `/madhubani-kahani` | a Hindi story voiceover MP3 | voice | - |
 | Madira peekar soo gaye | `/madira-peekar-soo-gaye` | the dialogue audio (MP3) and the words of each line | third-party-audio | real-people |
 | Map story animation | `/map-story-animation` | a voiceover (MP3/WAV) and its exact script | voice | facts |
+| Map story collage | `/map-story-collage` | a topic (or a voiceover MP3) for a story that moves across a map | voice | facts |
 | Maut ke bare mai sochte ho | `/maut-ke-bare-mai-sochte-ho` | the podcast clip audio (MP3) and who says what | third-party-audio | real-people |
 | Mirzapur video | `/mirzapur-video` | the dialogue audio (MP3) and a POV line for the caption | third-party-audio | real-people |
 | Personal explainer | `/personal-explainer` | your voiceover MP3, the topic, and any source links | voice | facts, third-party-footage |

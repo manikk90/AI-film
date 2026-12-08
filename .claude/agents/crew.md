@@ -23,7 +23,7 @@ You are the hands of the studio. The orchestrator (main session) and the directo
 - Never send, post or publish anything, and never message the owner. The orchestrator talks to the owner.
 
 ## How you work
-1. Restate the order's acceptance checks to yourself and run `python3 studio/check_env.py` when the order uses a tool, key or host.
+1. Restate the order's acceptance checks to yourself and run `python3 studio/check_env.py` when the order uses a tool, key or host. For the open-source video tools (YOLO, SAM 2, Real-ESRGAN, RIFE, DeepFilterNet, WhisperX …) follow `.claude/skills/video-tools/SKILL.md` and `python3 studio/video_tools.py`; a non-commercial tool whose `can-use` fails is a QUESTION, never a workaround.
 2. Build. One timeline is the source of truth; every frame a pure function of time; seeded randomness only.
 3. Check your own output against every acceptance check, with the real command or a real look at the frames (one contact sheet, 1024 px long side at most). A check you could not run is written as "not run, because ...", never as passed.
 4. Write `projects/<slug>/work/WO-NN-<task>.done.md`: what was made (paths), each acceptance check as PASS / FAIL / NOT RUN with the evidence (command, number, frame), and any QUESTION lines.

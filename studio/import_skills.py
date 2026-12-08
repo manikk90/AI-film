@@ -45,14 +45,17 @@ LOCAL = REPO / "studio" / "skill_sources"
 LOCAL_COMMIT = "owner-spec-2026-11-08"
 UPLOAD_COMMIT = "owner-upload-2026-12-07"
 UPLOAD = {"map-story-animation", "gta-vi-thumbnails"}  # the owner's 2026-12-07 upload (claude-maxxing-skills.zip)
-LOCAL_COMMITS = {LOCAL_COMMIT, UPLOAD_COMMIT}
+UPLOAD2_COMMIT = "owner-upload-2026-12-08"
+UPLOAD2 = {"map-story-collage"}  # the owner's 2026-12-08 upload (map-story-collage.skill)
+UPLOAD_FILES = {UPLOAD_COMMIT: "claude-maxxing-skills.zip", UPLOAD2_COMMIT: "map-story-collage.skill"}
+LOCAL_COMMITS = {LOCAL_COMMIT, UPLOAD_COMMIT, UPLOAD2_COMMIT}
 UPLOAD_NOTE = REPO / "third_party" / "owner-uploads" / "README.md"
 ENGINE = "daksh-ai"  # imported with its engine, harness and tools
 
 # Where the words come from. This decides the script gate (studio/SKILL_HARNESS.md, "Words and the script gate").
 KIND = {
     "voice": ["madhubani-kahani", "blueprint-explainer", "personal-explainer", ENGINE,
-              "shadow-puppet", "kids-story", "anime-fight", "3d-explainer", "map-story-animation"],
+              "shadow-puppet", "kids-story", "anime-fight", "3d-explainer", "map-story-animation", "map-story-collage"],
     "script": ["anime-reel", "titan-anime"],
     "song": ["lyric-video", "hindi-lyric-video", "sketch-music-video", "kinetic-lyrics",
              "ink-line-lyrics", "party-lyrics", "rap-video", "comic-rap-video", "aarti-video", "neon-lyrics",
@@ -72,7 +75,7 @@ KIND = {
 }  # every other skill edits the owner's own footage: "clip"
 FLAGS = {
     "facts": ["3d-explainer", "news-report", "blueprint-explainer", "personal-explainer", "podcast-explainer", "glass-stat-card",
-              "particle-chart", "price-tag-zoom", ENGINE, "map-story-animation"],
+              "particle-chart", "price-tag-zoom", ENGINE, "map-story-animation", "map-story-collage"],
     "brands": ["news-report", "breaking-news", "rgb-glitch-live", "magazine-cover", "instagram-ui-hinglish",
                "iphone-style-by-daksh-ai", "latent-reel"],
     "third-party-footage": ["personal-explainer", "news-report", "podcast-cartoon", "latent-comic",
@@ -165,7 +168,7 @@ RENDER = {
         "comic-rap-video", "shadow-puppet", "kids-story", "bairan-style", "watercolor-lyrics",
         "spotify-particle-lyrics", "pink-spotify-clip-lyrics", "night-glow-lyrics", "glass-to-neon-lyrics",
         "breakup-chat-lyrics", "phone-chat-lyrics", "miniature-painting-lyrics", "one-take-forest-lyrics",
-        "night-city-lyrics", "anime-doodle-lyrics", "minimal-love-lyrics", "watercolor-map", "map-story-animation"]},
+        "night-city-lyrics", "anime-doodle-lyrics", "minimal-love-lyrics", "watercolor-map", "map-story-animation", "map-story-collage"]},
     "blueprint-explainer": ([H, V + " (cut-down of the best minute)"], 30),
     "red-silhouette-lyrics": ([H], 24),
 }
@@ -176,8 +179,9 @@ STILL = {"gta-vi-thumbnails": ("thumbnail", "the PNG on its own, plus its full-r
                                "soft")}
 # The upload has no Input line or group footer like the catalogue skills; these fill the registry fields.
 INPUTS = {"map-story-animation": "a voiceover (MP3/WAV) and its exact script",
+          "map-story-collage": "a topic (or a voiceover MP3) for a story that moves across a map",
           "gta-vi-thumbnails": "a video title, plus the owner's character and logo PNGs"}
-GROUPS = {"map-story-animation": "Animated videos", "gta-vi-thumbnails": "Thumbnails"}
+GROUPS = {"map-story-animation": "Animated videos", "map-story-collage": "Animated videos", "gta-vi-thumbnails": "Thumbnails"}
 TOOLS = [  # (pattern in the skill text, tool line)
     (r"HTML canvas|canvas", "canvas page: start from `studio/canvas_kit.js` (seeded rng, easing, layer cache, camera, "
      "karaoke captions, safe zone, burst, grain) and link `studio/fonts/fonts.css`; every font the skills name is vendored there"),
@@ -279,8 +283,8 @@ def parse(md: str, path: Path) -> tuple[dict, str]:
 def block(name: str, source: str, commit: str, kind: str, flags: list[str]) -> str:
     still = name in NO_VIDEO
     unit, send = STILL.get(name, ("slide", "the slides as one zip, with the first slide shown in chat"))
-    if commit == UPLOAD_COMMIT:
-        origin = (f"Added from the owner's upload (`{source}`, {commit}, `claude-maxxing-skills.zip`). The upload "
+    if commit in UPLOAD_FILES:
+        origin = (f"Added from the owner's upload (`{source}`, {commit}, `{UPLOAD_FILES[commit]}`). The upload "
                   "states no licence, so it is used for the owner's own films only: see "
                   "[`third_party/owner-uploads/README.md`](../../../third_party/owner-uploads/README.md). ")
     else:
@@ -366,7 +370,14 @@ def write_upload_note() -> None:
         "network calls.\n"
         "- **Rights inside the skills:** `gta-vi-thumbnails` places game art the owner supplies (see its "
         "`game-ip` harness line); `map-story-animation` draws everything in code and fetches OFL/Apache Google "
-        "Fonts.\n", encoding="utf-8")
+        "Fonts.\n\n"
+        "## 2026-12-08: `map-story-collage.skill`\n\n"
+        "Uploaded by the owner in chat on 2026-12-08: " + ", ".join(f"`{n}`" for n in sorted(UPLOAD2)) + ", a newer "
+        "version of `map-story-animation` (example: \"How America bought Alaska\", 44 s; coastlines from Natural Earth "
+        "instead of hand lists; adds `scripts/sheet.py` for QC contact sheets). Kept word for word in "
+        "`studio/skill_sources/map-story-collage/`. Same terms: no licence stated, own films only. Its scripts were "
+        "read before import: local files and FFmpeg only; the SKILL.md fetches OFL/Apache Google Fonts and public-domain "
+        "Natural Earth GeoJSON from raw.githubusercontent.com.\n", encoding="utf-8")
 
 
 def main(argv=None) -> int:
@@ -396,7 +407,7 @@ def main(argv=None) -> int:
     for f in local:
         if f.name in upstream_names:
             raise SystemExit(f"{f.name}: both upstream and in studio/skill_sources; keep one")
-    found += [(f, REPO, UPLOAD_COMMIT if f.name in UPLOAD else LOCAL_COMMIT) for f in local]
+    found += [(f, REPO, UPLOAD_COMMIT if f.name in UPLOAD else UPLOAD2_COMMIT if f.name in UPLOAD2 else LOCAL_COMMIT) for f in local]
     kept = [e for e in old_entries if src is None and e["commit"] not in LOCAL_COMMITS]  # upstream rows, untouched
     ours = {p.name for p in SKILLS.iterdir() if p.is_dir()} if SKILLS.is_dir() else set()
     entries = list(kept)

@@ -47,7 +47,8 @@ jobs:
     - name: System tools (FFmpeg for the media tests)
       run: |
         sudo apt-get update -qq
-        sudo apt-get install -y -qq ffmpeg
+        # libEGL for skia-python and espeak-ng as the synthetic voice (cinematic-film render test)
+        sudo apt-get install -y -qq ffmpeg libegl1 espeak-ng
         ffmpeg -version | head -1
     - name: Python dependencies
       run: |
@@ -56,6 +57,8 @@ jobs:
         # PyYAML: studio/rea_video.py reads the rea-video model map (rea-video itself installs it too)
         python -m pip install pyyaml
         python -m pip install -e ".[media]"
+        # skia-python: the cinematic-film engine (third_party/cinematic-skill/requirements.txt)
+        python -m pip install skia-python
     - name: Playwright Chromium (canvas renders)
       run: |
         npm install --no-save --no-package-lock playwright@1.63.0
