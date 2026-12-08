@@ -1,7 +1,7 @@
 {
  "generated_by": "studio/style_frame.py recipes",
  "note": "generated; never hand-edit",
- "count": 245,
+ "count": 246,
  "families": [
   "flat-vector",
   "ink-line",
@@ -2620,6 +2620,27 @@
    "palette_src": "hex",
    "rule": "row:contour",
    "seed": 3869131410
+  },
+  {
+   "source": "skill",
+   "slug": "map-story-collage",
+   "name": "Map story collage",
+   "category": "Animated videos",
+   "family": "contour-map",
+   "params": {
+    "bg": "#262624"
+   },
+   "palette": [
+    "#efebe3",
+    "#edbd2e",
+    "#ffd23f",
+    "#d9c7a3",
+    "#e9b44c",
+    "#262624"
+   ],
+   "palette_src": "hex",
+   "rule": "row:contour",
+   "seed": 2505354721
   },
   {
    "source": "skill",
