@@ -1,0 +1,7 @@
+{
+  "schema": "bob.learning/1",
+  "entries": [
+    {"date":"2026-12-08","scope":"Bob browser renderer v1","type":"observed_regression","issue":"WebGL unavailable in test browser; initial software painter drew large ground polygons over actors.","change":"Add Canvas software fallback; draw ground before other geometry in fallback.","evidence":"Browser rendering and inspected wide-frame screenshot after patch; UI/export regression passed.","status":"tested in software fallback only","pending":"Native WebGL rendering, complex occlusion, production character likeness and real model comparison."}
+  ],
+  "next_entry_fields":["date","scope","source","type","baseline","change","evidence","sample_count","metrics","status","pending"]
+}

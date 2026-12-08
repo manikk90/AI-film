@@ -1,0 +1,15 @@
+interface:
+  display_name: Bob
+  short_description: Build editable 3D scene previs and AI video handoffs
+  default_prompt: '@Bob Analyze this scene and build an editable interactive 3D HTML
+    previs, with shot cameras, a timeline, labels toggle, PNG export and AI video
+    handoff.'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
