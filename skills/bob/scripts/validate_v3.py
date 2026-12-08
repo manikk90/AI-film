@@ -47,6 +47,8 @@ def validate(s,assets,manifest):
         need(vec(e.get('position')) and num(e.get('yaw')) and num(e.get('scale')) and .1<=e['scale']<=10 and color(e.get('color')),'invalid transform/material '+id)
         if e['kind']=='actor':
             actors+=1;need(e.get('clip') in a['clips'],'invalid clip '+id)
+            edits=e.get('pose',{});need(isinstance(edits,dict) and all(k in a.get('joint_names',[]) and vec(v) and all(abs(x)<=180 for x in v) for k,v in edits.items()),'invalid pose '+id)
+            need(not edits or bool(a.get('rig')),'rig edits unsupported '+id)
             need(num(e.get('master_scale')) and .1<=e['master_scale']<=10,'invalid master scale '+id)
             need(abs(e['scale']-e['master_scale'])<1e-6,'master scale drift '+id)
             if manifest[k].get('approved'):
@@ -55,6 +57,10 @@ def validate(s,assets,manifest):
         keys=e.get('motion',[]);need(isinstance(keys,list),'motion keys '+id);last=-1
         for key in keys:
             t=key.get('time');need(aligned(t) and 0<=t<=dur and t>last and vec(key.get('position')),'invalid motion keys '+id);last=t
+    actor_map={e['id']:e for e in entities if e['kind']=='actor'}
+    for e in entities:
+        if 'attachment' in e:
+            a=e['attachment'];need(e['kind']!='actor' and isinstance(a,dict) and a.get('actor_id') in actor_map and vec(a.get('offset_m')) and not e.get('motion'),'invalid attachment '+e['id']);target=assets[actor_map[a['actor_id']]['asset_id']];need(a.get('joint') in target.get('joint_names',[]),'invalid attachment joint '+e['id'])
     need((actors>0)==(s['scene_mode']=='actor_scene'),'actor presence does not match declared scene mode')
     if 'view' in s:
         v=s['view'];need(type(v.get('frame')) is int and 0<=v['frame']<=round(dur*fps),'invalid saved frame');camera(v.get('camera'))

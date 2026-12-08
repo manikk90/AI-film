@@ -1,0 +1,346 @@
+{
+  "schema": "bob.meshscene/3",
+  "title": "Courtyard encounter | V4 humanoid benchmark",
+  "source": "Original synthetic scene: courier enters, stops, greets keeper, both respond; no approved project identity or dialogue.",
+  "duration": 6,
+  "fps": 24,
+  "scene_mode": "actor_scene",
+  "world": {
+    "enabled": true,
+    "extent": 18,
+    "path_width": 0,
+    "ground_color": "#938878",
+    "path_color": "#938878"
+  },
+  "lighting": {
+    "direction": [
+      -5,
+      7,
+      7
+    ],
+    "ambient": 0.42,
+    "intensity": 1.05,
+    "sky_top": [
+      113,
+      143,
+      157
+    ],
+    "sky_bottom": [
+      218,
+      190,
+      151
+    ]
+  },
+  "entities": [
+    {
+      "id": "courier",
+      "name": "Courier",
+      "asset_id": "courier",
+      "asset_version": "1.0.0",
+      "kind": "actor",
+      "position": [
+        -2.1,
+        0,
+        0.2
+      ],
+      "yaw": 90,
+      "scale": 1.67,
+      "color": "#ffffff",
+      "master_scale": 1.67,
+      "clip": "Action",
+      "motion": [
+        {
+          "time": 0,
+          "position": [
+            -2.1,
+            0,
+            0.2
+          ]
+        },
+        {
+          "time": 2,
+          "position": [
+            -0.65,
+            0,
+            0.2
+          ]
+        },
+        {
+          "time": 6,
+          "position": [
+            -0.65,
+            0,
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keeper",
+      "name": "Keeper",
+      "asset_id": "keeper",
+      "asset_version": "1.0.0",
+      "kind": "actor",
+      "position": [
+        0.65,
+        0,
+        -0.05
+      ],
+      "yaw": -90,
+      "scale": 1.79,
+      "color": "#ffffff",
+      "master_scale": 1.79,
+      "clip": "Action"
+    },
+    {
+      "id": "courtyard",
+      "name": "Courtyard architecture",
+      "asset_id": "courtyard",
+      "asset_version": "1.0.0",
+      "kind": "location",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "color": "#ffffff"
+    },
+    {
+      "id": "bench",
+      "name": "Stone-side bench",
+      "asset_id": "bench",
+      "asset_version": "1.0.0",
+      "kind": "prop",
+      "position": [
+        2.9,
+        0,
+        -2.2
+      ],
+      "yaw": -12,
+      "scale": 1,
+      "color": "#ffffff"
+    },
+    {
+      "id": "pot1",
+      "name": "Water pot",
+      "asset_id": "pot",
+      "asset_version": "1.0.0",
+      "kind": "prop",
+      "position": [
+        -2.7,
+        0,
+        -2.2
+      ],
+      "yaw": 0,
+      "scale": 1.3,
+      "color": "#ffffff"
+    },
+    {
+      "id": "pot2",
+      "name": "Small pot",
+      "asset_id": "pot",
+      "asset_version": "1.0.0",
+      "kind": "prop",
+      "position": [
+        -3.3,
+        0,
+        -2.3
+      ],
+      "yaw": 0,
+      "scale": 0.8,
+      "color": "#ffffff"
+    },
+    {
+      "id": "tree1",
+      "name": "Courtyard canopy",
+      "asset_id": "tree",
+      "asset_version": "1.0.0",
+      "kind": "environment",
+      "position": [
+        3.5,
+        0,
+        1.9
+      ],
+      "yaw": 0,
+      "scale": 1.45,
+      "color": "#ffffff"
+    },
+    {
+      "id": "tree2",
+      "name": "Gate tree",
+      "asset_id": "tree",
+      "asset_version": "1.0.0",
+      "kind": "environment",
+      "position": [
+        -4.1,
+        0,
+        2.9
+      ],
+      "yaw": 90,
+      "scale": 1.35,
+      "color": "#ffffff"
+    },
+    {
+      "id": "fern1",
+      "name": "Plant A",
+      "asset_id": "fern",
+      "asset_version": "1.0.0",
+      "kind": "environment",
+      "position": [
+        3.4,
+        0,
+        -1.8
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "color": "#ffffff"
+    },
+    {
+      "id": "fern2",
+      "name": "Plant B",
+      "asset_id": "fern",
+      "asset_version": "1.0.0",
+      "kind": "environment",
+      "position": [
+        -3.8,
+        0,
+        -1.4
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "color": "#ffffff"
+    },
+    {
+      "id": "pot3",
+      "name": "Planter",
+      "asset_id": "pot",
+      "asset_version": "1.0.0",
+      "kind": "prop",
+      "position": [
+        3.4,
+        0,
+        -1.8
+      ],
+      "yaw": 0,
+      "scale": 0.8,
+      "color": "#ffffff"
+    },
+    {
+      "id": "parcel",
+      "name": "Parcel on bench",
+      "asset_id": "parcel",
+      "asset_version": "1.0.0",
+      "kind": "prop",
+      "position": [
+        2.65,
+        0.61,
+        -2.2
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "color": "#ffffff"
+    }
+  ],
+  "shots": [
+    {
+      "id": "01",
+      "name": "Establish / approach",
+      "start": 0,
+      "end": 2.5,
+      "position": [
+        4.8,
+        1.65,
+        6.0
+      ],
+      "target": [
+        -0.55,
+        0.98,
+        -0.05
+      ],
+      "lens": 39,
+      "end_camera": {
+        "position": [
+          4.35,
+          1.65,
+          5.5
+        ],
+        "target": [
+          -0.55,
+          0.98,
+          -0.05
+        ],
+        "lens": 39
+      }
+    },
+    {
+      "id": "02",
+      "name": "Two-shot / greeting",
+      "start": 2.5,
+      "end": 4.5,
+      "position": [
+        1.25,
+        1.58,
+        3.9
+      ],
+      "target": [
+        -0.02,
+        1.08,
+        0.05
+      ],
+      "lens": 50,
+      "end_camera": {
+        "position": [
+          1.12,
+          1.55,
+          3.62
+        ],
+        "target": [
+          -0.02,
+          1.08,
+          0.05
+        ],
+        "lens": 50
+      }
+    },
+    {
+      "id": "03",
+      "name": "Keeper reaction",
+      "start": 4.5,
+      "end": 6,
+      "position": [
+        -2.25,
+        1.56,
+        1.44
+      ],
+      "target": [
+        0.6,
+        1.37,
+        -0.04
+      ],
+      "lens": 70
+    }
+  ],
+  "assumptions": [
+    "Generic synthetic humans and location; no production likeness approval.",
+    "Gait and gesture baked from analytic joint solve; contact and acting need visual review."
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 2,
+      "action": "Courier approaches keeper."
+    },
+    {
+      "start": 2,
+      "end": 4.5,
+      "action": "Courier raises hand; keeper responds after 0.38s with a nod."
+    },
+    {
+      "start": 4.5,
+      "end": 6,
+      "action": "Hands lower, reaction."
+    }
+  ]
+}

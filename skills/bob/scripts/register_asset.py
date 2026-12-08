@@ -12,7 +12,7 @@ def register(registry,source,asset_id,version,kind,license,provenance):
     if any(a['id']==asset_id for a in r['assets']):raise ValueError('Existing master ID: create a new ID for review, never overwrite')
     if license not in ('CC0-1.0','CC-BY-4.0','original-demo') or not provenance.strip():raise ValueError('Explicit license and attribution required')
     if kind=='skinned':
-        if source.suffix.lower()!='.gltf':raise ValueError('Supported skinned input is embedded glTF only')
+        if source.suffix.lower() not in ('.gltf','.glb'):raise ValueError('Supported skinned input is self-contained glTF/GLB')
         m=prepare(source)
         if m['license']!=license:raise ValueError('Source license mismatch')
     elif kind=='static':

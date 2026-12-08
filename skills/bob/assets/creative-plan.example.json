@@ -1,0 +1,78 @@
+{
+  "schema": "bob.creative/1",
+  "scene_digest": "6bc90fe441e06ee5af5bd958ecc5776c9c2d4f8142cbafbcd38f22f21257bcad",
+  "objective": "A courier approaches and greets a keeper; show a quiet reciprocal encounter.",
+  "audience_inference": "The keeper registers the greeting before acknowledging it.",
+  "emotional_transition": "Separate attention to shared attention to acknowledgement.",
+  "alternatives": [
+    "Objective elevated coverage with neutral broad light.",
+    "Eye-level spatial intimacy with motivated sidelight and a reaction close shot."
+  ],
+  "selected_direction": "Second approach: bring the viewer nearer the exchange without changing the performance.",
+  "world_logic": "Retain the synthetic courtyard architecture, paving, tree and existing props; no claim of regional authenticity.",
+  "palette": "Existing sand plaster and terracotta; muted blue/earth-red costumes contrast; no asset tint changed in this trial.",
+  "motivated_light": "Directional morning side light with enough ambient fill for readable expressions. First lower sun trial failed face readability; revised direction and fill.",
+  "locks": "Keep source, duration, original actors, rigs, scale, motion, geometry, props and cut timing unchanged. Camera and lighting only.",
+  "sound_role": "Silent preview; no dialogue or sound cues added. Motion and audio review pending.",
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Approach",
+      "purpose": "Establish spatial separation and direction of approach",
+      "first_read": "Moving courier then keeper",
+      "layers": "Tree edge, actors, courtyard facade",
+      "camera_intent": "Lower wide with restrained push; preserve geography",
+      "light_intent": "Side light separates silhouettes",
+      "performance": "Existing walk and deceleration",
+      "cut_motivation": "Cut on established meeting distance"
+    },
+    {
+      "id": "02",
+      "beat": "Greeting",
+      "purpose": "Make reciprocal gesture and spacing readable",
+      "first_read": "Hands and both actors",
+      "layers": "Actor pair with courtyard behind; avoid covering hands",
+      "camera_intent": "Eye-level closer two-shot with gentle push",
+      "light_intent": "Maintain direction and readable faces",
+      "performance": "Existing raised hand and delayed nod",
+      "cut_motivation": "Cut once acknowledgement becomes relevant"
+    },
+    {
+      "id": "03",
+      "beat": "Acknowledgement",
+      "purpose": "Give keeper reaction emphasis",
+      "first_read": "Keeper face, then courier shoulder",
+      "layers": "Courier edge foreground, keeper midground, courtyard background",
+      "camera_intent": "Tighter over-shoulder; preserve axis and scale",
+      "light_intent": "Preserve side light; inspect face visibility",
+      "performance": "Existing lowering gesture and reaction",
+      "cut_motivation": "Hold through acknowledgement"
+    }
+  ],
+  "review": {
+    "story_read": {
+      "status": "pending"
+    },
+    "production_design": {
+      "status": "pending"
+    },
+    "palette_materials": {
+      "status": "pending"
+    },
+    "composition": {
+      "status": "pending"
+    },
+    "lighting": {
+      "status": "pending"
+    },
+    "performance": {
+      "status": "pending"
+    },
+    "editorial_continuity": {
+      "status": "pending"
+    },
+    "reference_quality": {
+      "status": "pending"
+    }
+  }
+}

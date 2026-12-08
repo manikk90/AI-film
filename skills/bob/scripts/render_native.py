@@ -18,12 +18,14 @@ def position(e,t):
 def sample(m,e,t):
     stop=e.get('stop',1e9);name='Survey' if t>=stop else e['clip'];t=t-stop if t>=stop else t;c=m['clips'][name];f=t%c['duration']/c['duration']*(c['count']-1);a=int(f);b=min(a+1,c['count']-1);v=(m['frames'][name][a]*(1-(f-a))+m['frames'][name][b]*(f-a))*e['scale'];ang=math.radians(e['yaw']);rot=np.array([[math.cos(ang),0,math.sin(ang)],[0,1,0],[-math.sin(ang),0,math.cos(ang)]]);return v@rot.T+position(e,t)
 
-def poly_actor(points,indices,uv=None):
+def poly_actor(points,indices,uv=None,smooth=False):
     pts=vtk.vtkPoints();pts.SetData(numpy_to_vtk(np.asarray(points,np.float32),deep=True));polys=vtk.vtkCellArray()
     for a,b,c in np.array(indices).reshape(-1,3):polys.InsertNextCell(3);polys.InsertCellPoint(int(a));polys.InsertCellPoint(int(b));polys.InsertCellPoint(int(c))
     pd=vtk.vtkPolyData();pd.SetPoints(pts);pd.SetPolys(polys)
     if uv is not None:arr=numpy_to_vtk(np.asarray(uv,np.float32),deep=True);arr.SetName('TCoords');pd.GetPointData().SetTCoords(arr)
-    normals=vtk.vtkPolyDataNormals();normals.SetInputData(pd);normals.ComputeCellNormalsOn();normals.ComputePointNormalsOff();normals.ConsistencyOff();normals.Update();mapper=vtk.vtkPolyDataMapper();mapper.SetInputConnection(normals.GetOutputPort());actor=vtk.vtkActor();actor.SetMapper(mapper);return actor
+    normals=vtk.vtkPolyDataNormals();normals.SetInputData(pd);normals.ComputeCellNormalsOn();normals.SetComputePointNormals(bool(smooth));normals.SetSplitting(not smooth);normals.ConsistencyOn();normals.Update();mapper=vtk.vtkPolyDataMapper();mapper.SetInputConnection(normals.GetOutputPort());actor=vtk.vtkActor();actor.SetMapper(mapper);
+    if smooth:actor.GetProperty().SetInterpolationToPhong()
+    return actor
 
 def rgb(v):return tuple(int(v[i:i+2],16)/255 for i in (1,3,5))
 
