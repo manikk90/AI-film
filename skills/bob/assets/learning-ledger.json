@@ -39,6 +39,17 @@
       },
       "status": "Observed local Canvas fallback test; scene-specific fixes and offline MP4 export demonstrated, not integrated as a reusable exporter.",
       "pending": "Native WebGL, physics-based destruction, rigged creatures, independent visual QC, calibrated structural passes and reusable video exporter."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob visual acceptance / action previs",
+      "type": "owner_rejection_and_source_audit",
+      "source": "Owner rejected visual fidelity against supplied Blender previs reference; inspected generated HTML manifest, renderer, five storyboard samples and reference samples.",
+      "issue": "Functional UI and export passes were mistaken for sufficient cinematic progress. Scene uses 78 top-level primitive/group entities, no imported mesh, separate linearly keyed limb proxies, no skeletal animation or physics; group master size is a unit transform rather than actual anatomical bounds. Single-direction/ambient lighting and Canvas depth sorting do not reproduce the reference's lighting, contact and layered effects.",
+      "change": "Proposed corrective gate: require reference-matched visual asset and action test before scaling the scene; use actual licensed/refined mesh assets and native 3D render/animation pipeline; treat HTML as editable director workspace, not proof of Blender quality. Evaluate visual quality separately from functional tests.",
+      "evidence": "Reference bottom render shows recognizable continuous creature forms, clear interaction poses, dense skyline and visible fire/smoke/debris. Actual generated samples show faceted disconnected primitives and repetitive street views. Manifest has zero mesh entities, 46 boxes, 24 groups, 8 spheres; 3 actor groups use [1,1,1] master_size.",
+      "status": "Owner rejection confirmed; corrective architecture proposed, not implemented or tested.",
+      "pending": "One licensed mesh + rig + cinematic lighting proof, verified render backend, contact and actual geometry bounds, reference-based visual review."
     }
   ],
   "next_entry_fields": [
