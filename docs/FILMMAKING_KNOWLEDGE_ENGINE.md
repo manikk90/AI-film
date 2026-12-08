@@ -49,3 +49,6 @@ Keep terminology, principles, techniques, visual/audio references, case studies,
 
 ## Research anchors (verify current requirements when used)
 ScreenSkills film/TV role profiles and skills checklists; Sundance Feature Film Program/Catalyst; Into Film production paperwork; Netflix Partner Help delivery specifications; relevant official model and standards documentation. This version consolidates the conversation's learning architecture; it is not a new source-by-source research audit.
+
+## Department playbook and validation
+See [department playbook](FILMMAKING_DEPARTMENT_PLAYBOOK.md) for per-layer inputs, outputs, checks, source anchors and the 8 December scoped benchmark receipt.
