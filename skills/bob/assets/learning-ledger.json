@@ -69,6 +69,15 @@
       "evidence": "Local Chromium: 1440x900 desktop fit, 390px mobile no horizontal overflow; camera switch, orbit, lens, guide/name overlay clean PNG equality, search, height restore, expand, timeline, four exports and saved HTML reopening tested. V2 vs V2.1 clean canvas byte identical at frame 60.",
       "status": "Local UI implementation tested. Rendering quality unchanged.",
       "pending": "Full V2/V2.1 source import into repository and native Blender rendering."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V2.2 keyboard and multi-frame review",
+      "type": "owner_preference_and_observed_test",
+      "change": "Keyboard shortcuts and help; 2/4/6/9 camera or timeline snapshot boards, exact frame/camera reopen, individual PNG and labeled contact-sheet export, stale warning and refresh. Keep rendering unchanged.",
+      "evidence": "Local Chromium: V2.1/V2.2 frame 60 canvas byte-identical; 4/9 camera and sequence boards, exact frame reopening, keyboard input exclusion, PNG and contact sheet export, save/reopen and mobile overflow tests passed. Desktop grid crop corrected and screenshot visually inspected.",
+      "status": "Local implementation and skill package validated. Snapshot review, not live multi-camera playback.",
+      "pending": "Full V2.2 code import to repository, native Blender and reference-quality visual benchmark."
     }
   ],
   "next_entry_fields": [
