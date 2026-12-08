@@ -96,6 +96,15 @@
       "evidence": "Local Chromium: storyboard 4 frames, native fixed-frame equality after draft preview, selected-shot playback at 2x, custom one-second and full five-second MP4, cancellation, saved HTML reopening, reference loading and mobile width. Full MP4 verified ffprobe H.264 800x450 60 decoded frames duration 4.932s vs 5s source. Real-time browser recording is not frame-exact; use offline FFmpeg path for exact delivery.",
       "status": "Local implementation and skill ZIP validated; no production-render fidelity increase.",
       "pending": "Full V2.4 source import and merge, physical Mac and other browser testing, 720p/1080p and longer render benchmarking, native Blender."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V3 asset-first technical benchmark",
+      "type": "owner_approved_direction_and_observed_test",
+      "change": "Local V3 adds versioned hash-checked registry, static GLB geometry and base colors, per-instance asset IDs, editable sun/ambient/sky controls, distinct technical and visual quality gates, separate native VTK EGL render.",
+      "evidence": "Four source assets (one licensed animated fox and three original synthetic static GLBs), 19 instances, three shot cameras. Local compiler pass plus negative tests for unresolved asset, wrong version and wrong hash. Chromium tested lighting pixel changes, add/delete instance, four-frame review and saved HTML pixel-equivalent reopen. FFmpeg H.264 800x450 12fps 60 frames exact 5.000s; native VTK sample inspected; corrected coplanar ground issue.",
+      "status": "Local V3 technical benchmark packaged and tested. Cinematic gates remain pending. Full V3 source not yet imported to repository.",
+      "pending": "Approved humanoid and temple assets, arbitrary skinned GLB/FBX, Blender execution, rig retargeting/IK and contact, actual same-scene visual comparison, independent model QC and full source sync."
     }
   ],
   "next_entry_fields": [
