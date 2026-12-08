@@ -87,6 +87,15 @@
       "evidence": "Chromium fixed-frame pixel equality against V2.2; Meta/Ctrl arrows, coarse/fine, pointer drag, wheel, 12 fields, scale lock/restore, normal typing, transport, stale board refresh, save/reopen and mobile width tests passed.",
       "status": "Local implementation tested; physical Mac hardware not tested.",
       "pending": "Full V2.3 source import and native Blender benchmark."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V2.4 preview and browser recording",
+      "type": "owner_preference_and_observed_test",
+      "change": "Dedicated Edit/Storyboard/Preview & Render tabs, draft/native canvas, variable-speed playback, bounded loop, fixed/sequence camera, local reference comparison, browser codec detection and video render/playback/download.",
+      "evidence": "Local Chromium: storyboard 4 frames, native fixed-frame equality after draft preview, selected-shot playback at 2x, custom one-second and full five-second MP4, cancellation, saved HTML reopening, reference loading and mobile width. Full MP4 verified ffprobe H.264 800x450 60 decoded frames duration 4.932s vs 5s source. Real-time browser recording is not frame-exact; use offline FFmpeg path for exact delivery.",
+      "status": "Local implementation and skill ZIP validated; no production-render fidelity increase.",
+      "pending": "Full V2.4 source import and merge, physical Mac and other browser testing, 720p/1080p and longer render benchmarking, native Blender."
     }
   ],
   "next_entry_fields": [
