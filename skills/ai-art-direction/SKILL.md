@@ -22,6 +22,8 @@ Translate an intention into a coherent visual world and a readable image or sequ
 
 Load only affected sections for a small correction. Read long-file headings first. Do not restart research or scene planning for a fully specified micro-edit.
 
+For poster/key-art research and selection, use [poster visual mechanisms](references/poster-mechanisms.md). Track exact archive editions separately from related previews; select by narrative meaning and apply medium-specific QC. Research observations do not establish universal rules or measured audience effects.
+
 ## Apply the hard rules
 
 1. Apply the latest explicit instruction in its stated scope; preserve remaining approved project decisions and source requirements. Surface a material unresolved contradiction with a concrete recommendation. Resolve routine authorised choices without asking again.
