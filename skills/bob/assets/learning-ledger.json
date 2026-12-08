@@ -1,7 +1,39 @@
 {
   "schema": "bob.learning/1",
   "entries": [
-    {"date":"2026-12-08","scope":"Bob browser renderer v1","type":"observed_regression","issue":"WebGL unavailable in test browser; initial software painter drew large ground polygons over actors.","change":"Add Canvas software fallback; draw ground before other geometry in fallback.","evidence":"Browser rendering and inspected wide-frame screenshot after patch; UI/export regression passed.","status":"tested in software fallback only","pending":"Native WebGL rendering, complex occlusion, production character likeness and real model comparison."}
+    {
+      "date": "2026-12-08",
+      "scope": "Bob browser renderer v1",
+      "type": "observed_regression",
+      "issue": "WebGL unavailable in test browser; initial software painter drew large ground polygons over actors.",
+      "change": "Add Canvas software fallback; draw ground before other geometry in fallback.",
+      "evidence": "Browser rendering and inspected wide-frame screenshot after patch; UI/export regression passed.",
+      "status": "tested in software fallback only",
+      "pending": "Native WebGL rendering, complex occlusion, production character likeness and real model comparison."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob browser renderer v1 / second scene regression",
+      "type": "observed_regression",
+      "source": "Local browser test of a newly assembled 21-entity, 5-shot, 10-second proxy scene",
+      "change": "Record clean-export equality check, fresh browser context for saved-HTML reload, and frame-grid rounding as a handoff limitation. Proposed next improvement: align shot boundaries to integer frames and record actual sampled reference times.",
+      "evidence": "Canvas fallback: five cameras sampled, label-on/off PNGs byte-identical, orbit, injected dimension drift and restore, object edit and saved HTML reopen, and handoff export passed. At 24fps, planned 2.10/3.20s boundaries snapped to approximately 2.0833/3.2083s. Five frames visually inspected; adjacent reaction shots similar and proxy contact/acting not validated.",
+      "sample_count": 5,
+      "status": "Observed local test; timing alignment fix proposed, not implemented",
+      "pending": "Native WebGL, full motion/rig/contact, frame-aligned export change and independent model QC."
+    }
   ],
-  "next_entry_fields":["date","scope","source","type","baseline","change","evidence","sample_count","metrics","status","pending"]
+  "next_entry_fields": [
+    "date",
+    "scope",
+    "source",
+    "type",
+    "baseline",
+    "change",
+    "evidence",
+    "sample_count",
+    "metrics",
+    "status",
+    "pending"
+  ]
 }
