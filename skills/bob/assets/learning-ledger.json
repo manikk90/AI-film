@@ -60,6 +60,15 @@
       "evidence": "Local benchmark: 1728 vertices, 576 triangles, 24 joints, Walk/Run/Survey. Tested camera changes, object edits, differing mesh vertex poses, scale drift/restore, clean PNG label equality, saved HTML reopening, handoff and six frame-grid-aligned references. Native VTK/EGL PNG and 5s 800x450 12fps 60-frame MP4 exported. Blender unavailable; network blocked.",
       "status": "Local mesh proof of concept verified; reference-level visual quality not achieved. New implementation packaged locally, not yet imported to GitHub.",
       "pending": "Import full V2 code to repo, test Blender adapter, licensed action-specific assets, native rig and contact, animation blending, cinematic rendering, independent model QC."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V2.1 workspace UI",
+      "type": "owner_preference_and_observed_test",
+      "change": "Premium graphite/amber workspace, grouped searchable scene outliner, collapsible inspector, active shot and motion track, independent composition guides, camera reset, expand view and keyboard transport. Preserve original render engine and scene.",
+      "evidence": "Local Chromium: 1440x900 desktop fit, 390px mobile no horizontal overflow; camera switch, orbit, lens, guide/name overlay clean PNG equality, search, height restore, expand, timeline, four exports and saved HTML reopening tested. V2 vs V2.1 clean canvas byte identical at frame 60.",
+      "status": "Local UI implementation tested. Rendering quality unchanged.",
+      "pending": "Full V2/V2.1 source import into repository and native Blender rendering."
     }
   ],
   "next_entry_fields": [
