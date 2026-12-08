@@ -49,7 +49,7 @@ FIXTURE = {
     ],
 }
 
-SOURCE_COUNTS = {"lemo": 99, "skill": 93, "mann": 50, "own": 3}
+SOURCE_COUNTS = {"lemo": 99, "skill": 94, "mann": 50, "own": 3}
 
 
 def _scn(seed=None):
@@ -85,12 +85,12 @@ class RecipeTests(unittest.TestCase):
     def test_recipe_count_matches_sources(self):
         recs, unmatched = sf.build_recipes()
         self.assertEqual(_sources_count(), SOURCE_COUNTS)
-        self.assertEqual(len(recs), 245)
+        self.assertEqual(len(recs), 246)
         per = {}
         for r in recs:
             per[r["source"]] = per.get(r["source"], 0) + 1
         self.assertEqual(per, SOURCE_COUNTS)
-        self.assertEqual(len({(r["source"], r["slug"]) for r in recs}), 245)
+        self.assertEqual(len({(r["source"], r["slug"]) for r in recs}), 246)
 
     def test_every_recipe_has_known_family_and_mann_is_grade_only(self):
         recs, _ = sf.build_recipes()
@@ -102,7 +102,7 @@ class RecipeTests(unittest.TestCase):
     def test_committed_recipes_file_is_current(self):
         recs, unmatched = sf.build_recipes()
         doc = json.loads((REPO / "studio/style_recipes.json").read_text())
-        self.assertEqual(doc["count"], 245)
+        self.assertEqual(doc["count"], 246)
         self.assertEqual([(r["source"], r["slug"], r["family"]) for r in doc["styles"]],
                          [(r["source"], r["slug"], r["family"]) for r in recs])
         self.assertEqual(doc["unmatched"], unmatched)
