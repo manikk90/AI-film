@@ -1,0 +1,5 @@
+Find [OBJECTS] on Poly Haven (CC0) and Sketchfab (Downloadable, CC-BY or CC0 only, never NonCommercial).
+Search through the APIs from Blender's Python, sorted by likes. Save the thumbnails as one contact sheet and show me before downloading anything.
+Read my Sketchfab token from [TOKEN FILE] and never print it.
+Save every model once in 04_assets/library.blend, black and white inside the material, so every chapter links it from there.
+Credit every CC-BY model in CREDITS.md.

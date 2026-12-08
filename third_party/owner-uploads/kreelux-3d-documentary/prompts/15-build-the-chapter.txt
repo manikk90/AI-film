@@ -1,0 +1,7 @@
+Build chapter [N] in one script (05_blender/ch[N]/anim.py): build() once, then render_frame(f).
+Split it into segments, one camera per world, each joined at a frame that is all white, all black or all cloud. Export the cut times for post and sound.
+Link sets, models and characters from 04_assets/library.blend; never copy them in.
+Key the camera on every frame from a monotone cubic curve (Fritsch-Carlson) through the storyboard keys, so it never overshoots. Key position, aim, lens, focus distance and f-stop.
+Add an operator's feel: a slow multi-sine drift on every move, a short shake on big impacts.
+If there's weather, make it one system: a list of strikes timed to the voice, each with re-strikes and afterglow, driving every flash light, the rain glow and the clouds. Export that list too.
+Anything that changes over time is set per frame in state(f).

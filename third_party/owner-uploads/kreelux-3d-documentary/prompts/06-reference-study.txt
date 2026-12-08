@@ -1,0 +1,7 @@
+Before building anything, study the look we want.
+Open [CHANNEL 1] and [CHANNEL 2] in the built-in browser and take 10 long videos from each.
+On each video, pull 16 evenly spaced frames (between 4% and 97% of the video) into a 4×4 contact sheet with timestamps.
+Classify every frame: what's in it, how it's lit, palette, type, camera.
+Group them into shot types with a letter each, and count how often each type appears and how long a shot lasts on average.
+Pull 1–3 target frames per shot type into a style board.
+Then write PIPELINE.md: the pipeline we'll follow, and re-plan every chapter's shot table so every shot names its shot type and the reference frame it must match.

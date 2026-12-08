@@ -1,0 +1,2 @@
+Make a 3D scene in Blender: [ONE SENTENCE DESCRIBING YOUR HERO SHOT]. Render it.
+Save it as versions/v1_no_rules.png and don't fix it.

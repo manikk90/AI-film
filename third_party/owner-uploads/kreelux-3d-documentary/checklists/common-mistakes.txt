@@ -1,0 +1,50 @@
+COMMON MISTAKES AND THE FIX (paste into Claude at the start)
+
+- The 3D looks like a video game
+  Why: the style was described in words, not shown
+  Fix: reference study + style frames side by side (Step 2)
+- Chapter 4 doesn't look like chapter 1
+  Why: each chapter tweaked its own light and grade
+  Fix: one look file + one post settings file, a lookbook of every chapter side by side
+- The render would take three weeks
+  Why: Cycles at final quality on every frame of 15 minutes
+  Fix: render budget first: EEVEE for simple shots, fewer samples + denoise, 2D pans, reuse shots
+- Viewers leave at minute 2
+  Why: the cold open's question was answered too early
+  Fix: each chapter answers one question and opens the next; re-hook at ~2:00 and the middle
+- The narrator sounds different in each chapter
+  Why: new voice settings or a different model per generation
+  Fix: same voice, model and settings for every chapter; check loudness per chapter
+- A character changes between chapters
+  Why: rebuilt per chapter instead of linked
+  Fix: everything in library.blend, linked, never copied; CAST.md
+- Milky veil on every frame
+  Why: Blender 5's Glare node defaults to Streaks
+  Fix: set it to Bloom
+- Black floors come out grey
+  Why: AgX view transform
+  Fix: Standard view, slightly negative exposure
+- Nothing visible far away
+  Why: camera clip end is 100 m by default
+  Fix: raise clip end on every camera
+- Camera overshoots, subject at the frame edge
+  Why: Catmull-Rom style curve
+  Fix: monotone cubic (Fritsch-Carlson)
+- Figures face the wrong way
+  Why: the model's front isn't the axis you assumed
+  Fix: a face() helper + a test render
+- Lights show up as white blobs
+  Why: lights visible to camera and reflections
+  Fix: hide them from camera and glossy rays
+- Everything looks plastic
+  Why: lacquer coats and low roughness
+  Fix: one matte pass: rough, uneven, fine bump
+- The computer runs out of memory
+  Why: big textures + volumes
+  Fix: texture cap, link from the library, one chapter per process, memory watchdog
+- An edited script runs as its old version
+  Why: a synced or cached copy
+  Fix: new file name per revision + check a line only the new one has
+- A click or a gap at every chapter join
+  Why: audio cut hard at the join
+  Fix: crossfade music and beds across joins, master the whole film once

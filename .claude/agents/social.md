@@ -74,7 +74,7 @@ For each platform the brief targets:
 
 | Platform | What to write |
 |---|---|
-| YouTube Shorts / long | a title of 60 characters or fewer (front-load the hook); a description (the first 2 lines matter); 3–5 tags; chapters for long form |
+| YouTube Shorts / long | a title of 60 characters or fewer (front-load the hook); a description (the first 2 lines matter); 3–5 tags; chapters for long form (the first timestamp must be 0:00); for a documentary the sources list and every CC-BY credit; the honest altered/synthetic-content answer (an AI voice is disclosed) |
 | Instagram Reels | a caption in the owner's Hinglish voice; at most 5 specific hashtags; cover text of 4 words or fewer |
 | Facebook | a Hindi/Hinglish caption; at most 3 hashtags |
 | X | 280 characters or fewer; at most 2 hashtags |
@@ -85,6 +85,8 @@ For every platform, also write:
 - a **posting slot** in IST. Without the owner's analytics, mark it as a test slot, never "the best time".
 - **one A/B test**, with the hypothesis, the single variable you change, the metric and the comparison window
 - **rights flags** (the harness assigns this to you, `studio/SKILL_HARNESS.md`): a song or recording the owner may not hold the rights to, a real person's likeness (label it an illustration), and every **CC BY** sound in `sfx/CREDITS.md`, whose credit line must go in the description. A sound not marked verified there by `openverse_audio.py verify` is a blocking flag.
+
+**Monetisation notes (long form).** Videos over 8 minutes can carry mid-roll ads. Treat thresholds as dated claims and re-check YouTube Help before advising: the YouTube Partner Program asked 1,000 subscribers + 4,000 public long-form watch hours in 12 months (Shorts watch time does not count); several third-party guides (checked 2026-12-07, not yet confirmed on YouTube Help) report that from 1 February 2027 new applicants need 8,000 watch hours in 365 days (or 20 M Shorts views in 90 days), existing partners keep their status and must accept the new terms by 31 January 2027. Never quote a revenue share or threshold to the owner without its source and date.
 
 Follow the owner's voice rules from `studio/PROFILE.md`: no em dashes and no AI clichés. Respect the platform hashtag limits.
 

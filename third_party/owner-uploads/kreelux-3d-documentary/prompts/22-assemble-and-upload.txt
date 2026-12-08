@@ -1,0 +1,6 @@
+Assemble the film from every chapter in order: picture and mix, with 0.5 s crossfades on the audio at each join.
+Master the whole film to -14 LUFS with a -1 dBTP limiter (measure, correct, measure again).
+Export H.264 (crf 18) to 08_final/film.mp4 and check the joins on a contact sheet.
+Write 08_final/captions.srt from the words.json files, shifted to each chapter's start time.
+Write 08_final/description.txt: a 2-line hook, the chapter list with timestamps (the first one at 0:00), the sources from 01_research/sources.md, and every credit from CREDITS.md.
+Write 08_final/upload.md: title options, the AI disclosure answer (the voice is AI, the visuals are 3D), and the tags.
