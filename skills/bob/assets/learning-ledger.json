@@ -78,6 +78,15 @@
       "evidence": "Local Chromium: V2.1/V2.2 frame 60 canvas byte-identical; 4/9 camera and sequence boards, exact frame reopening, keyboard input exclusion, PNG and contact sheet export, save/reopen and mobile overflow tests passed. Desktop grid crop corrected and screenshot visually inspected.",
       "status": "Local implementation and skill package validated. Snapshot review, not live multi-camera playback.",
       "pending": "Full V2.2 code import to repository, native Blender and reference-quality visual benchmark."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "Bob V2.3 precision parameter scrubbing",
+      "type": "owner_preference_and_observed_test",
+      "change": "Cmd/Ctrl horizontal drag, wheel and arrows for all 12 numeric inspector fields. Shift 10x coarse, Option/Alt 0.1x fine. Pause playback, preserve master scale lock, update actual scene/camera state, reject degenerate camera direction, invalidate multi-frame review.",
+      "evidence": "Chromium fixed-frame pixel equality against V2.2; Meta/Ctrl arrows, coarse/fine, pointer drag, wheel, 12 fields, scale lock/restore, normal typing, transport, stale board refresh, save/reopen and mobile width tests passed.",
+      "status": "Local implementation tested; physical Mac hardware not tested.",
+      "pending": "Full V2.3 source import and native Blender benchmark."
     }
   ],
   "next_entry_fields": [
