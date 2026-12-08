@@ -78,6 +78,9 @@ command -v earshot >/dev/null || "${PIP[@]}" "earshot @ git+https://github.com/L
 say "rea-video: shot-level video breakdown for Marich (vendored, Apache-2.0; third_party/rea-video)"
 command -v rea-video >/dev/null || "${PIP[@]}" "$(dirname "$0")/../third_party/rea-video" || warn "rea-video could not be installed"
 
+say "cinematic-film: Skia film engine (vendored skill, MIT; third_party/cinematic-skill)"
+have_py skia || "${PIP[@]}" -r "$(dirname "$0")/../third_party/cinematic-skill/requirements.txt" || warn "skia-python could not be installed"
+
 say "Blender (LTS) for 3d-explainer"
 if ! command -v blender >/dev/null; then
   ver=4.5
