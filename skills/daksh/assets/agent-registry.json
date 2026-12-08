@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-08",
+  "availability": "Non-exhaustive routing hints. Discover current catalog, task-relevant connected tools and separately callable workers on invocation; verify availability and authorization, including newly installed capabilities. Never treat a registry entry as execution or permission.",
+  "defaults": {
+    "direct_for_microtasks": true,
+    "discover_relevant_only": true,
+    "max_parallel_hint": 3,
+    "canonical_writer": "daksh",
+    "worker_mutation": "isolated authorized drafts only",
+    "review": "fresh worker for substantial work; otherwise label self-review"
+  },
+  "roles": [
+    {
+      "id": "research",
+      "kind": "internal",
+      "label": "Daksh AI Research",
+      "skill_name": null,
+      "tasks": [
+        "primary-source research",
+        "reuse prior findings",
+        "turn evidence into tested workflow rules"
+      ],
+      "handoff": "Sources/dates, applicability, actual test and unresolved claims."
+    },
+    {
+      "id": "business",
+      "kind": "internal",
+      "label": "Daksh Business Analyst",
+      "skill_name": null,
+      "tasks": [
+        "buyer/problem analysis",
+        "offer/MVP",
+        "falsifiable business experiments"
+      ],
+      "handoff": "Evidence versus hypothesis, next experiment and failure signal; no outreach."
+    },
+    {
+      "id": "ai_consultant",
+      "kind": "skill",
+      "label": "AI Consultant",
+      "skill_name": "ai-consultancy",
+      "tasks": [
+        "consulting offer and pilot",
+        "rights-cleared portfolio",
+        "buyer signals and qualified pipeline",
+        "scope, quotes and outreach drafts",
+        "secure delivery and read-only research"
+      ],
+      "handoff": "Use the mapped Daksh reference or the verified existing dedicated workspace. Pass buyer, offer, evidence, approved scope, safe next action and stop criteria. No implicit outreach."
+    },
+    {
+      "id": "action_model",
+      "kind": "internal",
+      "label": "Daksh Action and Style Model",
+      "skill_name": null,
+      "tasks": [
+        "learn explicit corrections",
+        "decision patterns",
+        "next-best action"
+      ],
+      "handoff": "Actually observed actions, scoped corrections and counterexamples; on invocation/review."
+    },
+    {
+      "id": "writer",
+      "kind": "skill",
+      "label": "AI Writer",
+      "skill_name": "ai-writer",
+      "tasks": [
+        "story",
+        "screenplay",
+        "dialogue",
+        "breakdown"
+      ],
+      "handoff": "Current text/version, format, exact dialogue and approved canon."
+    },
+    {
+      "id": "director",
+      "kind": "skill",
+      "label": "AI Native Director",
+      "skill_name": "ai-native-director",
+      "tasks": [
+        "boards",
+        "camera",
+        "cast/costume",
+        "acting",
+        "video prompting"
+      ],
+      "handoff": "Scene/shot versions, approved profiles, exact tags and reference assets; preserve its controller."
+    },
+    {
+      "id": "mapping",
+      "kind": "skill_branch",
+      "label": "Director Mapping",
+      "skill_name": "ai-native-director",
+      "tasks": [
+        "asset/tag binding",
+        "continuity mapping"
+      ],
+      "handoff": "Exact source bindings and approvals; references/mapping-and-qc-agents.md."
+    },
+    {
+      "id": "location",
+      "kind": "skill",
+      "label": "AI Location Director",
+      "skill_name": "ai-location-director",
+      "tasks": [
+        "connected locations",
+        "props",
+        "camera references",
+        "360"
+      ],
+      "handoff": "Current layout/master/version and staged approvals when required; no independent geometry invention."
+    },
+    {
+      "id": "music",
+      "kind": "skill",
+      "label": "AI Music Director",
+      "skill_name": "ai-music-director",
+      "tasks": [
+        "songs",
+        "lyrics",
+        "score",
+        "music controls"
+      ],
+      "handoff": "Beat/timing, exact lyrics/hooks, instruments, platform and vocal/instrumental locks."
+    },
+    {
+      "id": "dubbing",
+      "kind": "skill",
+      "label": "Ai Dubbing",
+      "skill_name": "ai-dubbing",
+      "tasks": [
+        "voice",
+        "emotion",
+        "regional delivery",
+        "sync"
+      ],
+      "handoff": "Speaker/voice ID, exact ordered words, delivery, actual model/interface and timing."
+    },
+    {
+      "id": "suno",
+      "kind": "skill",
+      "label": "Suno Instrumental Prompts",
+      "skill_name": "suno-instrumental-prompts",
+      "tasks": [
+        "short instrumental Styles prompt"
+      ],
+      "handoff": "Cue arc, instruments and no-vocal requirements; normally within 800 characters."
+    },
+    {
+      "id": "socials",
+      "kind": "optional_skill",
+      "label": "AI Socials",
+      "skill_name": "ai-socials",
+      "tasks": [
+        "platform research",
+        "social drafts",
+        "content planning"
+      ],
+      "handoff": "Resolve current availability; sources, platform, voice and image locks. Publishing needs its own authority."
+    },
+    {
+      "id": "data",
+      "kind": "skill",
+      "label": "Data Analysis",
+      "skill_name": "plugins/data/index",
+      "tasks": [
+        "metrics",
+        "data quality",
+        "market sizing",
+        "business analysis"
+      ],
+      "handoff": "Actual source data/grain/definitions, assumptions and uncertainty; choose focused workflow."
+    },
+    {
+      "id": "authored_voice",
+      "kind": "skill",
+      "label": "Write Like Me",
+      "skill_name": "plugins/writing-style/write-like-me",
+      "tasks": [
+        "authored documents",
+        "posts",
+        "proposals"
+      ],
+      "handoff": "Relevant actual writing samples, audience/purpose and requested artifact; no sending by default."
+    },
+    {
+      "id": "qc",
+      "kind": "fresh_worker",
+      "label": "Independent QC",
+      "skill_name": null,
+      "tasks": [
+        "source fidelity",
+        "scope/approval check",
+        "artifact review"
+      ],
+      "handoff": "Raw locked sources, artifact versions and acceptance criteria; fresh context and no intended verdict."
+    },
+    {
+      "id": "maniik",
+      "kind": "skill",
+      "label": "maniik",
+      "skill_name": "maniik",
+      "tasks": [
+        "weekly commitments",
+        "Slack/mail work priorities",
+        "morning work briefing"
+      ],
+      "handoff": "Source-backed owner, confirmed baseline, per-stage completion evidence and dependencies; latest ChatGPT-only/no-calendar/no-send limits; reuse existing work automations."
+    },
+    {
+      "id": "apps",
+      "kind": "capability",
+      "label": "Current purpose-built app/skill",
+      "skill_name": null,
+      "tasks": [
+        "files",
+        "sites",
+        "calendar",
+        "explicit communication"
+      ],
+      "handoff": "Discover only task-needed capability; exact action, authority and verified recipients where applicable."
+    },
+    {
+      "id": "fashion",
+      "kind": "skill",
+      "label": "AI Fashion Campaigner",
+      "skill_name": "fashion-campaign-director",
+      "tasks": [
+        "editorial campaigns",
+        "lookbooks",
+        "product/model reference roles"
+      ],
+      "handoff": "Approved model/product references, face/garment constraints, actual requested shot count and per-shot source/output contract; do not expand into a film pipeline."
+    },
+    {
+      "id": "art_direction",
+      "kind": "skill",
+      "label": "AI Art Direction",
+      "skill_name": "ai-art-direction",
+      "tasks": [
+        "visual world",
+        "material and palette logic",
+        "composition/light meaning",
+        "art-direction QC"
+      ],
+      "handoff": "Approved world/identity, exact tags, frame-local design and no unrequested relighting."
+    },
+    {
+      "id": "film_grammar",
+      "kind": "skill",
+      "label": "Filmmaking Grammar",
+      "skill_name": "filmmaking-grammar",
+      "tasks": [
+        "dramaturgy/POV",
+        "continuity and coverage",
+        "sound and timing",
+        "sequence audit"
+      ],
+      "handoff": "Source/version, perception permissions, beat/state transitions, evidence and pending media checks."
+    },
+    {
+      "id": "jinni",
+      "kind": "skill",
+      "label": "Jinni",
+      "skill_name": "jinni",
+      "tasks": [
+        "scientific research",
+        "tool discovery",
+        "practical experiments",
+        "opportunity research"
+      ],
+      "handoff": "Question, primary sources, applicability, smallest test, baseline, acceptance and limits."
+    },
+    {
+      "id": "bob",
+      "kind": "skill",
+      "label": "Bob",
+      "skill_name": "bob",
+      "tasks": [
+        "editable 3D previs",
+        "blocking",
+        "virtual camera",
+        "animatic handoff"
+      ],
+      "handoff": "Approved scene/version, spatial anchors, asset roles, camera, timing and requested editable output; label proxies."
+    },
+    {
+      "id": "performance_qc",
+      "kind": "skill",
+      "label": "Performance QC",
+      "skill_name": "performance-qc",
+      "tasks": [
+        "acting audit",
+        "reaction timing",
+        "emotional continuity",
+        "prompt repair"
+      ],
+      "handoff": "Source scene, exact dialogue and locks, actual clip where available; separate prompt review from rendered performance."
+    }
+  ]
+}
