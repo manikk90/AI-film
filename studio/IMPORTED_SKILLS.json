@@ -478,6 +478,18 @@
   "commit": "owner-upload-2026-12-07"
  },
  {
+  "name": "map-story-collage",
+  "title": "Map story collage",
+  "group": "Animated videos",
+  "input": "a topic (or a voiceover MP3) for a story that moves across a map",
+  "kind": "voice",
+  "flags": [
+   "facts"
+  ],
+  "source": "studio/skill_sources/map-story-collage/SKILL.md",
+  "commit": "owner-upload-2026-12-08"
+ },
+ {
   "name": "match-cut",
   "title": "Match cut",
   "group": "Motion effects",
