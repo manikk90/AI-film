@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Poster"
+  short_description: "Original movie key art, research, QC and repair"
+  default_prompt: "Use AI Poster to design original movie posters, inspect the actual outputs, correct defects and record validated learning."
