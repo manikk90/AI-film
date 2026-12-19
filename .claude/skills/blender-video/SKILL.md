@@ -1,6 +1,6 @@
 ---
 name: blender-video
-description: Make a vertical 1080x1920 short with a Blender noodle-limb stickman cast (faces swap from PNG sets), whip transitions, text overlays and SFX. Use when a video needs 3D stickman characters, lipflap, quick poses and a fast-cut Shorts/Reels look. General: no film data lives here, a film's specifics live in projects/<slug>/.
+description: "Make a vertical 1080x1920 short with a Blender noodle-limb stickman cast (faces swap from PNG sets), whip transitions, text overlays and SFX. Use when a video needs 3D stickman characters, lipflap, quick poses and a fast-cut Shorts/Reels look. General: no film data lives here, a film's specifics live in projects/<slug>/."
 argument-hint: "[slug or what to make]"
 ---
 
