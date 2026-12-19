@@ -17,7 +17,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
+import tempfile
 
 import numpy as np
 
@@ -45,9 +47,30 @@ def onset_times(y, sr, fmin=None, fmax=None, rel=0.4, min_gap=0.12):
     return out, env
 
 
+def _load_mono(path: str, sr: int = 22050) -> np.ndarray:
+    """Decode with SoundFile directly, avoiding deprecated audioread backend discovery."""
+    import librosa
+    import soundfile as sf
+
+    try:
+        audio, native_sr = sf.read(path, dtype="float32", always_2d=True)
+    except sf.LibsndfileError:
+        # Keep FFmpeg support for formats outside the local libsndfile build.
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = Path(tmp) / "decoded.wav"
+            subprocess.run([
+                "ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-map", "0:a:0",
+                "-c:a", "pcm_f32le", str(wav),
+            ], check=True)
+            audio, native_sr = sf.read(str(wav), dtype="float32", always_2d=True)
+    mono = librosa.to_mono(audio.T)
+    return librosa.resample(mono, orig_sr=native_sr, target_sr=sr, res_type="soxr_hq")
+
+
 def analyse(path: str, tempo_hint: float | None = None) -> dict:
     import librosa
-    y, sr = librosa.load(path, sr=22050, mono=True)
+    sr = 22050
+    y = _load_mono(path, sr)
     env = librosa.onset.onset_strength(y=y, sr=sr, hop_length=512)
     kw = {"start_bpm": tempo_hint} if tempo_hint else {}
     tempo, bf = librosa.beat.beat_track(onset_envelope=env, sr=sr, hop_length=512, **kw)

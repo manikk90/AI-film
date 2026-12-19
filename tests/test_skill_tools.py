@@ -79,6 +79,20 @@ class SkillToolsTest(unittest.TestCase):
         gaps = [b - a for a, b in zip(d["beats"], d["beats"][1:])]
         self.assertAlmostEqual(sum(gaps) / len(gaps), 0.5, delta=0.03)
 
+    @unittest.skipUnless(importlib.util.find_spec("librosa"), "needs librosa")
+    def test_beat_decoder_mixes_stereo_and_handles_aac(self):
+        import beats
+        import numpy as np
+        for ext in ("wav", "m4a"):
+            with self.subTest(ext=ext):
+                fixture = self.tmp / ("stereo." + ext)
+                ff("-f", "lavfi", "-i", "aevalsrc=0.5*sin(2*PI*440*t)|0:s=44100:d=1", str(fixture))
+                mono = beats._load_mono(str(fixture))
+                self.assertEqual(mono.ndim, 1)
+                self.assertEqual(mono.dtype, np.float32)
+                self.assertAlmostEqual(len(mono), 22050, delta=1024)
+                self.assertAlmostEqual(float(np.max(np.abs(mono[2000:18000]))), 0.25, delta=0.05)
+
     def test_alignment_input_keeps_speakers_adlibs_and_devanagari(self):
         import mms_align
         txt = self.tmp / "l.txt"
