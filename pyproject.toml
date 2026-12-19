@@ -21,6 +21,10 @@ studio = ["numpy", "Pillow", "librosa", "soundfile", "mediapipe", "uroman"]
 aifilm = "aifilm.cli:main"
 mann = "aifilm.editor.cli:main"
 
+# The checkout is the import root. Keep the editor, styles and studio data beside aifilm.
+[tool.setuptools]
+package-dir = {"" = "."}
+
 [tool.setuptools.packages.find]
 include = ["aifilm*"]
 

@@ -75,6 +75,23 @@ jobs:
     - name: Compile and package smoke test
       run: |
         python -m compileall -q aifilm studio
+        # Verify the editable install without relying on pytest's pythonpath or the current directory.
+        cd "$RUNNER_TEMP"
+        python -I - <<'PY'
+        import os
+        from pathlib import Path
+        import aifilm
+        import aifilm.editor.cli
+
+        root = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+        for module in (aifilm, aifilm.editor.cli):
+            source = Path(module.__file__).resolve()
+            source.relative_to(root / "aifilm")
+            print("Verified import", module.__name__, source)
+        for folder in ("editor", "styles", "studio"):
+            if not (root / folder).is_dir():
+                raise SystemExit(f"Missing checkout data directory {folder}")
+        PY
         aifilm --help > /dev/null
         mann --help > /dev/null
     - name: Test with pytest
