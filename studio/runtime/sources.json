@@ -1,0 +1,49 @@
+{
+  "MMAudio": [
+    "https://github.com/hkchengrex/MMAudio.git",
+    "974010a026c731054592d8f777218bd9d85a6c24"
+  ],
+  "blender-mcp": [
+    "https://github.com/ahujasid/blender-mcp.git",
+    "4cae3ff6fd797c89a04a954a27f837d7dbcebc78"
+  ],
+  "ACE-Step": [
+    "https://github.com/ACE-Music/ACE-Step.git",
+    "2571b814cadfee592e10db0daa14a629148981e9"
+  ],
+  "Depth-Anything-V2": [
+    "https://github.com/DepthAnything/Depth-Anything-V2.git",
+    "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf"
+  ],
+  "unreal-mcp": [
+    "https://github.com/chongdashu/unreal-mcp.git",
+    "4e5f00da50733190481311e254d16d137a84ef33"
+  ],
+  "ToonCrafter": [
+    "https://github.com/Doubiiu/ToonCrafter.git",
+    "b0c47ff339c5e5ec45b84d0c6587850f242d41ef"
+  ],
+  "godot-mcp": [
+    "https://github.com/Coding-Solo/godot-mcp.git",
+    "1209744fad78f3998f98c7394fd0f6ef50da5281"
+  ],
+  "cpp-3d-styles": [
+    "https://github.com/petergpt/cpp-3d-styles.git",
+    "839fc738a85513fc7bd14fb36076029e3d6ac89f"
+  ],
+  "depth": [
+    "https://huggingface.co/depth-anything/Depth-Anything-V2-Small/resolve/main/depth_anything_v2_vits.pth",
+    "small.pth",
+    "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378"
+  ],
+  "pose": [
+    "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
+    "pose.task",
+    "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
+  ],
+  "mm": [
+    "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_linux.tar.gz",
+    "mm.tgz",
+    "8e8eb7050e75086cfafeb4ddc0b09c4fe117f529693e611d6fccca1651e913b3"
+  ]
+}

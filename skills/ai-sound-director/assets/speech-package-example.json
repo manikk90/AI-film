@@ -1,0 +1,12 @@
+{
+  "example_only": true,
+  "source_picture_version": "fictional-action-test-v1",
+  "model": "eleven_v4",
+  "duration_s": 10,
+  "voices": {"@runner": {"voice_id": "EXAMPLE_NOT_REAL", "model": "eleven_v4", "cloned": false, "dialect": "Hindi", "profile_status": "proposed"}},
+  "locked_lines": [{"id":"L1","speaker":"@runner","text":"रुको!"},{"id":"L2","speaker":"@runner","text":"मेरी बात तो सुनो!"}],
+  "lines": [{"id":"L1","speaker":"@runner","text":"रुको!","start_s":2,"end_s":4,"mode":"spoken","tags":["shouts"],"review":"PENDING"},{"id":"L2","speaker":"@runner","text":"मेरी बात तो सुनो!","start_s":6,"end_s":9,"mode":"spoken","tags":["out of breath"],"review":"PENDING"}],
+  "timing_basis": "proposed; not measured",
+  "action_cues": [{"start_s":0,"end_s":2,"action":"run and inhale"},{"start_s":4,"end_s":6,"action":"effort gap and footsteps"},{"start_s":9,"end_s":10,"action":"recovery"}],
+  "audio_tracks": ["DX","MX","FX","BG"]
+}

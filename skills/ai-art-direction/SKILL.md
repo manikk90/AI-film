@@ -79,3 +79,9 @@ Check separately: source/locks, depiction, meaning, spatial/material coherence, 
 ## Report completion accurately
 
 State what was delivered, inspected and materially pending. Use concise Hinglish by default. An instruction bundle is not an always-running agent, timer, generator or access to every chat.
+
+## Studio tools and handoff
+
+For open looks, consult AI Motion Designer’s Peter Gostev C++ catalogue by material, lighting and movement. Hand back the style ID and original treatment. For Material Maker, export base color in sRGB and data maps in linear space. Check roughness, normal convention and tile scale under the approved key light before changing any master. Check availability in the current workspace before use. Report any fallback and untested output explicitly.
+
+See [production handoffs](../../docs/STUDIO_HANDOFFS.md) for the shared scene record, approval gates and test commands.

@@ -1,0 +1,13 @@
+diff --git a/Python/unreal_mcp_server.py b/Python/unreal_mcp_server.py
+index 289c016..45d378c 100644
+--- a/Python/unreal_mcp_server.py
++++ b/Python/unreal_mcp_server.py
+@@ -261,7 +261,7 @@ async def server_lifespan(server: FastMCP) -> AsyncIterator[Dict[str, Any]]:
+ # Initialize server
+ mcp = FastMCP(
+     "UnrealMCP",
+-    description="Unreal Engine integration via Model Context Protocol",
++    instructions="Unreal Engine integration via Model Context Protocol",
+     lifespan=server_lifespan
+ )
+ 

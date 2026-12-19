@@ -1,0 +1,20 @@
+{
+  "policy_enabled": true,
+  "timezone": "Asia/Kolkata",
+  "schedule": {
+    "coordinator": "Daksh",
+    "mode": "one_coordinator_with_weekly_branch",
+    "cadence": "daily",
+    "preferred_local_time": "23:00",
+    "daily_not_before": "23:00",
+    "schedule": "BEGIN:VEVENT\nDTSTART;TZID=Asia/Kolkata:20261027T230000\nRRULE:FREQ=DAILY\nEND:VEVENT",
+    "weekly_research": {
+      "day": "SU",
+      "not_before": "23:00",
+      "mode": "conditional_branch_in_same_daily_automation"
+    },
+    "task_id": "example-only",
+    "status": "PENDING_SETUP",
+    "is_enabled": false
+  }
+}

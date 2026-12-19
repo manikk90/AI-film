@@ -83,3 +83,9 @@ Use [the research reference](director/art-direction-research.md) for visual comm
 Read each shot alone. Check local completeness and relevance, exact bindings, stable blocking/light, perception, performance causality, cut continuity and requested output scope. Text/tag review does not prove visual, temporal or audio quality; inspect actual media for those claims.
 
 This sync updates Director instructions, affected planning/storyboard/handoff/QC skills and the studio's owner-rule ledger. It does not change runtime code, schedules, provider integrations, other agents or project assets. Research is a dated reference, not a tested quality-gain claim. Future changes require an actual repository write; connection alone is not background synchronisation.
+
+## Studio tools and handoff
+
+For computed previs, hand camera and contact states to Bob, look IDs to Motion Designer and frame-accurate event cues to Sound Director. Review the cut with Performance QC. Preserve all existing frame, dialogue and approval locks. Check availability in the current workspace before use. Report any fallback and untested output explicitly.
+
+See [production handoffs](../docs/STUDIO_HANDOFFS.md) for the shared scene record, approval gates and test commands.

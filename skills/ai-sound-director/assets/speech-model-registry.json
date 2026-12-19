@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-15",
+  "access": "UNVERIFIED",
+  "audio_validation": "PENDING",
+  "sources": ["https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4", "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices", "https://elevenlabs.io/docs/overview/capabilities/text-to-dialogue", "https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-can-i-add-pauses"],
+  "models": {
+    "eleven_v4": {"tags": true, "ssml_break": false, "dialogue": true, "documented_examples": ["singing", "whispers", "shouts", "laughs", "sighs", "curious", "short pause"], "notes": "Natural-language cues, not fixed enum. No exact timing or melody guarantee."},
+    "eleven_v3": {"tags": true, "ssml_break": false, "dialogue": true, "notes": "Many v4 techniques transfer; test separately."},
+    "eleven_v4_turbo": {"tags": true, "ssml_break": null, "dialogue": null, "notes": "Realtime tag support documented; other controls pending verification."},
+    "eleven_multilingual_v2": {"tags": false, "ssml_break": true, "dialogue": null, "max_break_s": 3},
+    "eleven_flash_v2": {"tags": false, "ssml_break": true, "dialogue": null, "max_break_s": 3},
+    "eleven_flash_v2_5": {"tags": false, "ssml_break": true, "dialogue": null, "max_break_s": 3}
+  },
+  "pending_routes": ["speech-to-speech", "translation dubbing", "forced alignment", "pronunciation dictionary language/model support", "other vendors", "live account parameters and credit cost"]
+}

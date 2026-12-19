@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_CANDIDATES_AUDIO_PENDING",
+  "usage": "Choose a small number of semantic cues per phrase. Verify provider and model before compiling any inline syntax; do not speak tag names. Preserve exact dialogue.",
+  "categories": {
+    "emotion": [
+      "restrained concern",
+      "quiet disbelief",
+      "fragile hope",
+      "suppressed anger",
+      "playful affection",
+      "reluctant confession",
+      "contained grief",
+      "nervous anticipation"
+    ],
+    "onset": [
+      "hesitant onset",
+      "breath-led onset",
+      "soft attack",
+      "abrupt entrance",
+      "delayed response",
+      "steady conversational onset"
+    ],
+    "pace": [
+      "measured pace",
+      "unhurried phrasing",
+      "brief acceleration",
+      "broken rhythm",
+      "slow final phrase",
+      "natural conversational timing"
+    ],
+    "breath_pause": [
+      "short inhale",
+      "held breath",
+      "breath-sized pause",
+      "reaction gap",
+      "audible exhale",
+      "silent beat"
+    ],
+    "projection": [
+      "intimate low projection",
+      "soft conversational voice",
+      "distant call",
+      "controlled urgency",
+      "restrained whisper",
+      "clear firm delivery"
+    ],
+    "emphasis": [
+      "gentle emphasis on reassurance",
+      "stress the question word",
+      "underplay the threat",
+      "contrast the final word",
+      "soften the address",
+      "avoid uniform stress"
+    ],
+    "transitions": [
+      "teasing to serious",
+      "hope to doubt",
+      "calm to urgency",
+      "anger to remorse",
+      "shock to quiet resolve",
+      "fear to relief"
+    ],
+    "ending": [
+      "trailing release",
+      "unfinished thought",
+      "clean cutoff",
+      "soft falling cadence",
+      "open question",
+      "restrained final breath"
+    ],
+    "exclusions": [
+      "no added words",
+      "no read-out of directions",
+      "no exaggerated sobbing",
+      "no cartoon accent",
+      "no uncontrolled yelling",
+      "no forced robotic pauses"
+    ],
+    "song_dialogue": [
+      "speech-to-song transition",
+      "sing-song phrasing",
+      "soft humming",
+      "prayerful melodic delivery",
+      "sung question",
+      "melodic response",
+      "call-and-response",
+      "song-to-speech release"
+    ],
+    "action_voice": [
+      "breathless short phrases",
+      "effortful exhale",
+      "interrupted speech",
+      "brief grunt",
+      "recovery breath",
+      "shaky onset",
+      "speech through laughter",
+      "projected urgent call",
+      "muffled articulation",
+      "pause to swallow"
+    ],
+    "interaction": [
+      "overlapping response",
+      "hesitant interruption",
+      "listener reaction gap",
+      "unfinished sentence",
+      "shared laughter"
+    ]
+  }
+}

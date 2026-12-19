@@ -23,3 +23,9 @@ Run from the repo root:
     python3 -m unittest discover -s skills/daksh/scripts -p 'test_agent_runtime.py'
 
 See [verification receipt](references/repository-sync-verification.md). Private Brain state, schedules and credentials are deliberately not vendored. The portable repository module is not a live ChatGPT skill installation.
+
+## Studio tools and handoff
+
+Route studio work by deliverable. Bob handles Blender, Unreal and Godot bridges, Babylon.js, Rapier and Spark. Location owns Depth Anything V2 proxies. Art owns Material Maker. Motion owns the C++ style atlas, HyperFrames, Remotion, OpenToonz, ToonCrafter and FFmpeg assembly. Performance QC handles MediaPipe and Supervision. Sound handles MMAudio and ACE-Step. Before relying on a backend check actual package, model weights, engine connection and a minimal output in this environment. Rebuild only affected shots and dependent transitions. Check availability in the current workspace before use. Report any fallback and untested output explicitly.
+
+See [production handoffs](../../docs/STUDIO_HANDOFFS.md) for the shared scene record, approval gates and test commands.

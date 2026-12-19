@@ -1,0 +1,23 @@
+{
+  "name": "studio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@sparkjsdev/spark": "^2.4.0",
+    "hyperframes": "^0.10.46",
+    "remotion": "^4.0.550",
+    "three": "^0.187.0"
+  }
+}

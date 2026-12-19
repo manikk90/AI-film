@@ -75,3 +75,7 @@ Pass on the approved script version, `dialogue-lock.md`, the beat timings, visib
 - [ ] Facts sourced, or kept out of the script
 - [ ] Timings fit the length; subtitles are splittable
 - [ ] Packet shown to the owner and **explicit approval received** before any production step
+
+## Story and blocking handoff
+
+For each beat, supply the cause, visible action, consequence and changed character or prop state. Match entry and exit states against the [shared world record](../../docs/STUDIO_HANDOFFS.md). Keep uncertain geography provisional. For ads, connect audience insight to a demonstrable product truth. Compare a direct setup and payoff with an earned misdirection using the same claim, duration and CTA. Keep source observations, proposed lessons and approved decisions separate.

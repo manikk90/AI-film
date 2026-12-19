@@ -57,3 +57,9 @@ Read `references/v4-production.md` first for character/action previs. Use source
 
 ## V5 creative direction (owner correction)
 Read `references/v5-creative-direction.md` before new cinematic scene planning or creative repair. Integrate story, art direction, production design, palette/materials, composition, camera, motivated light, observable performance and editorial rhythm before mesh assembly. Use the existing specialist skills as appropriate; preserve all approved locks and V4 engine controls. Generate a compact creative plan using `assets/creative-plan.example.json`; run `scripts/audit_creative.py` with the exact scene JSON. Keep declaration validation, actual visual/temporal QC and owner approval separate. Fail cinematic acceptance if visual gates fail or remain pending even when the technical engine passes. For new looks use a same-assets A/B render test; document actual observations and keep untested improvements pending. No automatic creative-quality claims from a successful build or prettier UI.
+
+## Studio tools and handoff
+
+Prefer Babylon.js for portable interactive scenes or Three.js with Spark for existing Gaussian splats. Keep an editable mesh proxy for contacts. Step Rapier at fixed intervals, bake approved transforms, and recheck contacts on the delivery timeline. Use Blender MCP, Godot MCP or Unreal MCP only after querying the correct live scene or engine. Preserve native Blender batch fallback, camera IDs, scale and axis conversions. Keep MCP local and avoid arbitrary execution or remote assets by default. Check availability in the current workspace before use. Report any fallback and untested output explicitly.
+
+See [production handoffs](../../docs/STUDIO_HANDOFFS.md) for the shared scene record, approval gates and test commands.

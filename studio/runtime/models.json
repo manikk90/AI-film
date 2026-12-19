@@ -1,0 +1,122 @@
+{
+  "MMAudio": [
+    {
+      "path": "MMAudio/ext_weights/best_netG.pt",
+      "url": "https://huggingface.co/hkchengrex/MMAudio/resolve/main/ext_weights/best_netG.pt",
+      "size": 449217313,
+      "hash": "970ca75ee4d5ce583e9396a4534acb14971ea2b4f1c22e038f476680c868a789"
+    },
+    {
+      "path": "MMAudio/ext_weights/synchformer_state_dict.pth",
+      "url": "https://huggingface.co/hkchengrex/MMAudio/resolve/main/ext_weights/synchformer_state_dict.pth",
+      "size": 950058171,
+      "hash": "8aff082f2df5c3bc52759db0c865c7ee772ae6400b860d1b7e90413f2defb67c"
+    },
+    {
+      "path": "MMAudio/ext_weights/v1-16.pth",
+      "url": "https://huggingface.co/hkchengrex/MMAudio/resolve/main/ext_weights/v1-16.pth",
+      "size": 686652758,
+      "hash": "15ad082c714ccf3771898a771fc6eebdc1d9c8d5c6154726906a97f43603d62c"
+    },
+    {
+      "path": "MMAudio/weights/mmaudio_small_16k.pth",
+      "url": "https://huggingface.co/hkchengrex/MMAudio/resolve/main/weights/mmaudio_small_16k.pth",
+      "size": 629395261,
+      "hash": "61987bcbd6fc689af063075d7efaef29425f65df155dac589c07fa8173a03c1c"
+    },
+    {
+      "path": "MMAudio/apple/open_clip_config.json",
+      "url": "https://huggingface.co/apple/DFN5B-CLIP-ViT-H-14-384/resolve/main/open_clip_config.json",
+      "size": 735,
+      "hash": "56abccffc4875142ac955f96cec904a1bd4434d6"
+    },
+    {
+      "path": "MMAudio/apple/open_clip_pytorch_model.bin",
+      "url": "https://huggingface.co/apple/DFN5B-CLIP-ViT-H-14-384/resolve/main/open_clip_pytorch_model.bin",
+      "size": 3947081637,
+      "hash": "c07a17b547d461c60a3cce5062b26bf8545b13de602c4c59d8490361eb716033"
+    }
+  ],
+  "ACE-Step-v1-3.5B": [
+    {
+      "path": "ACE-Step-v1-3.5B/ace_step_transformer/config.json",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/ace_step_transformer/config.json",
+      "size": 639,
+      "hash": "2c2612ef8ae605a1468e25f0b93a44885ad1758f"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/ace_step_transformer/diffusion_pytorch_model.safetensors",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/ace_step_transformer/diffusion_pytorch_model.safetensors",
+      "size": 6611422728,
+      "hash": "e810f16728d8a2e0d1b9c3a907aac8c9a427ce38edbd890cb3dce5ff92da5aad"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/config.json",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/config.json",
+      "size": 639,
+      "hash": "2c2612ef8ae605a1468e25f0b93a44885ad1758f"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/music_dcae_f8c8/config.json",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/music_dcae_f8c8/config.json",
+      "size": 1034,
+      "hash": "199e97f31cda65b4eb4d7c00200d94bd15455981"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/music_dcae_f8c8/diffusion_pytorch_model.safetensors",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/music_dcae_f8c8/diffusion_pytorch_model.safetensors",
+      "size": 313646516,
+      "hash": "2b0cb469307ac50659d1880db2a99bae47d0df335cbb36853964662d4b80e8ee"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/music_vocoder/config.json",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/music_vocoder/config.json",
+      "size": 940,
+      "hash": "149f85c6739e7d90b95330697247a870cbdb01dc"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/music_vocoder/diffusion_pytorch_model.safetensors",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/music_vocoder/diffusion_pytorch_model.safetensors",
+      "size": 206350988,
+      "hash": "c92c9b46e28ab7b37b777780cf4308ad7ddac869636bb77aa61599358c4bc1c0"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/umt5-base/config.json",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/umt5-base/config.json",
+      "size": 848,
+      "hash": "a0d07f3ebc5d622e7c8c9d1b3285cefe7665304a"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/umt5-base/model.safetensors",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/umt5-base/model.safetensors",
+      "size": 1127460248,
+      "hash": "779cec0d210b2123e21d0a9cd8128f02b4d412627355028965a8be0b241cc3b6"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/umt5-base/special_tokens_map.json",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/umt5-base/special_tokens_map.json",
+      "size": 7079,
+      "hash": "2ed25bf989a28d20b5d4b5822fbc24666d12a6f7"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/umt5-base/tokenizer.json",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/umt5-base/tokenizer.json",
+      "size": 16837459,
+      "hash": "20a46ac256746594ed7e1e3ef733b83fbc5a6f0922aa7480eda961743de080ef"
+    },
+    {
+      "path": "ACE-Step-v1-3.5B/umt5-base/tokenizer_config.json",
+      "url": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B/resolve/main/umt5-base/tokenizer_config.json",
+      "size": 61728,
+      "hash": "4e1cc1cd85599ce0b47fd0a746af188fe4043ff2"
+    }
+  ],
+  "ToonCrafter": [
+    {
+      "path": "ToonCrafter/checkpoints/tooncrafter_512_interp_v1/model.ckpt",
+      "url": "https://huggingface.co/Doubiiu/ToonCrafter/resolve/main/model.ckpt",
+      "size": 10502492136,
+      "hash": "e4df5aecd9919af2f41a92912bb6391e03531b269785a7448d87e964462edf53"
+    }
+  ]
+}

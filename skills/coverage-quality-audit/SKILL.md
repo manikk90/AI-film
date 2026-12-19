@@ -18,3 +18,9 @@ For each assigned beat and exact acceptance criterion, write `pass`, `fail` or `
 Use `review-take`; all checks must pass for acceptance. A later failing review revokes acceptance for that take. Run `audit` and route defects to the responsible design/shot/input stage. Repair locally and preserve unaffected work. Changes to canonical assets use new IDs and require revalidation of dependents.
 
 Output: missing/stale/unreviewed items, evidence-supported failures, accepted counts and recommended focused repairs. Distinguish completed bookkeeping from uncertain artistic judgment. No silent source omission or bypassed review to make the report green.
+
+## Studio tools and handoff
+
+For motion checks decode with FFmpeg and retain presentation timestamps. Use MediaPipe landmarks with a compatible task model and Supervision tracks with real detections. Flag occlusion and ID swaps. Confirm contact, slipping and drift on adjoining frames and at playback speed before reporting. Preserve source timecodes and distinguish missed detections from acting errors. Check availability in the current workspace before use. Report any fallback and untested output explicitly.
+
+See [production handoffs](../../docs/STUDIO_HANDOFFS.md) for the shared scene record, approval gates and test commands.

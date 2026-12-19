@@ -16,3 +16,9 @@ Define entrances/exits, windows, light sources, furniture positions, action zone
 For story-critical props, define appearance, scale, material, markings and state. Track ownership and transitions (table -> right hand -> unfolded -> right pocket). Distinguish duplicates explicitly. Group incidental dressing under the location instead of creating unnecessary standalone assets.
 
 Register inspected image files with immutable IDs and derivation links. Supply a location-layout note and prop state table. If generation is unavailable, provide the briefs and missing-image list without claiming completion. A location name in a prompt does not replace binding the actual intended image.
+
+## Studio tools and handoff
+
+Depth Anything V2 Small can supply relative depth ordering from approved images. Record input crop and model version. Use Spark only with actual splat data. Check disocclusions at the proposed camera endpoints and hand uncertain geometry to Bob as provisional. Never infer metric distances from a relative depth map. Check availability in the current workspace before use. Report any fallback and untested output explicitly.
+
+See [production handoffs](../../docs/STUDIO_HANDOFFS.md) for the shared scene record, approval gates and test commands.
