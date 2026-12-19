@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -142,6 +143,21 @@ class ImportedSkillsTest(unittest.TestCase):
             text = (REPO / path).read_text(encoding="utf-8")
             for needle in needles:
                 self.assertIn(needle, text, path)
+
+    def test_regenerated_upload_note_keeps_the_kreelux_rights_record(self):
+        path = REPO / "third_party" / "owner-uploads" / "README.md"
+        on_disk = path.read_text(encoding="utf-8")
+        for regenerated in (IS.upload_note(), IS.upload_note(on_disk)):  # from scratch, and over the file as it stands
+            self.assertIn(IS.KREELUX_HEADING + "\n", regenerated)
+            kreelux = regenerated.split(IS.KREELUX_HEADING, 1)[1].split("\n## ", 1)[0]
+            for needle in ["kreelux.com", "no licence", "own films only", ".claude/skills/3d-documentary/SKILL.md",
+                           "YouTube Partner Program", "third-party claims"]:
+                self.assertIn(needle, kreelux)
+        self.assertEqual(IS.upload_note(on_disk), on_disk)  # a regeneration leaves the checked-in note unchanged
+        extra = "## 2099-01-01: synthetic fixture section\n\nHand-added rights note.\n"  # SYNTHETIC FIXTURE
+        with unittest.mock.patch("builtins.print"):
+            kept = IS.upload_note(on_disk + "\n" + extra)
+        self.assertTrue(kept.endswith("\n" + extra), "a section the generator does not own must be carried over")
 
     @unittest.skipUnless(shutil.which("node"), "the daksh-ai harness needs Node")
     def test_daksh_ai_template_renders_every_frame_in_its_harness(self):
