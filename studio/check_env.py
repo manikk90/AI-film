@@ -82,6 +82,8 @@ CAPABILITIES = [
     ("Recorded CC0 sounds: Openverse (studio/openverse_audio.py)", ["python3"], ["api.openverse.org"],
      ["cdn.freesound.org", "upload.wikimedia.org"], [], "a specific real recording: temple bell, rain, crowd, train"),
     ("Blender headless (EEVEE)", ["blender"], [], [], [], "3d-explainer"),
+    ("Blender MCP: Claude drives Blender (rust-blender-mcp, .mcp.json)", ["blender", "rust-blender-mcp"], [], [], [],
+     "3d-documentary, 3d-explainer, blender-video: modelling, materials, staging, test renders"),
     ("WhatsApp copy and render QC (studio/whatsapp_copy.py, studio/frame_check.py)", ["ffmpeg", "ffprobe"], [], [],
      [], "every finished video"),
     ("ElevenLabs voice and SFX", [], ["api.elevenlabs.io"], [], ["ELEVENLABS_API_KEY"], "the director's voice and SFX"),

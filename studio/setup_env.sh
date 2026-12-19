@@ -10,6 +10,8 @@
 #     playwright.download.prss.microsoft.com
 #   github.com, codeload.github.com           earshot (pinned commit)
 #   download.blender.org                      Blender LTS
+#   index.crates.io, static.crates.io,        rust-blender-mcp (cargo build) and its bridge library
+#     github.com + release-assets.githubusercontent.com (pinned SHA-256)
 #   raw.githubusercontent.com                 the OpenCV face cascades (pinned tag)
 # And on first use, by the tools themselves: dl.fbaipublicfiles.com (MMS_FA + demucs weights),
 # openaipublic.azureedge.net (Whisper), storage.googleapis.com (MediaPipe models), api.openverse.org + cdn.freesound.org.
@@ -101,6 +103,44 @@ if ! command -v blender >/dev/null; then
     fi
   else
     warn "Blender download failed; skipping"
+  fi
+fi
+
+say "rust-blender-mcp 0.6.0: Blender MCP server (Apache-2.0; third_party/rust-blender-mcp)"
+BMCP_VER=0.6.0
+BMCP_BRIDGE_SHA=936818707070041ad803720e8ce6e93eef49cf03b4c20e92d64a9c9109a422c2   # linux-x64, pinned in the crate
+if ! command -v blender >/dev/null; then
+  warn "no Blender; skipping rust-blender-mcp"
+elif [ "$(uname -s)-$(uname -m)" != "Linux-x86_64" ]; then
+  warn "rust-blender-mcp: this script pins only the linux-x64 bridge; install it by hand (see STUDIO_IMPORT.md)"
+else
+  bmcp=$(command -v rust-blender-mcp || ls "$HOME/.cargo/bin/rust-blender-mcp" 2>/dev/null || true)
+  if [ -z "$bmcp" ]; then
+    if command -v cargo >/dev/null; then
+      cargo install --locked "rust-blender-mcp@${BMCP_VER}" >/dev/null 2>&1 && bmcp="$HOME/.cargo/bin/rust-blender-mcp"
+    elif command -v npm >/dev/null; then
+      $SUDO npm install -g "@el4cteo/rust-blender-mcp@${BMCP_VER}" >/dev/null 2>&1 && bmcp=$(command -v rust-blender-mcp || true)
+    fi
+  fi
+  if [ -z "$bmcp" ]; then
+    warn "rust-blender-mcp could not be built (needs cargo or npm)"
+  else
+    lib="$(dirname "$(readlink -f "$bmcp")")/libbmcp_bridge.so"
+    if [ ! -s "$lib" ] && fetch "https://github.com/EL4CTEO/rust-blender-mcp/releases/download/v${BMCP_VER}/bmcp_bridge-linux-x64.so" /tmp/bmcp_bridge.so; then
+      if [ "$(sha256sum /tmp/bmcp_bridge.so | awk '{print $1}')" = "$BMCP_BRIDGE_SHA" ]; then
+        $SUDO install -m 0755 /tmp/bmcp_bridge.so "$lib"
+      else
+        warn "bmcp bridge checksum mismatch; not installed"
+      fi
+      rm -f /tmp/bmcp_bridge.so
+    fi
+    if [ -s "$lib" ] && "$bmcp" install >/dev/null 2>&1; then
+      stable="$HOME/.local/share/rust-blender-mcp/bin/rust-blender-mcp"
+      [ -x "$stable" ] && $SUDO ln -sf "$stable" /usr/local/bin/rust-blender-mcp
+      { "$bmcp" doctor || true; } | tail -1
+    else
+      warn "rust-blender-mcp extension not installed; run: rust-blender-mcp doctor"
+    fi
   fi
 fi
 

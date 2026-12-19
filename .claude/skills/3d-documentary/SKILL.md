@@ -33,6 +33,7 @@ Same ElevenLabs voice, model and settings for every chapter, written in `05-vo/`
 
 ## 4. Find, don't sculpt (crew under the Director)
 Real things already carry real texture; the studio finds them and stages them in 3D, it never models or paints a fake.
+- **Blender MCP:** when the `blender` MCP server is connected (`.mcp.json`, `python3 studio/blender_mcp.py check`), build and inspect scenes through its typed tools. Use `assets` for Poly Haven / Sketchfab / Poly Pizza, `stage`, `look`, and `render` for stills and test frames. Python stays `--exec guarded`. Chapter renders still go through the background queue in §5. Its imports follow the Models rule below and go in `CREDITS.md`.
 - **Archive:** Wikimedia Commons, Library of Congress (free-to-use), museum open collections, searched from Blender's Python. Public domain or CC0 only, licence read on each file's page, highest resolution (4,000 px+ for macro). A lost document may be recreated only with an on-screen "Shown: recreation". Never present a fake as real.
 - **Paper kit:** one `paper(scan, size)` helper: B/W with more contrast, a real paper texture for roughness and bump (ambientCG), slight thickness and bend, a torn edge, displacement ~1.5 mm so raking light makes no black blobs.
 - **Models:** Poly Haven (CC0) and Sketchfab (Downloadable, CC-BY or CC0, never NonCommercial); thumbnails on one contact sheet for approval before any download; tokens read from a file, never printed. Each model lives once in `assets/library.blend` and every chapter links it.
