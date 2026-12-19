@@ -86,7 +86,7 @@ class TemplateRenderTest(unittest.TestCase):
             from PIL import Image
             with Image.open(stills[0]) as im:
                 self.assertEqual(im.size, (640, 360))
-                self.assertGreater(len(set(im.convert("L").getdata())), 20)   # a drawn frame, not a blank one
+                self.assertGreater(len(set(im.convert("L").tobytes())), 20)   # a drawn frame, not a blank one
 
 
 if __name__ == "__main__":

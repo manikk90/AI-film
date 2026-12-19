@@ -137,7 +137,7 @@ class CanvasKitTest(unittest.TestCase):
             from PIL import Image
             a = Image.open(Path(tmp) / "s_1.png")
             self.assertEqual(a.size, (1080, 1920))
-            self.assertGreater(len(set(a.convert("L").resize((64, 114)).getdata())), 20)  # not a blank frame
+            self.assertGreater(len(set(a.convert("L").resize((64, 114)).tobytes())), 20)  # not a blank frame
 
 
 @unittest.skipUnless(importlib.util.find_spec("numpy"), "needs numpy")

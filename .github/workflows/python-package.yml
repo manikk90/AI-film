@@ -1,10 +1,6 @@
 # Tests, lint and packaging checks on every push to main and every PR into main.
 #
-# The runner installs what the media tests need (FFmpeg, numpy, Pillow, Playwright Chromium), so the render,
-# storyboard-gate, acceptance and invalidation tests run here instead of being skipped. Heavy optional tools
-# (librosa, OpenCV, MediaPipe, torch, earshot, Blender) are not installed: the few tests that need them are the only
-# skips allowed, and the job fails if the skip count grows past MAX_SKIPPED (see the last step).
-
+# Run the full media suite on every supported Python version.
 name: Python package
 
 on:
@@ -31,13 +27,6 @@ jobs:
       matrix:
         python-version: ["3.9", "3.10", "3.11", "3.12"]
 
-    env:
-      # Tests whose dependencies are deliberately not installed here (librosa, OpenCV, earshot, Blender). Raise it only
-      # when a new test needs one of those, and say so in the PR.
-      # Today: 4 (test_skill_tools: librosa, test_sound_sources: earshot, test_studio_skills: OpenCV,
-      # test_blender_video: the headless Blender smoke render; it runs wherever Blender is installed).
-      MAX_SKIPPED: "4"
-
     steps:
     - uses: actions/checkout@v6
     - name: Set up Python ${{ matrix.python-version }}
@@ -48,15 +37,26 @@ jobs:
       run: |
         sudo apt-get update -qq
         # libEGL for skia-python and espeak-ng as the synthetic voice (cinematic-film render test)
-        sudo apt-get install -y -qq ffmpeg libegl1 espeak-ng
+        sudo apt-get install -y -qq ffmpeg libegl1 espeak-ng blender python3-venv
         ffmpeg -version | head -1
+        blender --version | head -1
+    - name: Install pinned Earshot CLI independently of the test interpreter
+      run: |
+        # Earshot needs Python >=3.10, including when the project runs on 3.9.
+        cli="$RUNNER_TEMP/earshot"
+        /usr/bin/python3 -m venv "$cli"
+        "$cli/bin/python" -m pip install "earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"
+        mkdir -p "$RUNNER_TEMP/audio-tools"
+        ln -s "$cli/bin/earshot" "$RUNNER_TEMP/audio-tools/earshot"
+        test -x "$RUNNER_TEMP/audio-tools/earshot"
+        echo "$RUNNER_TEMP/audio-tools" >> "$GITHUB_PATH"
     - name: Python dependencies
       run: |
         python -m pip install --upgrade pip
         python -m pip install flake8 pytest
         # PyYAML: studio/rea_video.py reads the rea-video model map (rea-video itself installs it too)
         python -m pip install pyyaml
-        python -m pip install -e ".[media]"
+        python -m pip install -e ".[media]" "librosa==0.11.0"
         # skia-python: the cinematic-film engine (third_party/cinematic-skill/requirements.txt)
         python -m pip install skia-python
     - name: Playwright Chromium (canvas renders)
@@ -81,9 +81,8 @@ jobs:
       run: |
         pytest -rs -q 2>&1 | tee pytest.log
         test "${PIPESTATUS[0]}" -eq 0
-    - name: Fail if too many tests were skipped
+    - name: Require full media coverage
       run: |
-        skipped=$(grep -oE '[0-9]+ skipped' pytest.log | tail -1 | grep -oE '[0-9]+' || echo 0)
-        echo "skipped: $skipped (allowed: $MAX_SKIPPED)"
-        grep -E '^SKIPPED' pytest.log || true
-        test "$skipped" -le "$MAX_SKIPPED"
+        if grep -E '^SKIPPED |[0-9]+ skipped' pytest.log; then
+          exit 1
+        fi

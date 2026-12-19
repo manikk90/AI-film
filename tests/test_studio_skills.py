@@ -131,7 +131,7 @@ class ThumbnailCoverTest(unittest.TestCase):
             for f in files:
                 im = Image.open(f)
                 self.assertEqual(im.size, (1080, 1920) if "reel" in f.name else (1280, 720), f.name)
-                self.assertGreater(len(set(im.convert("L").resize((60, 60)).getdata())), 8, f.name)  # text was drawn
+                self.assertGreater(len(set(im.convert("L").resize((60, 60)).tobytes())), 8, f.name)  # text was drawn
             with self.assertRaises(SystemExit):
                 cv.make(str(frame), "again", Path(tmp) / "c")  # never overwrites without force
 
