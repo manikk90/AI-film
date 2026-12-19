@@ -356,9 +356,13 @@ def describe(name: str, front: dict, body: str, source: str, commit: str) -> dic
     }
 
 
-def write_upload_note() -> None:
-    UPLOAD_NOTE.parent.mkdir(parents=True, exist_ok=True)
-    UPLOAD_NOTE.write_text(
+KREELUX_HEADING = "## Kreelux 3D documentary workflow (2026-12-07)"
+
+
+def upload_note(old: str | None = None) -> str:
+    """The text of UPLOAD_NOTE. It holds rights records, so a `## ` section in `old` (the file as it stands) that
+    this generator does not write is carried over at the end, never dropped."""
+    text = (
         "# Skills the owner uploaded (2026-12-07)\n\n"
         "`claude-maxxing-skills.zip`, uploaded by the owner in chat on 2026-12-07, held two skills: "
         + ", ".join(f"`{n}`" for n in sorted(UPLOAD)) + ". They are kept word for word, with their helper "
@@ -371,13 +375,37 @@ def write_upload_note() -> None:
         "- **Rights inside the skills:** `gta-vi-thumbnails` places game art the owner supplies (see its "
         "`game-ip` harness line); `map-story-animation` draws everything in code and fetches OFL/Apache Google "
         "Fonts.\n\n"
+        + KREELUX_HEADING + "\n\n"
+        "`kreelux-claude-3d-documentary-free-workflow.zip`, uploaded by the owner in chat on 2026-12-07 with the page "
+        "`kreelux.com/resources/claude-3d-documentary-free-workflow` and a screenshot of its link list. Kept word for "
+        "word in `kreelux-3d-documentary/` (guide, 23 prompts, templates, checklists, commands; no media, no code that "
+        "runs).\n\n"
+        "- **Licence:** the files name the source (kreelux.com) but no licence. Study and use for the owner's own "
+        "films only; do not redistribute.\n"
+        "- **How the studio uses it:** the method is rewritten in our own terms in "
+        "`.claude/skills/3d-documentary/SKILL.md`, `studio/CREATIVE_DIRECTION.md` §9 and `studio/longdoc.py`; the "
+        "prompts are not pasted into agents as-is.\n"
+        "- **Unverified claim inside:** the guide's YouTube Partner Program dates and figures are third-party claims; "
+        "check YouTube Help before relying on them (see the `social` agent).\n\n"
         "## 2026-12-08: `map-story-collage.skill`\n\n"
         "Uploaded by the owner in chat on 2026-12-08: " + ", ".join(f"`{n}`" for n in sorted(UPLOAD2)) + ", a newer "
         "version of `map-story-animation` (example: \"How America bought Alaska\", 44 s; coastlines from Natural Earth "
         "instead of hand lists; adds `scripts/sheet.py` for QC contact sheets). Kept word for word in "
         "`studio/skill_sources/map-story-collage/`. Same terms: no licence stated, own films only. Its scripts were "
         "read before import: local files and FFmpeg only; the SKILL.md fetches OFL/Apache Google Fonts and public-domain "
-        "Natural Earth GeoJSON from raw.githubusercontent.com.\n", encoding="utf-8")
+        "Natural Earth GeoJSON from raw.githubusercontent.com.\n")
+    ours = set(re.findall(r"^## .+$", text, re.M))
+    for sec in re.split(r"(?m)^(?=## )", old or "")[1:]:
+        if sec.split("\n", 1)[0] not in ours:
+            print(f"note: kept {sec.split(chr(10), 1)[0]!r} in {UPLOAD_NOTE.relative_to(REPO)}; add it to upload_note()")
+            text += "\n" + sec.rstrip("\n") + "\n"
+    return text
+
+
+def write_upload_note() -> None:
+    UPLOAD_NOTE.parent.mkdir(parents=True, exist_ok=True)
+    old = UPLOAD_NOTE.read_text(encoding="utf-8") if UPLOAD_NOTE.exists() else None
+    UPLOAD_NOTE.write_text(upload_note(old), encoding="utf-8")
 
 
 def main(argv=None) -> int:
