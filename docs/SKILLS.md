@@ -35,3 +35,7 @@ Use the [Daksh Filmmaking Knowledge Engine](FILMMAKING_KNOWLEDGE_ENGINE.md) for 
 ## Daksh master-agent execution
 
 The [portable Daksh controller](../skills/daksh/SKILL.md) adds task-scoped dynamic capability discovery, the 23-route [registry](../skills/daksh/assets/agent-registry.json), and an optional [independent text execution runtime](../skills/daksh/references/independent-execution.md) with no-network dry runs, parallel API workers and hosted mode. Native `/daksh` continues to route copy/replicate tasks to Marich; it routes other coordination tasks to the portable controller. The [verification receipt](../skills/daksh/references/repository-sync-verification.md) distinguishes local tests from live API execution. No credentials or private Brain state are included.
+
+## In Claude Code
+
+Claude Code discovers `.claude/skills/` only. Each skill in `skills/` therefore has a small entry point there that links back to the real file, so `/film-production`, `/ai-writer` and the rest can be called directly. `python3 studio/claude_setup.py sync` writes them, `check` verifies them, and the `SessionStart` hook prints its `context` brief (skill routing, learning files, the owner's Global rules).
