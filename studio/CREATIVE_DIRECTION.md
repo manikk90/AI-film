@@ -144,3 +144,39 @@ From the Kreelux 3D documentary workflow the owner shared (`third_party/owner-up
 6. **One long take, hidden cuts.** Inside a chapter the camera glides moment to moment; every change of place hides behind a cover (white-out, tilt into black, push into paper, fly through cloud or smoke, an object filling the lens). Camera curves are monotone cubic (`studio/longdoc.py`, no overshoot) with a slow operator drift and a short shake on impacts.
 7. **Blender traps (set on day one):** Glare node on Bloom, not the default Streaks (a milky veil otherwise); Standard view with slightly negative exposure when the look needs true blacks (AgX lifts deep blacks to grey; keep AgX where the style wants its soft roll-off, as the stickman kit does); raise every camera's clip end (default 100 m hides far objects); hide lights from camera and glossy rays (white blobs); one matte pass on all surfaces (rough, uneven roughness, fine bump, almost no clearcoat), or everything looks plastic.
 8. **Measure the render before promising it.** Seconds per frame from approval stills → a budget (`studio/longdoc.py budget`); spend Cycles samples on hero shots only.
+
+## 10. 3D scene build order (owner-shared steps, 2026-12-25)
+The 8 steps come from "8 keywords for better 3D scenes with AI" (ByteSize Gyaan, a PDF the owner shared); the wording, the Blender settings, step 0 and the checks are the studio's. They hold for every Blender or three.js scene. "Make it beautiful" tells the builder nothing: every order names the technique **and** its detail.
+
+**Build in this order.** Glow and grade never rescue weak shapes, so a step starts only when the one before it holds in a still. Skip a step the shot does not need (no river, no water) and write `n/a` with the reason.
+
+| # | Step | What to write in the order | In Blender (settings checked on 4.5) | Still passes when |
+|---|---|---|---|---|
+| 0 | Frame first (studio) | Subject, lens, camera height, real scale in metres, time of day | Blockout + camera before any detail | The subject reads at phone size in plain grey |
+| 1 | Procedural modeling | The named parts: pillars, arches, windows, carved layers. No plain boxes | Python / Geometry Nodes, bevelled edges; detail goes where the camera looks | No bare box in the foreground or on the subject |
+| 2 | PBR materials | Each surface by name: stone rough, wood grainy, brass shiny | Principled BSDF: roughness, metallic, normal/bump; texture at real-world scale | Stone, wood and metal are told apart without colour; no noisy or oversized texture |
+| 3 | Instancing | How many, where, and what varies: size, colour, direction **and pose** | Linked data or instances (`object` scatter), 4+ base poses | No two neighbours look cloned; the crowd faces something |
+| 4 | Shadows ("shadow mapping") | Sun height, soft or hard, colour of the shadow side | Low sun, larger sun `angle` = softer. Cycles casts shadows by itself; "shadow mapping" is the real-time term (three.js `shadowMap`, EEVEE) | Everything touches the ground; nothing floats |
+| 5 | Water shader | Wave size, speed, what it reflects | Low roughness + animated noise bump; EEVEE needs `use_raytracing` on for reflections | The buildings and lamps show, broken up, in the water |
+| 6 | Emissive lighting | Which lamps glow, and the warm light beside each | Emission material **plus** a small warm light per lamp; ambient turned down | The wall beside each lamp is lit, not only the lamp |
+| 7 | Particle systems | What, from where, how fast: smoke, sparks, petals. Slow but visible | Particles or instanced petals; a volume for smoke | It moves from a source and never hides the subject |
+| 8 | Bloom + colour grading | Glow on lamps only; highlight colour, shadow colour, contrast | Compositor Glare set to `BLOOM` (the default is `STREAKS`; EEVEE has no bloom switch since 4.2), then colour balance in the film's one post file | Bloom only on real emitters; blacks stay black; §7 and `studio/COLOR.md` still pass |
+
+- **Checks:** the crew renders a small still after each step, looks at it and fixes it before the next. These stills are internal: the owner sees the finished style frames at G2 and the storyboard at G3, not eight extra approvals.
+- **With §9:** real archive, scans and CC0/CC-BY models still come first (find, don't sculpt). Procedural modeling is for the world around them (architecture, repeats, set dressing), never for faking a real document or place as authentic.
+- **Restraint (§8.7):** the steps are a build order, not a shopping list. One subject and one event; petals, smoke and crowd only when the shot's story asks for them.
+
+**Order template** (fill it per scene, put it in the work order; delete the lines that are `n/a`):
+```text
+Scene: <place, time of day, real scale>. Subject: <one>. Event: <one>.
+Camera: <lens>, <height>, <move and its destination>, <depth of field>, <haze>.
+Shape: procedural modeling for <parts>. No plain boxes.
+Materials: PBR. <surface: rough / grainy / shiny, real-world texture scale>.
+Repeats: <count> instanced <what>, varied in size, colour, direction and pose.
+Light: <sun height, soft or hard>, shadows <colour>.
+Water: <wave size, speed, reflections>.
+Lamps: emissive <which>, each with a small <colour> light beside it.
+Particles: <what, source, speed>.
+Finish: bloom on the lamps only; <highlight colour>, <shadow colour>, <contrast>.
+Work in this order, with one still after each step.
+```

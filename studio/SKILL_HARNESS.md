@@ -8,6 +8,7 @@ Each copy keeps its original text, and a short harness block under its title say
 1. Read `studio/LEARNINGS.md` and `studio/PROFILE.md`, and follow caveman mode (`studio/CAVEMAN.md`): minimum tokens. Every picture follows the 60-30-10 colour rule (`studio/COLOR.md`).
 2. Make the project folder `projects/<slug>/` (git-ignored), with `STATUS.md` from `studio/templates/`, and log each step there.
 3. Talk to the owner in Hinglish. Make routine choices yourself; the gates below are the owner's rules, not optional questions.
+   For a Blender or three.js scene, build in the order of `studio/CREATIVE_DIRECTION.md` §10 (one still checked after each step).
 4. A skill can run on its own (`/madhubani-kahani kahani.mp3`) or as the format the director picks in a `/viral-studio` run. Either way the gates below apply.
 
 ## Words and the script gate
