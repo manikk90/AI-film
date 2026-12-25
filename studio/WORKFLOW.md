@@ -61,7 +61,7 @@ Owner rule, 2026-12-05. **Goal: a rich film, the best we can make.** This file i
 | 10 | Publishing kit + learn | social, Director | `08-publish-kit.md` (titles, caption, hashtags, cover text, slot, pinned comment, A/B); `studio-learn` entries | – |
 
 ## Long-form 3D documentary (10-15 min)
-A long YouTube documentary runs the same gates through `/3d-documentary` (`.claude/skills/3d-documentary/SKILL.md`): G1 = facts + chapter outline + cold-open script, G2 = reference study + 3 style frames matched to their reference frames, G3 = one long-take animatic per chapter (the cold open first, as a pilot), G4 = the assembled film. Craft rules: `studio/CREATIVE_DIRECTION.md` §9.
+A long YouTube documentary runs the same gates through `/3d-documentary` (`.claude/skills/3d-documentary/SKILL.md`): G1 = facts + chapter outline + cold-open script, G2 = reference study + 3 style frames matched to their reference frames, G3 = one long-take animatic per chapter (the cold open first, as a pilot), G4 = the assembled film. Craft rules: `studio/CREATIVE_DIRECTION.md` §9, and the scene build order in §10.
 
 ## Rules for the whole flow
 - **Locks and versions.** Approved words, the bible and the shot list change only through their gate. A changed bible asset invalidates every shot that refers to it: re-render those shots, and never keep a stale reference to make a model fit.

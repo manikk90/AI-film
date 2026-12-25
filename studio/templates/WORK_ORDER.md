@@ -15,6 +15,8 @@ Locks in force: `04-script/dialogue-lock.md` · approved style: <name> · Gate 3
 ## Steps
 1. <concrete, checkable step>
 
+<3D scene (Blender/three.js): use the build order and order template in `studio/CREATIVE_DIRECTION.md` §10; one still after each step>
+
 ## Output
 - Folder: `projects/<slug>/<...>/`
 - Files: <names, formats, size, fps, loudness target>
