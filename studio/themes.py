@@ -51,16 +51,32 @@ def menu_rows():
     return out
 
 
+NO_STILL = {  # still modes studio/lemo.py refuses
+    "excluded-rights": "NOT ready: needs third-party files that are not in the repo, so no still or preview",
+    "render-only": "no single test still; preview it with `python3 studio/lemo.py render`",
+}
+
+
+def lemo_note(s):
+    """What sets this library style apart from the group's status."""
+    notes = [NO_STILL[s["still_mode"]]] if s["still_mode"] in NO_STILL else []
+    if s["rights_flags"]:
+        kinds = ", ".join(f.replace("3rd-", "").replace("-", " ") for f in s["rights_flags"])
+        notes.append(f"rights to clear, replace or credit first: {kinds}")
+    return "; ".join(notes)
+
+
 def themes():
     menu, out = menu_rows(), []
 
-    def add(group, slug, name, look="", uses="", hi="", spec="", use="", cat=""):
-        out.append(dict(group=group, slug=slug, name=name, hi=hi, look=look, uses=uses, spec=spec, use=use, cat=cat))
+    def add(group, slug, name, look="", uses="", hi="", spec="", use="", cat="", note=""):
+        out.append(dict(group=group, slug=slug, name=name, hi=hi, look=look, uses=uses, spec=spec, use=use, cat=cat, note=note))
 
     for s in load("studio/lemo_specs.json"):
         r = menu.get(("library", s["slug"]), {})
         add("library", s["slug"], s["name"], r.get("Look", s["motion"]), r.get("Good for", ""), cat=s["category"],
-            spec="studio/lemo_specs.json", use=f"/lemo {s['slug']}  (test still: python3 studio/lemo.py still {s['slug']})")
+            spec="studio/lemo_specs.json", note=lemo_note(s),
+            use=f"/lemo {s['slug']}" + ("" if s["still_mode"] in NO_STILL else f"  (test still: python3 studio/lemo.py still {s['slug']})"))
     for slug, v in {**load(f"{PAINT}/styles.json"), **load(f"{PAINT}/presets.json")}.items():  # a preset is also a look
         if not slug.startswith("_"):
             add("painting", slug, v["name"], v["medium"], spec=f"{PAINT}/SKILL.md",
@@ -108,13 +124,13 @@ def find(words, rows):
 
 def line(t):
     hi = f" ({t['hi']})" if t["hi"] else ""
-    return f"{t['group']:<9}{t['slug']:<30} {t['name']}{hi}: {(t['uses'] or t['look'])[:90]}".rstrip(": ")
+    return f"{t['group']:<9}{t['slug']:<30} {t['name']}{hi}: {(t['uses'] or t['look'])[:90]}".rstrip(": ") + (f" [{t['note'].split(':')[0]}]" if t["note"] else "")
 
 
 def card(t):
     title, status = GROUPS[t["group"]]
     rows = [("Theme", t["name"] + (f" / {t['hi']}" if t["hi"] else "")), ("Group", f"{title}" + (f", {t['cat']}" if t["cat"] else "")),
-            ("Status", status), ("Look", t["look"]), ("Good for", t["uses"]), ("Spec", t["spec"]), ("Use", t["use"])]
+            ("Status", t["note"] if t["note"].startswith("NOT ready") else status), ("Note", "" if t["note"].startswith("NOT ready") else t["note"]), ("Look", t["look"]), ("Good for", t["uses"]), ("Spec", t["spec"]), ("Use", t["use"])]
     return "\n".join(f"{k}: {v}" for k, v in rows if v)
 
 
@@ -125,7 +141,7 @@ def markdown(rows):
         if mine:
             out += [f"## {title} ({len(mine)})", "", status[0].upper() + status[1:] + ".", "", "| Theme | Name to use | Good for / look |", "|---|---|---|"]
             out += ["| {} | `{}` | {} |".format(t["name"] + (f" ({t['hi']})" if t["hi"] else ""), ("/" if g == "format" else "") + t["slug"],
-                                                 (t["uses"] or t["look"]).replace("|", "/")) for t in mine] + [""]
+                                                 ((t["uses"] or t["look"]) + (f". **{t['note']}**" if t["note"] else "")).replace("|", "/")) for t in mine] + [""]
     return "\n".join(out)
 
 

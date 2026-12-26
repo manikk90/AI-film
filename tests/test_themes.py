@@ -45,6 +45,18 @@ class ThemesTest(unittest.TestCase):
                 if cmd:
                     self.assertTrue((ROOT / ".claude/skills" / cmd[1] / "SKILL.md").is_file(), t["use"])
 
+    def test_library_status_follows_each_style(self):
+        """A style whose still studio/lemo.py refuses is never offered a still, and outside material is flagged."""
+        by = {t["slug"]: t for t in T.themes() if t["group"] == "library"}
+        for s in T.load("studio/lemo_specs.json"):
+            with self.subTest(style=s["slug"]):
+                t = by[s["slug"]]
+                refused = s["still_mode"] in ("excluded-rights", "render-only")
+                self.assertEqual("lemo.py still" in t["use"], not refused)
+                self.assertEqual(bool(t["note"]), refused or bool(s["rights_flags"]))
+        self.assertIn("Status: NOT ready", T.card(by["living-screencast"]))
+        self.assertNotIn("Status: ready", T.card(by["living-screencast"]))
+
     def test_find_and_show(self):
         rows = T.themes()
         self.assertEqual({t["slug"] for t in T.find(["मधुबनी"], rows)}, {"madhubani"})
