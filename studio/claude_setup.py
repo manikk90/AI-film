@@ -35,7 +35,7 @@ ROUTES = """\
 - Owner's own footage: `mann-edit`; learn an edit style: `mann-style-lab`. Copy or replicate something: `daksh`.
 - Script: `ai-writer`. Owner's screenplay to shots: `film-production`, which routes to `screenplay-breakdown`, `creative-direction`, `character-costume-design`, `location-prop-design`, `shot-continuity`, `storyboard-keyframes`, `video-tool-handoff`, `coverage-quality-audit`.
 - Look: `ai-art-direction`. 3D previs HTML: `bob`. Motion graphics: `ai-motion-designer`, `animation-stack`. AI video prompts: `ai-prompt`. Poster: `ai-poster`; thumbnail: `thumbnail-cover`. Score, SFX, dubbing plan: `ai-sound-director`. Tools for a job: `video-tools`.
-- Ready formats (lyrics, reels, comics, katha...): `studio/STYLE_MENU.md` under "Ready formats". Owner feedback of any kind: `studio-learn`, same turn."""
+- Any theme or look, by name or topic: `theme`. Ready formats (lyrics, reels, comics, katha...): `studio/STYLE_MENU.md` under "Ready formats". Owner feedback of any kind: `studio-learn`, same turn."""
 
 
 def front(path: Path) -> dict:
