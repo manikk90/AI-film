@@ -19,6 +19,10 @@ These files add domain instructions; they do not supply model subscriptions, ima
 
 For shot/composition work, the Director and phases 2, 5-8 share [Director rules](DIRECTOR_RULES.md): blocking, exploration, lighting, detailed panels, cut connections, exact local tags and individual-shot prompt scope. Its [lighting library](director/lighting.md) and [art-direction research](director/art-direction-research.md) are loaded only when needed. This is instruction-level behaviour; the CLI does not automatically infer or validate cinematic meaning.
 
+## Film crew desks
+
+`/film-crew` ([skill](../skills/film-crew/SKILL.md)) gives each craft its own working page: motion director, storyboard, camera and light, 3D motion, kinetic type, edit. One frame-exact cut sheet joins them, checked by `python3 studio/cut_sheet.py`. It works inside the gates of `studio/WORKFLOW.md`.
+
 ## Viral studio
 
 For a 10–15 minute YouTube documentary in Blender, `/3d-documentary` ([pipeline](../.claude/skills/3d-documentary/SKILL.md)) runs the same gates chapter by chapter, from the owner-shared Kreelux workflow; `studio/longdoc.py` gives the word budget, the render budget and the no-overshoot camera curve.

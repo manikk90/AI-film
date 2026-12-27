@@ -16,6 +16,7 @@ Locks in force: `04-script/dialogue-lock.md` · approved style: <name> · Gate 3
 1. <concrete, checkable step>
 
 <3D scene (Blender/three.js): use the build order and order template in `studio/CREATIVE_DIRECTION.md` §10; one still after each step>
+<desk work: name the one page of `skills/film-crew/references/` to follow (camera, motion-3d, type, edit, storyboard), the still to match, the shot ID with its frames, and the pose in and out>
 
 ## Output
 - Folder: `projects/<slug>/<...>/`
