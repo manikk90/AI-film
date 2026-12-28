@@ -101,6 +101,11 @@ class PlanTest(unittest.TestCase):
             pip = [" ".join(c) for c in self.cmds(tid) if "pip" in c]
             self.assertIn("torch==2.6.0", pip[0])
             self.assertIn("requirements.txt", pip[1])
+            for uv in ("/usr/bin/uv", None):   # never the host's own Python: torch 2.6 has no wheels for 3.14
+                with mock.patch.object(V.shutil, "which", lambda name, uv=uv: uv if name == "uv" else None):
+                    venv = [" ".join(c) for c in self.cmds(tid) if "venv" in c]
+                self.assertEqual(len(venv), 1)
+                self.assertIn("3.12", venv[0])
         made = [s for s in V.plan(DATA, TOOLS["codeformer"]) if "write" in s]
         self.assertTrue(made[0]["write"].endswith("codeformer/basicsr/version.py"))
         (pathlib.Path(self.tmp) / "x").mkdir()

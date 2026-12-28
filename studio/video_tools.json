@@ -85,7 +85,7 @@
     {
       "id": "propainter", "repo": "sczhou/ProPainter", "licence": "S-Lab-1.0 (non-commercial)", "use": "nc",
       "stage": "cleanup", "job": "Erase an object, logo or person from a shot (video inpainting).",
-      "install": {"kind": "repo", "url": "https://github.com/sczhou/ProPainter", "torch": ["torch==2.6.0", "torchvision==0.21.0"], "requirements": ["requirements.txt"]},
+      "install": {"kind": "repo", "url": "https://github.com/sczhou/ProPainter", "python": "3.12", "torch": ["torch==2.6.0", "torchvision==0.21.0"], "requirements": ["requirements.txt"]},
       "check": {"repo": "propainter"},
       "weights": [{"name": "ProPainter.pth", "url": "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/ProPainter.pth", "repo_subdir": "weights"},
                   {"name": "recurrent_flow_completion.pth", "url": "https://github.com/sczhou/ProPainter/releases/download/v0.1.0/recurrent_flow_completion.pth", "repo_subdir": "weights"},
@@ -96,7 +96,7 @@
     {
       "id": "codeformer", "repo": "sczhou/CodeFormer", "licence": "S-Lab-1.0 (non-commercial)", "use": "nc",
       "stage": "restore", "job": "Restore blurry or low-quality faces.",
-      "install": {"kind": "repo", "url": "https://github.com/sczhou/CodeFormer", "torch": ["torch==2.6.0", "torchvision==0.21.0"], "files": {"basicsr/version.py": "__version__ = '1.3.2'\n__gitsha__ = 'studio'\nversion_info = (1, 3, 2)\n"}, "requirements": ["requirements.txt"]},
+      "install": {"kind": "repo", "url": "https://github.com/sczhou/CodeFormer", "python": "3.12", "torch": ["torch==2.6.0", "torchvision==0.21.0"], "files": {"basicsr/version.py": "__version__ = '1.3.2'\n__gitsha__ = 'studio'\nversion_info = (1, 3, 2)\n"}, "requirements": ["requirements.txt"]},
       "check": {"repo": "codeformer"},
       "weights": [{"name": "codeformer.pth", "url": "https://github.com/sczhou/CodeFormer/releases/download/v0.1.0/codeformer.pth", "repo_subdir": "weights/CodeFormer"}],
       "verified": "2026-12-28: restored one of the repo's own sample faces on CPU (torch 2.6.0). Fails on torch 2.16: torch.jit.script was removed",
