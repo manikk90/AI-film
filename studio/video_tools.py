@@ -141,8 +141,13 @@ def plan(data, t):
             v = root / "venvs" / t["id"]
             if not (v / "bin" / "python").exists():
                 steps.append([sys.executable, "-m", "venv", str(v)])
+            if inst.get("torch"):   # before the requirements, so they do not pull a newer or CUDA build
+                steps.append([str(v / "bin" / "python"), "-m", "pip", "install", "-q", "--no-cache-dir"] + inst["torch"]
+                             + (["--index-url", "https://download.pytorch.org/whl/cpu"] if cpu_torch_index() else []))
             for req in inst["requirements"]:
                 steps.append([str(v / "bin" / "python"), "-m", "pip", "install", "-q", "-r", str(repo / req)])
+        for rel, text in inst.get("files", {}).items():   # files the repo's own setup would generate
+            steps.append({"write": str(repo / rel), "text": text})
     elif kind == "app":
         steps.append({"note": inst["steps"]})
     else:
@@ -164,6 +169,11 @@ def plan(data, t):
 def run_step(step, dry):
     if "note" in step:
         print("  manual: " + step["note"])
+        return
+    if "write" in step:
+        print("  write " + step["write"])
+        if not dry:
+            Path(step["write"]).write_text(step["text"], encoding="utf-8")
         return
     if "download" in step:
         to = Path(step["to"])

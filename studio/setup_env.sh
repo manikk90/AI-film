@@ -144,6 +144,25 @@ else
   fi
 fi
 
+say "Kokoro: offline reference voice for studio/word_timing.py (Apache-2.0; Lemo-Opuscar's pinned pack)"
+KOKORO_HOME="$HOME/.cache/aifilm/weights/kokoro"
+KOKORO_VENV="$HOME/.cache/aifilm/venvs/kokoro"
+KOKORO_SHA=7e03348a29f21405269e9db9456d81e0e27e8a9ac5ba3509fc4720702e0c26ea   # voice-2.tar, third_party/lemo-opuscar/tools/assets.json
+if [ ! -s "$KOKORO_HOME/kokoro-v1.0.onnx" ] || [ ! -s "$KOKORO_HOME/voices-v1.0.bin" ]; then
+  mkdir -p "$KOKORO_HOME"
+  if fetch https://github.com/lemomo-ai/lemo-opuscar/releases/download/assets/voice-2.tar "$KOKORO_HOME/voice.tar" \
+    && [ "$(sha256sum "$KOKORO_HOME/voice.tar" | awk '{print $1}')" = "$KOKORO_SHA" ]; then
+    tar -xf "$KOKORO_HOME/voice.tar" -C "$KOKORO_HOME" --strip-components=2 || warn "Kokoro pack could not be unpacked"
+  else
+    warn "Kokoro pack missing or its checksum is wrong; not installed"
+  fi
+  rm -f "$KOKORO_HOME/voice.tar"
+fi
+"$KOKORO_VENV/bin/python" -c "import kokoro_onnx" 2>/dev/null \
+  || { python3 -m venv "$KOKORO_VENV" && "$KOKORO_VENV/bin/python" -m pip install -q kokoro-onnx numpy; } \
+  || warn "kokoro-onnx could not be installed"
+echo "export KOKORO_DIR=$KOKORO_HOME   # then: $KOKORO_VENV/bin/python studio/word_timing.py ..."
+
 say "OpenCV face cascades for reframing (OpenCV 5 ships without them)"
 CASCADES="$HOME/.cache/aifilm/opencv"
 mkdir -p "$CASCADES"
