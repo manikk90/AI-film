@@ -1,5 +1,7 @@
 """Checks for the studio's video toolbox (studio/video_tools.json + studio/video_tools.py). No tool is installed or
 downloaded here: install plans are dry runs into a temporary cache, and the media check uses a SYNTHETIC tone."""
+import contextlib
+import io
 import json
 import os
 import pathlib
@@ -35,7 +37,7 @@ class RegistryTest(unittest.TestCase):
                 for key in ("repo", "licence", "use", "stage", "job", "install", "check", "verified"):
                     self.assertTrue(t.get(key), key)
                 self.assertIn(t["use"], V.USES)
-                self.assertRegex(t["verified"], r"^2026-12-07: ")
+                self.assertRegex(t["verified"], r"^20\d\d-\d\d-\d\d: ")
                 self.assertIn(t["install"]["kind"], {"pip", "venv", "repo", "system", "app"})
 
     def test_licence_gates_match_the_licences(self):
@@ -93,6 +95,26 @@ class PlanTest(unittest.TestCase):
         rife = [s for s in V.plan(DATA, TOOLS["rife"]) if "download" in s][0]
         self.assertTrue(rife["unzip"])
         self.assertIn("repos/rife", rife["to"])
+
+    def test_old_repos_get_their_torch_before_the_requirements(self):
+        for tid in ("propainter", "codeformer"):   # torch 2.16 removed what CodeFormer imports
+            pip = [" ".join(c) for c in self.cmds(tid) if "pip" in c]
+            self.assertIn("torch==2.6.0", pip[0])
+            self.assertIn("requirements.txt", pip[1])
+            for uv in ("/usr/bin/uv", None):   # never the host's own Python: torch 2.6 has no wheels for 3.14
+                with mock.patch.object(V.shutil, "which", lambda name, uv=uv: uv if name == "uv" else None):
+                    venv = [" ".join(c) for c in self.cmds(tid) if "venv" in c]
+                self.assertEqual(len(venv), 1)
+                self.assertIn("3.12", venv[0])
+        made = [s for s in V.plan(DATA, TOOLS["codeformer"]) if "write" in s]
+        self.assertTrue(made[0]["write"].endswith("codeformer/basicsr/version.py"))
+        (pathlib.Path(self.tmp) / "x").mkdir()
+        step = dict(made[0], write=str(pathlib.Path(self.tmp) / "x" / "version.py"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            V.run_step(step, True)
+            self.assertFalse(pathlib.Path(step["write"]).exists())
+            V.run_step(step, False)
+        self.assertIn("__version__", pathlib.Path(step["write"]).read_text())
 
     def test_dry_run_installs_nothing(self):
         out = run_cli("install", "sam2", "rife", "--dry-run", env=dict(os.environ, AIFILM_CACHE=self.tmp))

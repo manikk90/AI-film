@@ -30,8 +30,8 @@ Mann (`/mann-edit`) and the `crew` use these; the studio's gates (script, storyb
 | Keep the face in frame, person matte | `mediapipe` | yes | `reframe: auto`, `studio/person_matte.py` |
 | Track every person or object | `yolo` (agpl) | yes | reframe on the right person, avoid faces with text |
 | Cut out anyone/anything from one click | `sam2` | yes (tiny model, short clips) | mattes for type behind people, cutouts |
-| Erase an object or logo | `propainter` (nc) | no (GPU) | commercial-safe: crop, cover, FFmpeg `delogo` |
-| Fix a blurry face | `codeformer` (nc) | no | commercial-safe: `real-esrgan` on the frame |
+| Erase an object or logo | `propainter` (nc) | yes, short clips (12 small frames took 48 s on CPU) | commercial-safe: crop, cover, FFmpeg `delogo` |
+| Fix a blurry face | `codeformer` (nc) | yes, a still face | commercial-safe: `real-esrgan` on the frame |
 | Upscale to 2x/4x | `real-esrgan` | yes | AI-generated or archive frames before the edit |
 | Smooth slow motion, 2x/4x frames | `rife` | yes (slow on long HD) | FFmpeg `minterpolate` fallback |
 | Split voice and music | `demucs` | yes | `studio/separate_vocals.py` |

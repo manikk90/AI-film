@@ -104,6 +104,17 @@ def pip_cmds(python, inst):
     return cmds
 
 
+def new_venv(path, python, uv_version=None):
+    """(steps that create the venv, the pip command inside it). uv also fetches a missing Python version."""
+    py = str(path / "bin" / "python")
+    uv = uv_version and shutil.which("uv")
+    steps = []
+    if not Path(py).exists():   # safe to re-run: an existing venv is reused
+        steps.append(["uv", "venv", "-q", "--python", uv_version, str(path)] if uv else [python, "-m", "venv", str(path)])
+    pip = ["uv", "pip", "install", "-q", "--no-cache", "--python", py] if uv else [py, "-m", "pip", "install", "-q", "--no-cache-dir"]
+    return steps, pip
+
+
 def plan(data, t):
     """The exact commands (lists) and downloads that install one tool. Nothing runs here."""
     inst, steps, root = t["install"], [], cache(data)
@@ -117,15 +128,8 @@ def plan(data, t):
     elif kind == "venv":
         v = root / "venvs" / t["id"]
         py = str(v / "bin" / "python")
-        fresh = not Path(py).exists()   # safe to re-run: an existing venv is reused
-        if shutil.which("uv"):
-            if fresh:
-                steps.append(["uv", "venv", "-q", "--python", inst["python"], str(v)])
-            pip = ["uv", "pip", "install", "-q", "--no-cache", "--python", py]
-        else:
-            if fresh:
-                steps.append(["python{}".format(inst["python"]), "-m", "venv", str(v)])
-            pip = [py, "-m", "pip", "install", "-q", "--no-cache-dir"]
+        made, pip = new_venv(v, "python{}".format(inst["python"]), inst["python"])
+        steps += made
         if inst.get("torch"):
             steps.append(pip + inst["torch"] + (["--index-url", "https://download.pytorch.org/whl/cpu"] if cpu_torch_index() else []))
         steps.append(pip + inst["spec"])
@@ -138,11 +142,15 @@ def plan(data, t):
         if not repo.exists():
             steps.append(["git", "clone", "-q", "--depth", "1", inst["url"], str(repo)])
         if inst.get("requirements"):   # their pins would break the studio's Python: a venv of their own
-            v = root / "venvs" / t["id"]
-            if not (v / "bin" / "python").exists():
-                steps.append([sys.executable, "-m", "venv", str(v)])
+            want = inst.get("python")   # old torch pins have no wheels for the newest Python
+            made, pip = new_venv(root / "venvs" / t["id"], "python{}".format(want) if want else sys.executable, want)
+            steps += made
+            if inst.get("torch"):   # before the requirements, so they do not pull a newer or CUDA build
+                steps.append(pip + inst["torch"] + (["--index-url", "https://download.pytorch.org/whl/cpu"] if cpu_torch_index() else []))
             for req in inst["requirements"]:
-                steps.append([str(v / "bin" / "python"), "-m", "pip", "install", "-q", "-r", str(repo / req)])
+                steps.append(pip + ["-r", str(repo / req)])
+        for rel, text in inst.get("files", {}).items():   # files the repo's own setup would generate
+            steps.append({"write": str(repo / rel), "text": text})
     elif kind == "app":
         steps.append({"note": inst["steps"]})
     else:
@@ -164,6 +172,11 @@ def plan(data, t):
 def run_step(step, dry):
     if "note" in step:
         print("  manual: " + step["note"])
+        return
+    if "write" in step:
+        print("  write " + step["write"])
+        if not dry:
+            Path(step["write"]).write_text(step["text"], encoding="utf-8")
         return
     if "download" in step:
         to = Path(step["to"])
