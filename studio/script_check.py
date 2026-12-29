@@ -129,7 +129,8 @@ def check_topic(text):
     for i, line in enumerate(text.splitlines(), 1):
         if PLACEHOLDER.search(line) and line.strip():
             probs.append(f"topic: line {i} still open: {line.strip()[:60]}")
-    if "Locked facts" in sec and sec["Locked facts"] and not re.search(r"\bF\d+\b", sec["Locked facts"]):
+    fiction = re.match(r"\s*None\. Pure fiction\b", sec.get("Locked facts", ""))   # said outright, never by silence
+    if "Locked facts" in sec and sec["Locked facts"] and not fiction and not re.search(r"\bF\d+\b", sec["Locked facts"]):
         probs.append("topic: '## Locked facts' names no fact ID (F1, F2 …) from FACTS.md")
     return probs
 

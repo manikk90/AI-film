@@ -71,6 +71,16 @@ class CueTests(unittest.TestCase):
         with self.assertRaises(ProductionError):
             SD.cues_from_edl(edl)
 
+    def test_a_chosen_file_lands_its_hit_on_the_anchor(self):
+        files = {"whoosh": ("raw/w.wav", 0.2), "riser": ("raw/r.wav", 1.8), "pop": ("raw/p.wav", 0.7)}
+        cues = {c["type"]: c for c in SD.cues_from_edl(self.edl(), files=files)}
+        self.assertEqual((cues["scene_cut"]["at"], cues["scene_cut"]["lands"]), (0.8, 1.0))
+        self.assertEqual((cues["build_up"]["at"], cues["build_up"]["lands"]), (2.2, 4.0))
+        self.assertEqual((cues["appear"]["at"], cues["appear"]["late_ms"]), (0.0, 200))  # the edit starts too soon
+        self.assertNotIn("file", cues["reveal"])
+        with self.assertRaises(ProductionError):
+            SD.cues_from_edl(self.edl(), files={"boing": ("raw/b.wav", 0.1)})
+
     def test_cue_names_match_edl_validation(self):
         self.assertEqual(set(SD.CUES) | {"none"}, set(E.CUE_NAMES))
         self.assertEqual(set(SD.DEFAULT_ROLE_DB), set(E.SFX_ROLES))
@@ -184,6 +194,21 @@ class SoundMediaTests(unittest.TestCase):
         self.assertFalse(off["locked"], off)
         self.assertAlmostEqual(off["shift_s"], -0.1, delta=0.012)
 
+    def test_sound_cues_measure_where_a_file_hits(self):
+        import json
+        ff("-f", "lavfi", "-i", "sine=f=300:d=0.6:r=48000", "-af", "volume='if(lt(t,0.4),0.05,1)':eval=frame", self.edit / "raw" / "late.wav")
+        self.assertAlmostEqual(SD.landing(self.edit / "raw" / "late.wav"), 0.4, delta=0.025)
+        write_json(self.edit / "edl.json", {
+            "version": 1, "title": "Synthetic cue fixture", "format": {"width": 320, "height": 180, "fps": 30},
+            "sources": {"V": "raw/voice.mp4", "B": "raw/bars.mp4"},
+            "clips": [{"id": "C01", "source": "V", "in": 0.0, "out": 1.0}, {"id": "C02", "source": "B", "in": 0.0, "out": 1.0}]})
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(main(["sound-cues", str(self.edit), "--file", "whoosh=raw/late.wav"]), 0)
+        cue = json.loads(out.getvalue())["cues"][0]
+        self.assertEqual((cue["file"], cue["lands"]), ("raw/late.wav", 1.0))
+        self.assertAlmostEqual(cue["at"], 0.6, delta=0.025)
+
     def test_music_offset_puts_cuts_on_beats_in_qc(self):
         edl = {"version": 1, "title": "Synthetic beat fixture", "format": {"width": 320, "height": 180, "fps": 30},
                "sources": {"V": "raw/voice.mp4", "B": "raw/bars.mp4"},
@@ -197,6 +222,7 @@ class SoundMediaTests(unittest.TestCase):
         with redirect_stdout(out):
             self.assertEqual(main(["music-offset", str(self.edit)]), 0)
             self.assertEqual(main(["sound-cues", str(self.edit)]), 0)
+            self.assertEqual(main(["sound-cues", str(self.edit), "--file", "whoosh"]), 2)
         import json
         text = out.getvalue()
         best = json.loads(text[:text.index("\n}\n") + 2])

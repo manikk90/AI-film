@@ -21,7 +21,7 @@ The researched topic is locked before a word is written, so the script cannot dr
 - `## Core question`: the question the viewer carries through the film.
 - `## Answer`: the payoff, in one or two lines.
 - `## Story spine`: who we follow, what they want, what stands in the way, the turn, the end.
-- `## Locked facts`: the fact IDs from `FACTS.md` the film uses (`F3, F7 …`). Nothing else is stated as fact.
+- `## Locked facts`: the fact IDs from `FACTS.md` the film uses (`F3, F7 …`). Nothing else is stated as fact. A story that states no facts starts this section with `None. Pure fiction`; a real person, place, event or belief is never "pure fiction".
 - `## Must explain`: one row per name, term, place or idea the viewer may not know: `term | plain explanation`. Write the term exactly as it will appear in the script. Each one is explained in the narration at its first mention.
 - `## Viewer starts knowing`: what the target viewer already knows. Assume little.
 - `## Out of scope`: what the film does not cover, so the script does not wander.
