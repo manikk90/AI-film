@@ -65,6 +65,8 @@ def parser():
     p = c.add_parser("sound-cues", help="Typed SFX cues from <edit>/edl.json: whoosh 2 frames early, pop on the frame, riser ends on the next hit")
     p.add_argument("edit")
     p.add_argument("--riser", type=float, default=1.0, help="Riser length in seconds")
+    p.add_argument("--file", action="append", default=[], metavar="SFX=PATH",
+                   help="The chosen sound inside <edit>, e.g. whoosh=raw/whoosh.wav: its hit, not its start, lands on the cue (repeatable)")
     p = c.add_parser("sfx-gain", help="Gain for an SFX so its peak sits at its role's level below the voice's p95 peak")
     p.add_argument("voice")
     p.add_argument("sfx")
@@ -226,7 +228,14 @@ def main(argv=None):
             from . import sound as SD
             rules = R.load_rules()["rules"]
             if cmd == "sound-cues":
-                result = {"cues": SD.cues_from_edl(E.load(args.edit), riser_seconds=args.riser, rules=rules)}
+                from ..core import inside
+                files = {}
+                for item in args.file:
+                    name, sep, rel = item.partition("=")
+                    if not sep or not name or not rel:
+                        raise ProductionError("--file needs SFX=PATH, e.g. whoosh=raw/whoosh.wav")
+                    files[name] = (rel, SD.landing(inside(args.edit, rel)))
+                result = {"cues": SD.cues_from_edl(E.load(args.edit), riser_seconds=args.riser, rules=rules, files=files)}
             elif cmd == "sfx-gain":
                 result = SD.gain_for_files(args.voice, args.sfx, args.role, rules)
             elif cmd == "music-offset":

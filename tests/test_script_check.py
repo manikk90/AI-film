@@ -43,6 +43,14 @@ class HumanBoxTest(unittest.TestCase):
         end = base.index("```", start + 3)
         return base[:start] + "```text\n" + "\n".join(box_lines) + "\n" + base[end:] + extra
 
+    def test_fiction_must_be_said_outright(self):
+        import re
+        lock = txt("TOPIC_LOCK.md")
+        with_facts = lambda body: re.sub(r"(## Locked facts\n)(.*?)(?=\n## )", lambda m: m.group(1) + body + "\n", lock, flags=re.S)
+        self.assertEqual(C.check_topic(with_facts("None. Pure fiction; the film states nothing as fact.")), [])
+        for body in ("None.", "No facts yet", "Mostly none. Pure fiction"):
+            self.assertTrue(C.check_topic(with_facts(body)), body)
+
     def test_tags_directions_numbering_and_em_dash_inside_the_box_are_flagged(self):
         p = C.check_human(self.story(["[whispers] मीरा अकेली थी।", "(pause)", "L3: आग धीमी थी।", "| table |", "आग — धीमी"]))
         joined = "\n".join(p)

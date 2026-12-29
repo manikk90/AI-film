@@ -48,13 +48,26 @@ def _q(t, fps):
     return round(max(t, 0.0) * fps) / float(fps)
 
 
-def cues_from_edl(edl, fps=None, riser_seconds=1.0, rules=None):
+def landing(path, rate=48000):
+    """Seconds from a file's start to its hit: the first 5 ms block that reaches 70 % of the loudest one."""
+    peaks, _ = window_peaks(decode(path, rate), rate, 0.005)
+    require(len(peaks) and peaks.max() > 0, "No sound in {}".format(path))
+    return round(float((peaks >= 0.7 * peaks.max()).argmax()) * 0.005, 3)
+
+
+def cues_from_edl(edl, fps=None, riser_seconds=1.0, rules=None, files=None):
     """Typed SFX cues from the cuts, inserts and overlays of an EDL.
 
     Defaults: a transition or a hard cut to another source is a `movement`/`scene_cut` whoosh
     (2 frames early); a jump cut inside one source gets none; an insert is a `movement` whoosh;
     an overlay is an `appear` pop on its first frame. `cue` on a clip, insert or overlay
-    overrides the default (any of CUES, or "none"). A `build_up` riser ends on the next hit."""
+    overrides the default (any of CUES, or "none"). A `build_up` riser ends on the next hit.
+
+    `files` maps an sfx name to (file, landing seconds). Such a cue starts early enough for the
+    file's own hit to land on the anchor (a riser's on the next hit), so the frame offset and
+    `riser_seconds` are not used; `late_ms` appears when the edit begins too soon for that."""
+    files = files or {}
+    require(set(files) <= {c["sfx"] for c in CUES.values()}, "--file takes one of {}".format(sorted({c["sfx"] for c in CUES.values()})))
     fps = float(fps or edl.get("format", {}).get("fps", 30))
     rows, total = E.timeline(edl)
     events = []
@@ -97,6 +110,13 @@ def cues_from_edl(edl, fps=None, riser_seconds=1.0, rules=None):
             cue["at"] = round(_q(ev["anchor"] + spec["offset_frames"] / fps, fps), 3)
             if spec["align"] == "loop_to_duration":
                 cue["duration"] = round(ev["span"], 3)
+        if spec["sfx"] in files:
+            cue["file"], lands = files[spec["sfx"]]
+            if spec["align"] != "loop_to_duration":
+                target = cue.get("end", ev["anchor"])
+                cue["at"], cue["lands"], cue["offset_frames"] = round(max(target - lands, 0.0), 3), round(max(target, lands), 3), 0
+                if lands > target:
+                    cue["late_ms"] = int(round((lands - target) * 1000))
         if spec.get("loudest"):
             cue["loudest"] = True
         cues.append(cue)
