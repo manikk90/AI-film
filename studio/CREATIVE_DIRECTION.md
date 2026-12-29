@@ -73,6 +73,7 @@ Examples marked *(seen)* come from studio test frames: andhe-ka-putra and dragon
 **Sound and music**
 - Wall-to-wall epic score with swells everywhere → the music arc follows the colour script. Use silence before the turn. One theme that varies, not stock moods.
 - A whoosh on every transition → SFX come from the world (cloth, footsteps, room tone, distant life). Every scene has ≥ 2 ambient layers.
+- Sounds that feel random: late, all one loudness, no place, a new sound for the same thing → plan them in `sound.csv` at the sound desk (`skills/film-crew/references/sound.md`); every sound has a cause and lands on its frame.
 
 **Type and graphics**
 - Captions with glow, drop shadow or emoji → one type system from the style. Hierarchy by size and weight, not effects.

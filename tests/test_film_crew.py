@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "studio"))
 import cut_sheet as C  # noqa: E402
 
 SKILL = ROOT / "skills/film-crew/SKILL.md"
-DESKS = ["director", "storyboard", "camera", "motion-3d", "type", "edit"]
+DESKS = ["director", "storyboard", "camera", "motion-3d", "type", "edit", "sound"]
 
 
 def row(shot, start, end, out=(), into=(), reason="r"):
@@ -100,6 +100,32 @@ class CutSheet(unittest.TestCase):
         for args in ((), ("--seconds", "9"), ("--frames", "0"), ("--frames", "9", "--size", "big"),
                      ("--seconds", "inf", "--fps", "24")):
             self.assertEqual(self.run_main("shot,start,end,cut_reason\nA,0,9,x\n", *args)[0], 2, args)
+
+    def test_direction_finds_defaults(self):
+        def shots(n=3, **over):
+            rows = []
+            for i in range(n):
+                r = row(f"S{i}", i * 10, i * 10 + 10, reason=f"reason {i}")
+                r.update(size=("WS", "CU")[i % 2], move="locked", look=f"thing {i}", feel=f"feel {i}", hear="door")
+                rows.append(r)
+            rows[1].update(over)
+            return " ".join(C.direction(rows))
+        self.assertEqual(shots(), "")
+        for over, want in (({"look": ""}, "look is empty"), ({"feel": "epic"}, "is a default"),
+                           ({"look": "his hand and the door"}, "more than one thing"), ({"size": "wide"}, "size must be"),
+                           ({"cut_reason": "Reason 0"}, "same cut reason as S0"), ({"move": "push"}, "why it moves"),
+                           ({"move": "push: cinematic"}, "why it moves"), ({"size": "WS"}, "three WS shots in a row")):
+            self.assertIn(want, shots(**over), over)
+        self.assertIn("nearly the same length", shots(5))
+        same = [dict(row(f"S{i}", 0, 9, reason=str(i)), size="WS", move="locked", look="a", feel="fear", hear="b") for i in range(3)]
+        self.assertIn("feeling never changes", " ".join(C.direction(same)))
+
+    def test_direction_needs_its_columns(self):
+        plain = "shot,start,end,cut_reason\nA,0,9,he turns\n"
+        self.assertEqual(self.run_main(plain, "--frames", "9")[0], 0)
+        self.assertEqual(self.run_main(plain, "--frames", "9", "--direction")[0], 2)
+        text = re.search(r"```csv\n(.*?)```", SKILL.read_text(encoding="utf-8"), re.S).group(1)
+        self.assertEqual(self.run_main(text, "--frames", "216", "--direction"), (0, "ok: 3 shots, 216 frames\n"))
 
 
 class Skill(unittest.TestCase):

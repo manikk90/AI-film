@@ -76,6 +76,16 @@ say "earshot: real-sounding effects in words (MIT; github.com/Leonxlnx/earshot, 
 EARSHOT_REF=7a7f7c5c70d4a763a1eca4b3666af7c77e313f97   # main as of 2026-11-22; bump on purpose
 command -v earshot >/dev/null || "${PIP[@]}" "earshot @ git+https://github.com/Leonxlnx/earshot@${EARSHOT_REF}" \
   || warn "earshot could not be installed (is github.com allowed?); sfx.py falls back to its code sounds"
+# Its listening half, for studio/sound_sheet.py listen: own venv (1.3 GB), and a 0.8 GB model from huggingface.co on
+# first use. AIFILM_LISTEN=0 skips it.
+LISTEN_VENV="${AIFILM_CACHE:-$HOME/.cache/aifilm}/venvs/earshot-listen"
+if [ "${AIFILM_LISTEN:-1}" != 0 ] && ! { "$LISTEN_VENV/bin/python" -c "import transformers" && [ -x "$LISTEN_VENV/bin/earshot" ]; } 2>/dev/null; then
+  { { [ -x "$LISTEN_VENV/bin/python" ] || python3 -m venv "$LISTEN_VENV"; } \
+    && "$LISTEN_VENV/bin/python" -m pip install -q --no-cache-dir "torch>=2.6" --index-url https://download.pytorch.org/whl/cpu \
+    && "$LISTEN_VENV/bin/python" -m pip install -q --no-cache-dir "transformers>=4.40,<5" "librosa>=0.10" \
+         "earshot @ git+https://github.com/Leonxlnx/earshot@${EARSHOT_REF}"; } \
+    || warn "the listening model's venv could not be installed; sound_sheet.py listen will not run"
+fi
 
 say "rea-video: shot-level video breakdown for Marich (vendored, Apache-2.0; third_party/rea-video)"
 command -v rea-video >/dev/null || "${PIP[@]}" "$(dirname "$0")/../third_party/rea-video" || warn "rea-video could not be installed"

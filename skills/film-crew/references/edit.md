@@ -10,7 +10,7 @@
 4. **Cut when attention moves:** a glance, a contact, a gesture, a sound. Keep handles on both sides.
 5. Save the first assembly before trimming; alternates go in their own bin.
 6. **A/B the central cut:** two versions, everything else identical. Watch both without scrubbing and name the frame that decided it.
-7. Add the approved sound. Try a short J-cut. Leave a little silence around the key hit.
+7. Add the approved sound (stems from the [sound desk](sound.md)). Try a short J-cut. Leave a little silence around the key hit.
 8. Trim repeated information and give those frames to the reveal or the last line.
 9. Export a review copy with timecode and a clean copy.
 
