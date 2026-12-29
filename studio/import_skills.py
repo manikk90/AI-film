@@ -188,7 +188,8 @@ TOOLS = [  # (pattern in the skill text, tool line)
     (r"[Ss]ound effects?|\bwhoosh|\bding\b|\bsting\b|shutter sound|cha-ching|\bSFX\b|\bbells?\b|\bdamru\b", "sound effects: `python3 studio/sfx.py place "
      "cues.json sfx.wav --report sfx.json`: real-sounding effects by words through earshot (`\"want\": \"footstep on gravel\"`), "
      "real CC0 recordings from `studio/openverse_audio.py get` (`\"file\"`), code-made sounds as the fallback; cue times from the "
-     "alignment or beats, the report goes into CREDITS"),
+     "alignment or beats, written as `hit` (the sound lands there), never `t`; one sound per thing, `dist` and `space` for a "
+     "real place, no whoosh on a plain cut; the report goes into CREDITS"),
     (r"demucs|[Ss]eparate the vocals", "`python3 studio/separate_vocals.py song.mp3 stems/`: vocals for alignment, "
      "instrumental for muting a word; the film keeps the original mix"),
     (r"[Ff]orce-align|MMS_FA|word-level timings|[Tt]ranscribe", "word timing: `python3 studio/mms_align.py` "
