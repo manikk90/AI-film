@@ -12,8 +12,9 @@
     python3 studio/sfx.py all out/sfx/                         # one WAV per code sound, for a project's sfx/ folder
     python3 studio/sfx.py place cues.json bed.wav [--dur 30] [--engine auto|code|earshot] [--report bed.json]
 
-cues.json: [{"t": 1.20, "sfx": "whoosh", "gain": -6}, {"t": 2.05, "want": "footstep on gravel", "sfx": "impact"},
-            {"t": 3.1, "sound": "whoosh/deep"}]   (t in seconds; gain in dB)
+cues.json: [{"hit": 1.20, "sfx": "whoosh", "gain": -6}, {"hit": 2.05, "want": "footstep on gravel", "sfx": "impact"},
+            {"hit": 3.1, "sound": "whoosh/deep"}, {"t": 0, "want": "rain", "len": 8}]   (seconds; gain in dB)
+  t      where the file starts: for beds and ambience only
   hit    instead of t: the second the sound must LAND on (the knock, the peak of a whoosh). A file's start is not its
          hit: placed by `t`, the code whoosh lands 0.2 s late and the riser 1.8 s late. Use `hit` for every action.
   pan    -1 left .. 1 right      dist  near | mid | far (quieter, duller, more room)

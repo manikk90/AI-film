@@ -168,5 +168,13 @@ class ImportedSkillsTest(unittest.TestCase):
         self.assertEqual((r.returncode, r.stdout.strip()), (0, "ok"), r.stdout + r.stderr)
 
 
+class Sound(unittest.TestCase):
+    def test_every_format_with_sound_effects_lands_them(self):
+        found = [f for f in (REPO / ".claude/skills").glob("*/SKILL.md") if "sfx.py place" in f.read_text(encoding="utf-8")]
+        self.assertGreater(len(found), 5)
+        for f in found:
+            self.assertIn("written as `hit`", f.read_text(encoding="utf-8"), f.parent.name)
+
+
 if __name__ == "__main__":
     unittest.main()

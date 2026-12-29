@@ -18,7 +18,7 @@ get writes, into the folder:
 It never overwrites a file that is already there (it says so and skips it). Openverse's licence data can be wrong, so
 every file starts UNVERIFIED: `verify` reads each source page and marks it verified, mismatch or unverified, and only
 verified files go into a published film (exit 1 while any is not). Then use the file as a cue:
-{"t": 2.4, "file": "projects/<slug>/sfx/temple-bell_5ef8351e.mp3", "gain": -8} in studio/sfx.py place.
+{"hit": 2.4, "file": "projects/<slug>/sfx/temple-bell_5ef8351e.mp3", "gain": -8} in studio/sfx.py place.
 Anonymous API use is rate-limited; 403/429 answers are retried with a short backoff. Standard library only.
 """
 from __future__ import annotations

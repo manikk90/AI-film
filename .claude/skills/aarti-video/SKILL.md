@@ -44,7 +44,7 @@ A devotional aarti video full of fire and light, like the Shiv aarti: glowing di
 - **QC before delivery:** `python3 studio/frame_check.py final.mp4 --size WxH --fps N --audio <source audio>`: no black or frozen frames, right size and fps, audio present with the source's length. Listen to the sync yourself at three points: the check does not prove lip or beat sync.
 - **Studio tools for these steps:**
   - canvas page: start from `studio/canvas_kit.js` (seeded rng, easing, layer cache, camera, karaoke captions, safe zone, burst, grain) and link `studio/fonts/fonts.css`; every font the skills name is vendored there
-  - sound effects: `python3 studio/sfx.py place cues.json sfx.wav --report sfx.json`: real-sounding effects by words through earshot (`"want": "footstep on gravel"`), real CC0 recordings from `studio/openverse_audio.py get` (`"file"`), code-made sounds as the fallback; cue times from the alignment or beats, the report goes into CREDITS
+  - sound effects: `python3 studio/sfx.py place cues.json sfx.wav --report sfx.json`: real-sounding effects by words through earshot (`"want": "footstep on gravel"`), real CC0 recordings from `studio/openverse_audio.py get` (`"file"`), code-made sounds as the fallback; cue times from the alignment or beats, written as `hit` (the sound lands there), never `t`; one sound per thing, `dist` and `space` for a real place, no whoosh on a plain cut; the report goes into CREDITS
   - word timing: `python3 studio/mms_align.py` (MMS_FA, `--windows` for squeezed lines) when check_env says it is ready, else `studio/word_timing.py` for known words; Whisper (large-v3) only for unknown words
 
 ---
