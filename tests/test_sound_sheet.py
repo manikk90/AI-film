@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -60,6 +61,9 @@ class Check(unittest.TestCase):
             (lambda r: r[4].update(source="want:another door"), "one thing, one sound"),
             (lambda r: r[4].update(space="hall"), "different spaces"),
             (lambda r: r[2].update(source="code:impact"), "a code sound for a real thing"),
+            (lambda r: r[0].update(source="code:typing"), "b1: a code sound for a real thing"),
+            (lambda r: r.extend(snd(f"w{i}", "A", 4 + 8 * i, "score", "whoosh", "code:whoosh", "the title lands")
+                                for i in range(2)), "2 whoosh, riser or sting"),
             (lambda r: r.append(snd("h3", "A", 40, "hero")), "two hero sounds"),
             (lambda r: r.append(snd("h3", "C", 110, "hero")), "when all are loud"),
             (lambda r: r.append(snd("h3", "A", 25)), "two events within"),
@@ -75,6 +79,8 @@ class Check(unittest.TestCase):
             self.assertIn(want, self.found(change), want)
 
     def test_layers_of_one_event_are_fine(self):
+        self.assertEqual(self.found(lambda r: r.extend(snd(f"w{i}", "A", 8 + i, "score", f"air{i}", "code:whoosh", "the title lands")
+                                                       for i in range(2))), "")
         self.assertEqual(self.found(lambda r: r.append(snd("l", "A", 24, "detail", "latch", "want:latch", "contact h1"))), "")
 
     def test_graphic_films_need_no_place_and_may_use_code_sounds(self):
@@ -173,6 +179,21 @@ class Listen(unittest.TestCase):
             tool.write_text("#!/usr/bin/env python3\nprint('{\"verdict\": \"weak\", \"closest_vocab\": [{\"term\": \"a lid\"}]}')\n")
             tool.chmod(0o755)
             self.assertEqual(S.listen(rows, Path(td), "code", str(tool)), [("tap", "weak", ["a lid"])])
+            sheet, cuts = Path(td) / "s.csv", Path(td) / "c.csv"
+            loose = plan()
+            loose[3]["role"] = " silence "   # check and build strip the cells, so listen must too
+            for r in loose[:3] + loose[4:]:
+                r["source"] = {"door": "code:pop", "wind": "code:typing", "board": "code:boom"}[r["thing"]]
+            for path, data in ((sheet, loose), (cuts, CUTS)):
+                with open(path, "w", newline="", encoding="utf-8") as f:
+                    w = csv.DictWriter(f, list(data[0]))
+                    w.writeheader()
+                    w.writerows(data)
+            out = io.StringIO()
+            with mock.patch.object(S, "listener", lambda: str(tool)), contextlib.redirect_stdout(out):
+                code = S.main(["listen", str(sheet), "--cuts", str(cuts), "--fps", "24", "--scratch", "--engine", "code"])
+            self.assertEqual(code, 1)
+            self.assertIn("replace or check by ear: wind, board, door", out.getvalue())
             tool.write_text("#!/usr/bin/env python3\nprint('oops')\n")
             with self.assertRaises(SystemExit):
                 S.listen(rows, Path(td), "code", str(tool))

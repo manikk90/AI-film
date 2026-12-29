@@ -98,7 +98,7 @@ def vague(text):
 
 def direction(rows):
     """One look, one feeling and one sound per shot, each chosen. Finds defaults, never judges taste."""
-    probs, reasons, run, feels, lengths = [], {}, [], set(), []
+    probs, reasons, run, last, feels, lengths = [], {}, [], None, set(), []
     for i, row in enumerate(rows, 1):
         sid = (row.get("shot") or "").strip() or f"row {i}"
         val = {k: (row.get(k) or "").strip() for k in DIRECT + ["cut_reason"]}
@@ -106,7 +106,7 @@ def direction(rows):
             if not val[k]:
                 probs.append(f"{sid}: {k} is empty")
         for k in ("look", "feel", "hear", "cut_reason"):
-            if val[k] and vague(val[k]):
+            if val[k] and vague(val[k]) and not (k == "hear" and val[k].lower() == "music"):
                 probs.append(f"{sid}: {k} '{val[k]}' is a default, name the thing in this story")
         for k in ("look", "feel", "hear"):
             if any(c in val[k] for c in ",+&;/") or " and " in f" {val[k].lower()} " or " aur " in f" {val[k].lower()} ":

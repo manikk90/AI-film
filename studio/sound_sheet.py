@@ -110,10 +110,10 @@ def check(rows, cut_rows, fps, graphic=False, scratch=False):
             probs.append(f"{r['id']}: lands on {r['frame']}, outside {r['shot']} ({a}-{b})")
         if any(q["frame"] <= r["frame"] < q["end"] for q in quiet):
             probs.append(f"{r['id']}: lands inside a silence")
-        if r["source"].startswith("code:") and r["role"] != "score" and not (graphic or scratch):
-            probs.append(f"{r['id']}: a code sound for a real thing; use a recording or earshot words")
     source = {}
     for r in hits + beds:
+        if r["source"].startswith("code:") and r["role"] != "score" and not (graphic or scratch):
+            probs.append(f"{r['id']}: a code sound for a real thing; use a recording or earshot words")
         first = source.setdefault(r["thing"].lower(), r)
         if first["source"] != r["source"]:
             probs.append(f"{r['id']}: '{r['thing']}' had another source in {first['id']}; one thing, one sound")
@@ -129,9 +129,13 @@ def check(rows, cut_rows, fps, graphic=False, scratch=False):
     heroes = {(r["shot"], r["cause"].lower()) for r in hits if r["role"] == "hero"}
     if len(heroes) > max(1, math.ceil(len(shots) / 3)):
         probs.append(f"{len(heroes)} hero sounds in {len(shots)} shots: when all are loud, none is (limit a third)")
-    score = {r["cause"].lower() for r in hits if r["role"] == "score"}
-    if len(score) > max(1, len(shots) // 4):
-        probs.append(f"{len(score)} whoosh, riser or sting moments in {len(shots)} shots (limit a quarter)")
+    moments, before = 0, None   # layers within APART_S of the one before are the same moment
+    for r in hits:
+        if r["role"] == "score":
+            moments += before is None or (r["frame"] - before) / fps >= APART_S - 1e-9
+            before = r["frame"]
+    if moments > max(1, len(shots) // 4):
+        probs.append(f"{moments} whoosh, riser or sting moments in {len(shots)} shots (limit a quarter)")
     for a, b in zip(hits, hits[1:]):
         if a["cause"].lower() != b["cause"].lower() and (b["frame"] - a["frame"]) / fps < APART_S - 1e-9:
             probs.append(f"{a['id']} and {b['id']}: two events within {APART_S} s; move one or drop one")
@@ -323,7 +327,7 @@ def main(argv=None) -> int:
         print(f"ok: {len(rows)} sounds over {len(cut_rows)} shots")
         return 0
     if a.cmd == "listen":
-        heard = listen(rows, a.sheet.resolve().parent, a.engine)
+        heard = listen(parse(rows, {c["shot"].strip() for c in cut_rows})[0], a.sheet.resolve().parent, a.engine)
         for thing, verdict, like in heard:
             print(f"{verdict:10s} {thing}  (sounds most like: {', '.join(like)})")
         wrong = [t for t, v, _ in heard if v not in ("strong", "plausible")]

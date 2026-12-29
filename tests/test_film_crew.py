@@ -111,6 +111,8 @@ class CutSheet(unittest.TestCase):
             rows[1].update(over)
             return " ".join(C.direction(rows))
         self.assertEqual(shots(), "")
+        self.assertEqual(shots(hear="music"), "")
+        self.assertIn("is a default", shots(look="music"))
         for over, want in (({"look": ""}, "look is empty"), ({"feel": "epic"}, "is a default"),
                            ({"look": "his hand and the door"}, "more than one thing"), ({"size": "wide"}, "size must be"),
                            ({"cut_reason": "Reason 0"}, "same cut reason as S0"), ({"move": "push"}, "why it moves"),
