@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Check a film's cut sheet: frame ranges and match cuts (skills/film-crew/SKILL.md).
+"""Check a film's cut sheet: frame ranges, match cuts and the direction (skills/film-crew/SKILL.md).
 
     python3 studio/cut_sheet.py cuts.csv --fps 24 --seconds 15 [--size 1080x1920]
-    python3 studio/cut_sheet.py cuts.csv --frames 360
+    python3 studio/cut_sheet.py cuts.csv --frames 360 --direction
 
 Ranges are half-open, [start, end): the end frame belongs to the next shot. A match cut gives the shape's centre and
-diameter on both sides (x and diameter as fractions of the width, y of the height). This reads the plan only; it does
+diameter on both sides (x and diameter as fractions of the width, y of the height). --direction also needs size, move, look, feel and
+hear in every row: what the viewer looks at, feels and hears, one of each. This reads the plan only; it does
 not look at rendered frames. Exit 0 = pass, 1 = problems (one per line), 2 = bad input. Standard library only.
 """
 import argparse
@@ -15,6 +16,11 @@ import sys
 
 NEED = ["shot", "start", "end", "cut_reason"]
 OUT, IN = ["out_x", "out_y", "out_d"], ["in_x", "in_y", "in_d"]
+DIRECT = ["size", "move", "look", "feel", "hear"]
+SIZES = ["EWS", "WS", "MWS", "MS", "MCU", "CU", "ECU", "INSERT"]
+VAGUE = {"generic", "establishing", "transition", "next", "next shot", "cool", "looks cool", "cinematic", "epic", "vibe",
+         "energy", "impact", "hype", "nice", "good", "beautiful", "normal", "none", "n/a", "na", "tbd", "ask", "beat",
+         "on beat", "on the beat", "music", "everything", "all", "scene", "sfx", "sound", "variety", "pace"}
 LIMIT_PX, LIMIT_AT = 5.0, 1080  # 5 px at 1080 wide, scaled with the width
 
 
@@ -86,6 +92,51 @@ def check(rows, total, size=(1080, 1920)):
     return probs
 
 
+def vague(text):
+    return " ".join(text.lower().split()).strip(" .!-") in VAGUE
+
+
+def direction(rows):
+    """One look, one feeling and one sound per shot, each chosen. Finds defaults, never judges taste."""
+    probs, reasons, run, last, feels, lengths = [], {}, [], None, set(), []
+    for i, row in enumerate(rows, 1):
+        sid = (row.get("shot") or "").strip() or f"row {i}"
+        val = {k: (row.get(k) or "").strip() for k in DIRECT + ["cut_reason"]}
+        for k in DIRECT:
+            if not val[k]:
+                probs.append(f"{sid}: {k} is empty")
+        for k in ("look", "feel", "hear", "cut_reason"):
+            if val[k] and vague(val[k]) and not (k == "hear" and val[k].lower() == "music"):
+                probs.append(f"{sid}: {k} '{val[k]}' is a default, name the thing in this story")
+        for k in ("look", "feel", "hear"):
+            if any(c in val[k] for c in ",+&;/") or " and " in f" {val[k].lower()} " or " aur " in f" {val[k].lower()} ":
+                probs.append(f"{sid}: {k} names more than one thing, choose one")
+        reason = " ".join(val["cut_reason"].lower().split())
+        if reason and reason in reasons:
+            probs.append(f"{sid}: same cut reason as {reasons[reason]}")
+        reasons.setdefault(reason, sid)
+        size = val["size"].upper()
+        if size and size not in SIZES:
+            probs.append(f"{sid}: size must be one of {', '.join(SIZES)}")
+        run = run + [sid] if run and size and size == last else [sid]
+        last = size
+        if len(run) == 3:
+            probs.append(f"{run[0]} to {sid}: three {size} shots in a row")
+        move, _, why = val["move"].partition(":")
+        if move and move.strip().lower() != "locked" and (not why.strip() or vague(why)):
+            probs.append(f"{sid}: write the camera as 'locked' or 'move: why it moves'")
+        feels.add(val["feel"].lower())
+        try:
+            lengths.append(int(row["end"]) - int(row["start"]))
+        except (KeyError, TypeError, ValueError):
+            pass
+    if len(rows) >= 3 and len(feels) == 1:
+        probs.append("the feeling never changes across the film")
+    if len(lengths) >= 5 and min(lengths) > 0 and max(lengths) < 1.5 * min(lengths):
+        probs.append("all shots are nearly the same length: hold one, or cut one short")
+    return probs
+
+
 def size_arg(text):
     try:
         w, h = (int(v) for v in text.lower().split("x"))
@@ -103,6 +154,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seconds", type=float, help="runtime; needs --fps")
     ap.add_argument("--fps", type=float)
     ap.add_argument("--size", type=size_arg, default=(1080, 1920))
+    ap.add_argument("--direction", action="store_true", help=f"also check {', '.join(DIRECT)}")
     a = ap.parse_args(argv)
     if a.frames is not None and a.seconds is None:
         total = a.frames
@@ -117,7 +169,7 @@ def main(argv=None) -> int:
     try:
         with open(a.sheet, encoding="utf-8-sig", newline="") as f:
             reader = csv.DictReader(f)
-            missing = [k for k in NEED if k not in (reader.fieldnames or [])]
+            missing = [k for k in NEED + (DIRECT if a.direction else []) if k not in (reader.fieldnames or [])]
             rows = list(reader)
     except (OSError, UnicodeDecodeError, csv.Error) as e:
         print(f"cannot read {a.sheet}: {e}", file=sys.stderr)
@@ -125,7 +177,7 @@ def main(argv=None) -> int:
     if missing:
         print(f"{a.sheet}: missing column(s): {', '.join(missing)}", file=sys.stderr)
         return 2
-    probs = check(rows, total, a.size)
+    probs = check(rows, total, a.size) + (direction(rows) if a.direction else [])
     print("\n".join(probs) or f"ok: {len(rows)} shots, {total} frames")
     return 1 if probs else 0
 

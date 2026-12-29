@@ -71,7 +71,7 @@ A long YouTube documentary runs the same gates through `/3d-documentary` (`.clau
   - **Blender** (`/blender-video`, the department toolkit) is for 3D, rigs, cinematic light and camera moves. With no GPU, use Workbench playblasts for previews here; finals take ~10 s per frame here, so render them on the owner's Mac.
   - The Director recommends one at G1, with time per frame and total render time. The owner picks.
 - **Taste, not defaults** (owner rule, 2026-12-07). `studio/CREATIVE_DIRECTION.md` is the Director's craft book. The slop audit gates G2, G3 and G4 in every mode: auto never approves a failing score.
-- **Film crew desks** (`/film-crew`, cards the owner shared, 2026-12-27). Six working pages: motion director, storyboard, camera and light, 3D motion, kinetic type, edit. The shot plan is counted in frames in `cuts.csv`; `python3 studio/cut_sheet.py` passes before G3 (ranges, runtime, cut reasons, match cuts). Rough boards are internal; the owner still sees the numbered frames at G3.
+- **Film crew desks** (`/film-crew`, cards the owner shared, 2026-12-27). Seven working pages: motion director, storyboard, camera and light, 3D motion, kinetic type, edit, sound. The shot plan is counted in frames in `cuts.csv`; `python3 studio/cut_sheet.py --direction` passes before G3 (ranges, runtime, cut reasons, match cuts, and one look, one feeling and one sound per shot). The sounds are planned in `sound.csv`; `python3 studio/sound_sheet.py check` passes before G3, `listen` and `build` before G4. Rough boards are internal; the owner still sees the numbered frames at G3.
 - **Rich detail.** Every shot carries:
   - a foreground, midground and background layer
   - motivated light

@@ -21,7 +21,7 @@ For shot/composition work, the Director and phases 2, 5-8 share [Director rules]
 
 ## Film crew desks
 
-`/film-crew` ([skill](../skills/film-crew/SKILL.md)) gives each craft its own working page: motion director, storyboard, camera and light, 3D motion, kinetic type, edit. One frame-exact cut sheet joins them, checked by `python3 studio/cut_sheet.py`. It works inside the gates of `studio/WORKFLOW.md`.
+`/film-crew` ([skill](../skills/film-crew/SKILL.md)) gives each craft its own working page: motion director, storyboard, camera and light, 3D motion, kinetic type, edit, sound. One frame-exact cut sheet joins them, checked by `python3 studio/cut_sheet.py`; the sound plan by `python3 studio/sound_sheet.py`. It works inside the gates of `studio/WORKFLOW.md`.
 
 ## Viral studio
 

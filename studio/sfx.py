@@ -14,6 +14,10 @@
 
 cues.json: [{"t": 1.20, "sfx": "whoosh", "gain": -6}, {"t": 2.05, "want": "footstep on gravel", "sfx": "impact"},
             {"t": 3.1, "sound": "whoosh/deep"}]   (t in seconds; gain in dB)
+  hit    instead of t: the second the sound must LAND on (the knock, the peak of a whoosh). A file's start is not its
+         hit: placed by `t`, the code whoosh lands 0.2 s late and the riser 1.8 s late. Use `hit` for every action.
+  pan    -1 left .. 1 right      dist  near | mid | far (quieter, duller, more room)
+  space  dry | small | room | hall | street | open: the place of the scene, the same for every sound in it
   sfx    a code sound (also the fallback when earshot cannot make a cue)
   want   words for earshot          sound  an exact earshot catalogue id (`earshot sounds`)
   file   a recording fetched with studio/openverse_audio.py (CC0/PD; credited in that folder's CREDITS.md),
@@ -24,7 +28,8 @@ for "temple bell") is refused unless the cue says "allow_guess": true; the cue t
 fails if it has none. --report writes where every cue's sound came from: put it in the film's CREDITS / 06-qc.md.
 Cue times come from the alignment (a word's start) or beats.json (a kick), never guessed.
 The bed is 48 kHz stereo 16-bit WAV, peaks kept under -1 dBFS; mix it under the voice with FFmpeg's amix.
-Needs numpy, and FFmpeg to read earshot's files. Sounds are dry; reverb or EQ, if wanted, belongs in the final mix.
+Needs numpy, and FFmpeg to read earshot's files. Sounds stay dry unless a cue names a `space`.
+A film's whole sound plan (what sounds, why, how loud) is studio/sound_sheet.py, which builds on this file.
 """
 from __future__ import annotations
 
@@ -221,6 +226,51 @@ def write(path: str | Path, stereo: np.ndarray) -> None:
         w.writeframes(data.tobytes())
 
 
+DIST = {"near": (0.0, None, 0.6), "mid": (-5.0, 7000, 1.0), "far": (-11.0, 2800, 1.8)}  # dB, lowpass Hz, room share
+SPACES = {"dry": None, "small": (0.25, 0.10, 6000), "room": (0.5, 0.16, 5000), "hall": (2.2, 0.28, 4200),
+          "street": (0.9, 0.12, 3200), "open": (0.35, 0.05, 2500)}  # decay s, room share, lowpass Hz
+
+
+def landing(x: np.ndarray) -> float:
+    """Seconds from the start of a sound to its hit: the first 5 ms block that reaches 70 % of the loudest one."""
+    mono = np.abs(x).max(axis=1) if x.ndim == 2 else np.abs(x)
+    w = SR // 200
+    env = np.array([mono[i:i + w].max() for i in range(0, max(len(mono), 1), w)] or [0.0])
+    return float(np.argmax(env >= 0.7 * env.max()) * w / SR) if len(mono) and env.max() > 0 else 0.0
+
+
+def _lowpass(x, hz):
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(np.fft.rfft(x, axis=0) / np.sqrt(1 + (f / hz) ** 4)[:, None], len(x), axis=0)
+
+
+def treat(x: np.ndarray, pan: float = 0.0, dist: str = "near", space: str = "dry") -> np.ndarray:
+    """Put a stereo sound in the scene: distance, position, then the room it is heard in. The hit does not move."""
+    if dist not in DIST or space not in SPACES or not -1 <= pan <= 1:
+        raise SystemExit(f"pan is -1..1, dist one of {', '.join(DIST)}, space one of {', '.join(SPACES)}; "
+                         f"got {pan}, {dist!r}, {space!r}")
+    db, cut, share = DIST[dist]
+    x = x * 10 ** (db / 20)
+    if cut:
+        x = _lowpass(np.pad(x, ((0, SR // 20), (0, 0))), cut)
+    if pan:
+        ang = (pan + 1) * np.pi / 4
+        x = x.mean(axis=1, keepdims=True) * np.array([[np.cos(ang), np.sin(ang)]]) * np.sqrt(2)
+    if SPACES[space]:
+        decay, wet, tone = SPACES[space]
+        n = int(decay * SR)
+        t = np.arange(n) / SR
+        ir = np.random.default_rng(7).standard_normal((n, 2)) * np.exp(-6.9 * t / decay)[:, None]  # one room per space
+        ir[:int(0.012 * SR)] = 0
+        ir = _lowpass(ir, tone)
+        ir /= np.sqrt((ir ** 2).sum(axis=0))
+        size = len(x) + n
+        room = np.fft.irfft(np.fft.rfft(x.mean(axis=1, keepdims=True), size, axis=0) * np.fft.rfft(ir, size, axis=0),
+                            size, axis=0)
+        x = np.pad(x, ((0, n), (0, 0))) + room * wet * share * 2
+    return x
+
+
 class EarshotMiss(Exception):
     """earshot is missing, failed, or only guessed at the request."""
 
@@ -302,23 +352,27 @@ def render_cue(c: dict, i: int = 0, engine: str = "auto") -> tuple[np.ndarray, d
         except EarshotMiss as e:
             why = str(e)
             if engine == "earshot":  # earshot was required: never fall back silently
-                raise SystemExit(f"cue {i} at {c.get('t')} s: {e}")
+                raise SystemExit(f"cue {i} at {c.get('hit', c.get('t'))} s: {e}")
     if not c.get("sfx"):
-        raise SystemExit(f"cue {i} at {c.get('t')} s has no code `sfx` to fall back to"
+        raise SystemExit(f"cue {i} at {c.get('hit', c.get('t'))} s has no code `sfx` to fall back to"
                          + (f": {why}" if why else " (earshot not used)"))
     x = make(c["sfx"], seed, c.get("len"), gain)
     return x, {"source": "code", "id": c["sfx"], "want": c.get("want"), "seed": seed, "fallback_reason": why}
 
 
 def place(cues: list[dict], dur: float | None = None, engine: str = "auto", report: list | None = None) -> np.ndarray:
-    """Mix cues [{t, sfx?, want?, sound?, gain?, seed?, len?, allow_guess?}] onto one stereo bed. When a list is
+    """Mix cues [{t | hit, sfx?, want?, sound?, gain?, seed?, len?, pan?, dist?, space?}] onto one stereo bed. When a list is
     given as `report`, one provenance row per cue is appended to it."""
     rendered = []
     for i, c in enumerate(cues):
         x, info = render_cue(c, i, engine)
-        rendered.append((float(c["t"]), x))
+        if ("hit" in c) == ("t" in c):
+            raise SystemExit(f"cue {i}: give `hit` (when it lands) or `t` (when the file starts), one of them")
+        t = float(c["hit"]) - landing(x) if "hit" in c else float(c["t"])
+        x = treat(x, float(c.get("pan", 0)), c.get("dist", "near"), c.get("space", "dry"))
+        rendered.append((t, x))
         if report is not None:
-            report.append({"t": float(c["t"]), **info})
+            report.append({"t": round(t, 4), **({"hit": float(c["hit"])} if "hit" in c else {}), **info})
     end = max([max(0.0, t + len(x) / SR) for t, x in rendered] + [dur or 0])
     bed = np.zeros((int(np.ceil(end * SR)) + 1, 2))
     for t, x in rendered:
